@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F2,#111413);--card:light-dark(#fff,#1A1E1C);--ink:light-dark(#1A1D1B,#ECEFEC);--mut:light-dark(#5E6560,#A3ABA6);--line:light-dark(#E3E5E0,#2C322F);--soft:light-dark(#FAFBF9,#151917);--g:light-dark(#1F5C46,#5FBF98);--gbg:light-dark(#E8F0EC,#1C3229);--b:light-dark(#2F56B0,#7EA2F0);--bbg:light-dark(#E6ECFA,#1C2540);--red:light-dark(#9A3B2E,#F08A7A);--rbg:light-dark(#FBEAE7,#3A1F1B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:'Space Grotesk',Inter,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;min-height:100vh}
+.side{display:none}
+main{padding:16px 16px 100px;max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.tabs{position:fixed;left:0;right:0;bottom:0;height:68px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tabs button[aria-current=page],.nav button[aria-current=page]{color:var(--g);font-weight:600}
+@media(min-width:900px){
+.app{grid-template-columns:250px minmax(0,1fr)}
+.side{display:flex;flex-direction:column;gap:24px;padding:28px 18px;background:var(--card);border-right:1px solid var(--line);position:sticky;top:0;height:100vh}
+.tabs{display:none}
+main{padding:32px 40px 48px}
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-size:20px;font-weight:700}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--g);color:#fff;display:grid;place-items:center}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--mut)}
+.nav button[aria-current=page]{background:var(--gbg)}
+.house{margin-top:auto;padding:14px;border-radius:10px;background:var(--bg);font-size:14px;display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:12px;font-weight:600;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--mut)}
+.chip.on{border:1.5px solid var(--g);background:var(--gbg);color:var(--g);font-weight:600}
+.chip.add{border-style:dashed;background:none;color:var(--g);font-weight:600}
+.chip.sm{min-height:38px;padding:0 13px;font-size:13px}
+.chip.dk{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+:root[data-theme=dark] .btn.pri{color:#0D1A14}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#0D1A14}}
+.btn.del{background:var(--red);border-color:var(--red);color:#fff}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:8px;display:inline-grid;place-items:center;color:var(--red);flex:none}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.tj{background:var(--bbg);color:var(--b)}.tp{background:var(--gbg);color:var(--g)}.ts{background:var(--bg);color:var(--mut)}
+.empty{padding:28px 20px;text-align:center;color:var(--mut)}
+@media(min-width:900px){.tabs-so{display:none}}
+</style>
+
+<div class="app">
+<aside class="side">
+<div class="brand"><span class="logo">B</span>Our Budget</div>
+<nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="savings">Savings</button></nav>
+<div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn" id="so" data-so hidden>Sign out</button></div>
+</aside>
+
+<main id="main"><div class="empty">Loading your budget…</div></main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+<button data-v="budget"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Budget</button>
+<button data-v="savings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4zM2 10l10-6 10 6"/></svg>Savings</button>
+</nav>
+
+<style>
+.top{display:flex;flex-direction:column;gap:12px}
+.top h1{margin:0;font-size:32px;line-height:1.05}
+.sub{font-size:14px;color:var(--mut)}
+.inc{background:var(--g);color:#fff;border-radius:16px;padding:18px 20px;display:grid;gap:10px}
+:root[data-theme=dark] .inc{color:#0D1A14}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .inc{color:#0D1A14}}
+.inc .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.inc .big{font-size:30px;font-weight:700;line-height:1.1}
+.inc .line{border-top:1px solid currentColor;opacity:.25}
+.inc button{min-height:40px;padding:0 14px;border-radius:8px;border:0;background:rgba(255,255,255,.92);color:#1F5C46;font-weight:600;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{padding:12px 14px}
+.stats b{display:block;font-size:18px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lh h2{margin:0;font-size:18px}
+.it{display:flex;align-items:center;gap:10px;min-height:58px;padding:4px 4px 4px 14px;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.it.s{min-height:48px;padding-left:46px;border-top:0;background:var(--soft)}
+.it.p{background:var(--soft)}
+.it input{width:22px;height:22px;accent-color:var(--g);flex:none;margin:0}
+.it .nm{flex:1;border:0;background:none;text-align:left;padding:6px 0;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.it.s .nm{font-size:14px}
+.it .nm small{font-size:12px;color:var(--mut)}
+.it .am{text-align:right;font-size:15px;font-weight:600;white-space:nowrap}
+.it .am small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.it.done .nm span{text-decoration:line-through;color:var(--mut)}
+.tot{display:flex;justify-content:space-between;padding:16px;border-top:2px solid var(--ink);font-weight:700}
+.tot .num{font-size:20px}
+</style>
+
+<style>
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.pot{padding:22px;border-radius:16px;display:flex;flex-direction:column;gap:14px}
+.pot.fam{background:var(--b);color:#fff;border:0}
+:root[data-theme=dark] .pot.fam{color:#0E1630}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pot.fam{color:#0E1630}}
+.pot h2{margin:0;font-size:19px}
+.pot .big{font-size:36px;font-weight:700;line-height:1.1}
+.bar{height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 22%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;background:currentColor;border-radius:4px}
+.pot .lst{border-radius:10px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.pot .lst div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;font-size:14px}
+.pot .lst div+div{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.pot .ln{background:none;border:1px solid currentColor;color:inherit;min-height:36px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;opacity:.9}
+.mt{width:100%;border-collapse:collapse;font-size:15px}
+.mt th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:10px 12px}
+.mt th:first-child,.mt td:first-child{text-align:left;padding-left:16px}
+.mt td{padding:12px;text-align:right;border-top:1px solid var(--line)}
+@media(max-width:600px){.mt{font-size:13px}.mt th,.mt td{padding:10px 6px}}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(15,18,16,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.dl{background:var(--card);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;max-height:92vh;overflow:auto}
+@media(min-width:600px){.ov{align-items:center}.dl{border-radius:18px}}
+.dl h2{margin:0;font-size:20px}
+.dl p{margin:0;color:var(--mut);font-size:15px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:13px;font-weight:600}
+.fld input,.fld select{min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--g)}
+.acts{display:flex;gap:10px}.acts .btn{flex:1}
+.err{color:var(--red);font-size:14px}
+</style>
+<div id="dlg"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>{n=+n||0;return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2}).format(n)};
+const uid_=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,12);
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const mLabel=m=>{const [y,mo]=m.split('-');return MN[+mo-1]+' '+y};
+const mShort=m=>{const [y,mo]=m.split('-');return MN[+mo-1].slice(0,3)+' '+y.slice(2)};
+const nextM=m=>{let [y,mo]=m.split('-').map(Number);mo++;if(mo>12){mo=1;y++}return y+'-'+String(mo).padStart(2,'0')};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const num=v=>{if(v===''||v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?Math.round(n*100)/100:NaN};
+const KIND={none:'Not savings',savings:'Savings (not split yet)',joint:'Joint savings → Family savings',personal:'Personal savings (only you)'};
+const TAG={joint:'<span class="tag tj">Family savings</span>',personal:'<span class="tag tp">Only you</span>',savings:'<span class="tag ts">Savings</span>'};
+const TRASH='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+
+const S={members:{},needAuth:false,authMode:'in',authMsg:'',view:(location.hash==='#savings')?'savings':'budget',db:null,user:null,uid:null,meta:null,months:{},loaded:false,contribs:{},family:{},names:{},bid:null,month:null,fail:null};
+const P=()=>'data/users/'+S.uid;
+
+/* ---------- writes: one at a time per doc ---------- */
+const q={};
+function save(path,data){const p=(q[path]||Promise.resolve()).then(async()=>{let r;const now=new Date().toISOString();
+ if(path.startsWith(P()+'/'))r=await sb.from('user_docs').upsert({user_id:S.uid,doc_id:path.slice(P().length+1),data,updated_at:now});
+ else if(path.startsWith('contribs/'))r=await sb.from('contribs').upsert({user_id:S.uid,months:data.months,updated_at:now});
+ else if(path==='family/settings')r=await sb.from('family_settings').update({goal:data.goal,updated_at:now}).eq('id',1);
+ if(r&&r.error)throw r.error}).catch(e=>{console.error(e);toastErr()});q[path]=p;return p}
+function toastErr(){S.fail='A change could not be saved. Check your connection and try again.';render()}
+
+/* ---------- derived ---------- */
+const mkey=(b,m)=>'m_'+b+'_'+m;
+const curDoc=()=>S.months[mkey(S.bid,S.month)];
+const monthsOf=b=>Object.values(S.months).filter(d=>d.budgetId===b).map(d=>d.month).sort();
+function each(doc,fn){(doc?.items||[]).forEach(it=>{fn(it,null);(it.subs||[]).forEach(s=>fn(s,it))})}
+function sums(doc){
+let total=0,paid=0,sav=0,joint=0,jointPaid=0,pers=0,persPaid=0,uns=0;
+(doc?.items||[]).forEach(it=>{total+=+it.amount||0;if(it.paid)paid+=+it.amount||0;
+ const subs=it.subs||[];let inner=0;
+ subs.forEach(s=>{if(s.kind==='joint'){joint+=+s.amount||0;if(s.paid||it.paid)jointPaid+=+s.amount||0;inner+=+s.amount||0}
+  else if(s.kind==='personal'){pers+=+s.amount||0;if(s.paid||it.paid)persPaid+=+s.amount||0;inner+=+s.amount||0}
+  else if(s.kind==='savings'){uns+=+s.amount||0;inner+=+s.amount||0}});
+ if(it.kind==='joint'){joint+=+it.amount||0;if(it.paid)jointPaid+=+it.amount||0}
+ else if(it.kind==='personal'){pers+=+it.amount||0;if(it.paid)persPaid+=+it.amount||0}
+ else if(it.kind==='savings'){uns+=Math.max(0,(+it.amount||0)-inner)}});
+sav=joint+pers+uns;
+const r=x=>Math.round(x*100)/100;
+return{total:r(total),paid:r(paid),sav:r(sav),joint:r(joint),jointPaid:r(jointPaid),pers:r(pers),persPaid:r(persPaid),uns:r(uns)};
+}
+function pushContribs(){
+const months={};
+Object.values(S.months).forEach(d=>{const s=sums(d);if(!s.joint&&!s.jointPaid)return;const m=months[d.month]||(months[d.month]={planned:0,paid:0});m.planned=Math.round((m.planned+s.joint)*100)/100;m.paid=Math.round((m.paid+s.jointPaid)*100)/100});
+S.contribs={...S.contribs,[S.uid]:{months}};save('contribs/'+S.uid,{months});
+}
+function saveMonth(doc){S.months[mkey(doc.budgetId,doc.month)]=doc;save(P()+'/'+mkey(doc.budgetId,doc.month),doc);pushContribs();render()}
+function nameOf(id){return id===S.uid?'You':(S.names[id]||'Your partner')}
+async function loadNames(){const {data}=await sb.from('profiles').select('id,display_name');(data||[]).forEach(p=>{S.names[p.id]=p.display_name||'';S.members[p.id]=1});render()}
+
+/* ---------- render ---------- */
+function render(){
+document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
+const others=Object.keys({...S.members,...S.contribs}).filter(i=>i!==S.uid);
+$('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(nameOf).join(', ')):'Just you so far. Your husband appears here once he signs up.');
+$('#so').hidden=!S.uid;
+const m=$('#main');
+if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
+if(S.needAuth){m.innerHTML=authView();bindAuth();return}
+if(!S.loaded){m.innerHTML='<div class="empty">Loading your budget…</div>';return}
+if(!S.meta){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center"><h1 style="margin:0;font-size:28px;color:var(--ink)">Welcome</h1><p style="margin:0">Your budgets are private to you. Family savings are shared with your household.</p><button class="btn pri" id="start">Create my first budget</button></div>';$('#start').onclick=()=>newBudget(true);return}
+m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():savingsView())+'<div class="tabs-so" style="text-align:center;padding-top:8px"><button class="btn" data-so>Sign out</button></div>';
+if(S.fail)$('#dfail').onclick=()=>{S.fail=null;render()};
+bind();
+}
+
+function budgetView(){
+const bs=S.meta.budgets||[];
+if(!bs.find(b=>b.id===S.bid))S.bid=bs[0]?.id;
+const ms=monthsOf(S.bid);
+if(!ms.includes(S.month)){const t=today();S.month=ms.includes(t)?t:(ms.find(x=>x>t)||ms[ms.length-1]||null)}
+const bname=(bs.find(b=>b.id===S.bid)||{}).name||'';
+let h='<div class="top"><div><div class="sub">'+esc(bname)+'</div><h1>'+(S.month?esc(mLabel(S.month)):'No months yet')+'</h1></div>';
+h+='<div class="chips" role="group" aria-label="Budgets">'+bs.map(b=>'<button class="chip'+(b.id===S.bid?' on':'')+'" data-b="'+esc(b.id)+'">'+esc(b.name)+'</button>').join('')+'<button class="chip add" id="nb">+ New budget</button></div>';
+h+='<div class="chips" role="group" aria-label="Months">'+ms.map(x=>'<button class="chip sm'+(x===S.month?' dk':'')+'" data-m="'+x+'">'+esc(mShort(x))+'</button>').join('')+'<button class="chip sm add" id="nm">+ Month</button></div></div>';
+if(!S.month)return h+'<div class="card empty">Add a month to start this budget.</div>';
+const d=curDoc(),s=sums(d),sal=d.salary;
+h+='<section class="inc" aria-label="Income"><div class="row"><span style="opacity:.85;font-size:14px">Income · '+esc(MN[+S.month.split('-')[1]-1])+' salary</span><button id="sal">'+(sal==null?'Enter salary':'Edit salary')+'</button></div>';
+h+='<div class="big num">'+(sal==null?'<span style="opacity:.7;font-size:24px">Not entered</span>':esc(eur(sal)))+'</div><div class="line"></div>';
+h+='<div class="row" style="font-size:14px"><span style="opacity:.85">− Budgeted</span><b>'+esc(eur(s.total))+'</b></div>';
+h+='<div class="row"><b>Left from salary</b><b class="num" style="font-size:18px">'+(sal==null?'<span style="font-weight:400;font-size:14px;opacity:.8">Enter salary to see</span>':esc(eur(Math.round((sal-s.total)*100)/100)))+'</b></div></section>';
+h+='<div class="stats"><div class="card"><span class="lbl">Paid</span><b class="num">'+esc(eur(s.paid))+'</b></div><div class="card"><span class="lbl">Left to pay</span><b class="num">'+esc(eur(Math.round((s.total-s.paid)*100)/100))+'</b></div><div class="card"><span class="lbl">To savings</span><b class="num" style="color:var(--g)">'+esc(eur(s.sav))+'</b></div></div>';
+h+='<div class="lh"><h2>Budget items</h2><button class="btn pri" id="add">+ Add item</button></div><div class="card" style="overflow:hidden">';
+const items=d.items||[];
+if(!items.length)h+='<div class="empty">No items yet. Tap “Add item”.</div>';
+items.forEach(it=>{
+ const subs=it.subs||[];const subSum=subs.reduce((a,x)=>a+(+x.amount||0),0);
+ const note=subs.length?(subs.length+' sub-item'+(subs.length>1?'s':'')+(Math.round(subSum*100)!==Math.round((+it.amount||0)*100)?' · '+eur(subSum)+' of '+eur(it.amount)+' split':'')):'';
+ h+=row(it,null,note,subs.length>0);
+ subs.forEach(sb=>h+=row(sb,it,'',false));
+});
+h+='<div class="tot"><span>Total</span><span class="num">'+esc(eur(s.total))+'</span></div></div>';
+return h;
+}
+function row(it,parent,note,isP){
+const tag=TAG[it.kind]||'';
+return '<div class="it'+(parent?' s':'')+(isP?' p':'')+(it.paid?' done':'')+'"><input type="checkbox" aria-label="'+esc(it.name)+' paid" data-pay="'+esc(it.id)+'"'+(it.paid?' checked':'')+'>'+
+'<button class="nm" data-ed="'+esc(it.id)+'" aria-label="Edit '+esc(it.name)+'"><span style="'+(isP?'font-weight:600':'')+'">'+esc(it.name)+'</span>'+((tag||note)?'<small>'+tag+(tag&&note?' ':'')+esc(note)+'</small>':'')+'</button>'+
+'<div class="am">'+esc(eur(it.amount))+(it.actual!=null?'<small>Actual '+esc(eur(it.actual))+'</small>':'')+'</div>'+
+'<button class="ico" data-del="'+esc(it.id)+'" aria-label="Delete '+esc(it.name)+'">'+TRASH+'</button></div>';
+}
+
+function savingsView(){
+const fam=Object.entries(S.contribs);let fPlan=0,fPaid=0;const perMonth={};
+fam.forEach(([id,c])=>Object.entries(c.months||{}).forEach(([m,v])=>{fPlan+=+v.planned||0;fPaid+=+v.paid||0;(perMonth[m]=perMonth[m]||[]).push([id,v])}));
+fPlan=Math.round(fPlan*100)/100;fPaid=Math.round(fPaid*100)/100;
+const goal=S.family.goal;
+let pPlan=0,pPaid=0;const byM={};
+Object.values(S.months).forEach(d=>{const s=sums(d);pPlan+=s.pers;pPaid+=s.persPaid;const r=byM[d.month]||(byM[d.month]={sav:0,joint:0,pers:0,uns:0});r.sav+=s.sav;r.joint+=s.joint;r.pers+=s.pers;r.uns+=s.uns});
+pPlan=Math.round(pPlan*100)/100;pPaid=Math.round(pPaid*100)/100;
+const pg=S.meta.personalGoal;
+const pct=(a,g)=>g?Math.min(100,Math.round(a/g*100)):0;
+let h='<div class="top"><div><div class="sub">Family savings are shared · personal savings are private</div><h1>Savings</h1></div></div><div class="sv">';
+h+='<section class="pot fam"><div class="lh"><div><h2>Family savings</h2><div style="font-size:13px;opacity:.85">Synced across your household</div></div><span class="tag" style="background:color-mix(in srgb,currentColor 16%,transparent)">Shared</span></div>';
+h+='<div><div style="font-size:13px;opacity:.85">Planned</div><div class="big num">'+esc(eur(fPlan))+'</div><div style="font-size:14px;opacity:.85">Paid in so far: '+esc(eur(fPaid))+'</div></div>';
+h+='<div style="display:grid;gap:6px"><div class="lh" style="font-size:13px"><span>Goal '+(goal?esc(eur(goal)):'not set')+'</span><button class="ln" id="fg">'+(goal?'Edit goal':'Set goal')+'</button></div><div class="bar" role="img" aria-label="Paid in '+pct(fPaid,goal)+'% of goal"><i style="width:'+pct(fPaid,goal)+'%"></i></div></div>';
+const pm=Object.keys(perMonth).sort();
+h+='<div class="lst">'+(pm.length?pm.map(m=>perMonth[m].map(([id,v])=>'<div><span>'+esc(nameOf(id))+' · '+esc(mShort(m))+'</span><b>'+esc(eur(v.planned))+'</b></div>').join('')).join(''):'<div><span>No joint savings planned yet</span></div>')+'</div>';
+h+='<div style="font-size:13px;opacity:.85">Each person’s “Joint savings” items add here automatically.</div></section>';
+h+='<section class="pot card"><div class="lh"><div><h2>Personal savings</h2><div class="sub" style="font-size:13px">Only you can see this</div></div><span class="tag tp">Only you</span></div>';
+h+='<div><div class="sub" style="font-size:13px">Planned</div><div class="big num" style="color:var(--g)">'+esc(eur(pPlan))+'</div><div class="sub">Paid in so far: '+esc(eur(pPaid))+'</div></div>';
+h+='<div style="display:grid;gap:6px;color:var(--g)"><div class="lh" style="font-size:13px;color:var(--mut)"><span>Goal '+(pg?esc(eur(pg)):'not set')+'</span><button class="ln" id="pgb" style="color:var(--g)">'+(pg?'Edit goal':'Set goal')+'</button></div><div class="bar" role="img" aria-label="Paid in '+pct(pPaid,pg)+'% of goal"><i style="width:'+pct(pPaid,pg)+'%"></i></div></div></section></div>';
+const ms=Object.keys(byM).sort();
+h+='<div class="lh"><h2>My savings by month</h2></div><div class="card" style="overflow-x:auto"><table class="mt"><thead><tr><th>Month</th><th>Total</th><th>Joint</th><th>Personal</th><th>Not split</th></tr></thead><tbody>';
+h+=ms.length?ms.map(m=>{const r=byM[m];const c=v=>v?esc(eur(Math.round(v*100)/100)):'—';return '<tr><td>'+esc(mShort(m))+'</td><td><b>'+c(r.sav)+'</b></td><td style="color:var(--b)">'+c(r.joint)+'</td><td style="color:var(--g)">'+c(r.pers)+'</td><td>'+c(r.uns)+'</td></tr>'}).join(''):'<tr><td colspan="5">No savings planned yet</td></tr>';
+h+='</tbody></table></div><p class="sub" style="margin:0">To split savings, edit the Savings item in your budget and add Joint or Personal sub-items.</p>';
+return h;
+}
+
+/* ---------- events ---------- */
+function bind(){
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{S.bid=b.dataset.b;S.month=null;render()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.month=b.dataset.m;render()});
+const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
+on('nb',()=>newBudget(false));on('nm',newMonth);on('sal',salary);on('add',()=>itemDlg(null));
+on('fg',()=>goalDlg('family'));on('pgb',()=>goalDlg('personal'));
+document.querySelectorAll('[data-pay]').forEach(c=>c.onchange=()=>{const d=clone(curDoc());const f=find(d,c.dataset.pay);if(f){f.it.paid=c.checked;saveMonth(d)}});
+document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>itemDlg(b.dataset.ed));
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delDlg(b.dataset.del));
+}
+const clone=o=>JSON.parse(JSON.stringify(o));
+function find(d,id){for(const it of d.items||[]){if(it.id===id)return{it,parent:null};for(const s of it.subs||[])if(s.id===id)return{it:s,parent:it}}return null}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;history.replaceState(null,'','#'+S.view);render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{S.view=location.hash==='#savings'?'savings':'budget';render()});
+
+/* ---------- dialogs ---------- */
+let lastFocus=null;
+function dlg(html,onOpen){lastFocus=document.activeElement;$('#dlg').innerHTML='<div class="ov" id="ov"><div class="dl" role="dialog" aria-modal="true" aria-labelledby="dt">'+html+'</div></div>';
+const ov=$('#ov');ov.onclick=e=>{if(e.target===ov)close()};ov.onkeydown=e=>{if(e.key==='Escape')close()};
+document.querySelectorAll('#dlg [data-x]').forEach(b=>b.onclick=close);onOpen&&onOpen();const f=$('#dlg input,#dlg select,#dlg .btn');f&&f.focus()}
+function close(){$('#dlg').innerHTML='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
+
+function salary(){const d=curDoc();
+dlg('<h2 id="dt">'+esc(MN[+S.month.split('-')[1]-1])+' salary</h2><p>Enter the salary for this month. Your budget is taken from this amount.</p><form id="f" style="display:grid;gap:16px"><div class="fld"><label for="v">Amount (€)</label><input id="v" inputmode="decimal" placeholder="0.00" value="'+(d.salary??'')+'"></div><div class="card" style="padding:12px 14px;background:var(--bg);font-size:14px;display:grid;gap:6px"><div class="lh"><span class="sub">Budgeted</span><b>'+esc(eur(sums(d).total))+'</b></div><div class="lh"><span class="sub">Left from salary</span><b id="lf" style="color:var(--g)">—</b></div></div><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save salary</button></div></form>',()=>{
+const v=$('#v'),t=sums(d).total,up=()=>{const n=num(v.value);$('#lf').textContent=(n==null||isNaN(n))?'—':eur(Math.round((n-t)*100)/100)};v.oninput=up;up();
+$('#f').onsubmit=e=>{e.preventDefault();const n=num(v.value);if(isNaN(n)||(n!=null&&n<0)){$('#e').textContent='Enter a valid amount.';return}const nd=clone(d);nd.salary=n;saveMonth(nd);close()}})}
+
+function itemDlg(id){const d=curDoc();const f=id?find(d,id):null;const it=f?.it;const isParent=!!(it&&!f.parent&&(it.subs||[]).length);
+const parents=(d.items||[]).filter(x=>x.id!==id);
+dlg('<h2 id="dt">'+(it?'Edit item':'Add budget item')+'</h2><form id="f" style="display:grid;gap:14px">'+
+'<div class="fld"><label for="n">Name</label><input id="n" maxlength="60" value="'+esc(it?.name||'')+'" autocomplete="off"></div>'+
+'<div class="fld"><label for="a">Planned amount (€)</label><input id="a" inputmode="decimal" placeholder="0.00" value="'+(it?.amount??'')+'"></div>'+
+'<div class="fld"><label for="ac">Actual spent (€, optional)</label><input id="ac" inputmode="decimal" placeholder="Leave empty if same" value="'+(it?.actual??'')+'"></div>'+
+'<div class="fld"><label for="k">Savings type</label><select id="k">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'"'+((it?.kind||'none')===k?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></div>'+
+(isParent?'':'<div class="fld"><label for="pa">Belongs to</label><select id="pa"><option value="">Main item (not a sub-item)</option>'+parents.map(p=>'<option value="'+esc(p.id)+'"'+(f?.parent?.id===p.id?' selected':'')+'>Sub-item of '+esc(p.name)+'</option>').join('')+'</select></div>')+
+'<div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">'+(it?'Save':'Add item')+'</button></div></form>',()=>{
+$('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim(),a=num($('#a').value),ac=num($('#ac').value);
+if(!name){$('#e').textContent='Give the item a name.';return}if(a==null||isNaN(a)||a<0){$('#e').textContent='Enter a valid planned amount.';return}if(isNaN(ac)){$('#e').textContent='Enter a valid actual amount, or leave it empty.';return}
+const nd=clone(d);nd.items=nd.items||[];const pa=isParent?'':$('#pa').value;
+let obj;if(id){const ff=find(nd,id);obj=ff.it;if(ff.parent)ff.parent.subs=ff.parent.subs.filter(x=>x.id!==id);else if(!isParent)nd.items=nd.items.filter(x=>x.id!==id)}
+else obj={id:uid_(),paid:false};
+obj.name=name;obj.amount=a;obj.actual=ac;obj.kind=$('#k').value;
+if(isParent){}else if(pa){delete obj.subs;const p=nd.items.find(x=>x.id===pa);p.subs=p.subs||[];const at=f&&f.parent?.id===pa?f.parent.subs.findIndex(x=>x.id===id):-1;at>=0?p.subs.splice(at,0,obj):p.subs.push(obj)}
+else{const at=f&&!f.parent?d.items.findIndex(x=>x.id===id):-1;at>=0?nd.items.splice(at,0,obj):nd.items.push(obj)}
+saveMonth(nd);close()}})}
+
+function delDlg(id){const d=curDoc();const f=find(d,id);if(!f)return;const it=f.it,n=(it.subs||[]).length;
+dlg('<div style="width:44px;height:44px;border-radius:50%;background:var(--rbg);color:var(--red);display:grid;place-items:center">'+TRASH+'</div><h2 id="dt">Are you sure?</h2><p>Delete <b style="color:var(--ink)">'+esc(it.name)+' ('+esc(eur(it.amount))+')</b> from '+esc(mLabel(S.month))+'?'+(n?' Its '+n+' sub-item'+(n>1?'s':'')+' will be deleted too.':'')+' Your total will update.</p><div class="acts"><button class="btn" data-x>Cancel</button><button class="btn del" id="yes">Delete</button></div>',()=>{
+$('#yes').onclick=()=>{const nd=clone(d);const ff=find(nd,id);if(ff.parent)ff.parent.subs=ff.parent.subs.filter(x=>x.id!==id);else nd.items=nd.items.filter(x=>x.id!==id);saveMonth(nd);close()}})}
+
+function newBudget(first){
+dlg('<h2 id="dt">'+(first?'Create your budget':'New budget')+'</h2><p>Your budgets are private to you.</p><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Budget name</label><input id="n" maxlength="40" value="'+(first?'My budget':'')+'"></div><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Create</button></div></form>',()=>{
+$('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name){$('#e').textContent='Give the budget a name.';return}
+const meta=clone(S.meta||{budgets:[],personalGoal:null});const b={id:uid_(),name};meta.budgets.push(b);S.meta=meta;save(P()+'/meta',meta);
+const m=today();const doc={budgetId:b.id,month:m,salary:null,items:[]};S.bid=b.id;S.month=m;saveMonth(doc);close()}})}
+
+function newMonth(){const ms=monthsOf(S.bid);const last=ms[ms.length-1];const m=last?nextM(last):today();
+dlg('<h2 id="dt">Add '+esc(mLabel(m))+'</h2><form id="f" style="display:grid;gap:14px">'+(last?'<label class="chk"><input type="checkbox" id="cp"> Copy the items from '+esc(mLabel(last))+' (not paid, no salary)</label>':'<p>This starts an empty month.</p>')+'<div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Add month</button></div></form>',()=>{
+$('#f').onsubmit=e=>{e.preventDefault();let items=[];if(last&&$('#cp').checked){items=clone(S.months[mkey(S.bid,last)].items||[]);const strip=x=>{x.id=uid_();x.paid=false;x.actual=null;(x.subs||[]).forEach(strip)};items.forEach(strip)}
+S.month=m;saveMonth({budgetId:S.bid,month:m,salary:null,items});close()}})}
+
+function goalDlg(which){const cur=which==='family'?S.family.goal:S.meta.personalGoal;
+dlg('<h2 id="dt">'+(which==='family'?'Family savings goal':'Personal savings goal')+'</h2><p>'+(which==='family'?'Everyone in your household sees this goal.':'Only you see this goal.')+'</p><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">Goal (€)</label><input id="v" inputmode="decimal" value="'+(cur??'')+'" placeholder="Leave empty for no goal"></div><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save goal</button></div></form>',()=>{
+$('#f').onsubmit=e=>{e.preventDefault();const n=num($('#v').value);if(isNaN(n)||(n!=null&&n<=0)){$('#e').textContent='Enter a valid amount.';return}
+if(which==='family'){S.family={...S.family,goal:n};save('family/settings',{goal:n})}else{const meta=clone(S.meta);meta.personalGoal=n;S.meta=meta;save(P()+'/meta',meta)}render();close()}})}
+
+/* ---------- auth ---------- */
+function authView(){const up=S.authMode==='up';
+return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="brand"><span class="logo">B</span>Our Budget</div>'+
+'<h1 style="margin:0;font-size:28px">'+(up?'Create your account':'Sign in')+'</h1>'+
+(S.authMsg?'<div class="card" style="padding:12px 14px;background:var(--gbg);color:var(--g);border:0;font-size:15px">'+esc(S.authMsg)+'</div>':'')+
+'<form id="af" style="display:grid;gap:14px">'+(up?'<div class="fld"><label for="an">Your name</label><input id="an" autocomplete="name" maxlength="40"></div>':'')+
+'<div class="fld"><label for="ae">Email</label><input id="ae" type="email" autocomplete="email"></div>'+
+'<div class="fld"><label for="ap">Password</label><input id="ap" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="8"></div>'+
+'<div class="err" id="aerr"></div><button class="btn pri">'+(up?'Create account':'Sign in')+'</button></form>'+
+'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">'+(up?'I already have an account':'Create an account')+'</button>'+(up?'':'<button class="btn" id="aforgot" style="border:0;background:none;color:var(--mut);padding:0">Forgot password?</button>')+'</div>'+
+'<p class="sub" style="margin:0">Only the household’s two email addresses can use this app.</p></div>'}
+function bindAuth(){
+$('#aswap').onclick=()=>{S.authMode=S.authMode==='up'?'in':'up';S.authMsg='';render()};
+const fg=$('#aforgot');if(fg)fg.onclick=async()=>{const em=$('#ae').value.trim();if(!em){$('#aerr').textContent='Type your email first, then tap “Forgot password?”.';return}
+ const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$('#aerr').textContent='';S.authMsg=error?'':'If that email belongs to an account, a reset link is on its way.';if(error)$('#aerr').textContent=error.message;else render()};
+$('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim(),pw=$('#ap').value,er=$('#aerr');er.textContent='';
+ if(!em||!pw){er.textContent='Enter your email and password.';return}
+ if(S.authMode==='up'){const nm=$('#an').value.trim();if(!nm){er.textContent='Enter your name.';return}if(pw.length<8){er.textContent='Use at least 8 characters for your password.';return}
+  const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm},emailRedirectTo:location.origin+location.pathname}});
+  if(error){er.textContent=error.message;return}
+  if(!data.session){S.authMode='in';S.authMsg='Check your email and tap the confirmation link, then sign in here.';render()}}
+ else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)er.textContent=error.message==='Invalid login credentials'?'Wrong email or password.':error.message}}}
+function newPassword(){dlg('<h2 id="dt">Set a new password</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">New password</label><input id="v" type="password" autocomplete="new-password" minlength="8"></div><div class="err" id="e"></div><div class="acts"><button class="btn pri">Save password</button></div></form>',()=>{
+$('#f').onsubmit=async e=>{e.preventDefault();const v=$('#v').value;if(v.length<8){$('#e').textContent='Use at least 8 characters.';return}const {error}=await sb.auth.updateUser({password:v});if(error){$('#e').textContent=error.message;return}close()}})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-so]'))sb.auth.signOut()});
+
+/* ---------- data ---------- */
+async function loadDocs(){const {data,error}=await sb.from('user_docs').select('doc_id,data').eq('user_id',S.uid);if(error)throw error;
+const months={};let meta=null;data.forEach(r=>{if(r.doc_id==='meta')meta=r.data;else if(r.doc_id.startsWith('m_'))months[r.doc_id]=r.data});S.months=months;S.meta=meta}
+async function loadContribs(){const {data}=await sb.from('contribs').select('user_id,months');const c={};(data||[]).forEach(r=>c[r.user_id]={months:r.months||{}});S.contribs=c}
+async function loadFamily(){const {data}=await sb.from('family_settings').select('goal').eq('id',1).maybeSingle();S.family={goal:data&&data.goal!=null?+data.goal:null}}
+let chan=null,startedFor=null;
+async function startFor(session){
+if(!session){S.uid=null;S.needAuth=true;S.loaded=false;S.meta=null;S.months={};S.contribs={};S.members={};startedFor=null;if(chan){sb.removeChannel(chan);chan=null}render();return}
+if(startedFor===session.user.id)return;startedFor=session.user.id;
+S.needAuth=false;S.uid=session.user.id;S.loaded=false;S.fatal=null;render();
+const u=session.user;const nm=(u.user_metadata&&u.user_metadata.name)||u.email.split('@')[0];
+const pr=await sb.from('profiles').upsert({id:u.id,display_name:nm},{onConflict:'id',ignoreDuplicates:true});
+if(pr.error){S.fatal='This email ('+u.email+') isn’t on the household list, so it can’t use this app. Ask the owner to add it in Supabase, or sign out and use another email.';$('#main').innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+'<button class="btn" data-so>Sign out</button></div>';return}
+try{await Promise.all([loadDocs(),loadContribs(),loadFamily(),loadNames()]);S.loaded=true}catch(e){console.error(e);S.fatal='Your budget could not be loaded. Check your connection and reopen the app.'}
+render();
+let t={};const later=(k,f)=>{clearTimeout(t[k]);t[k]=setTimeout(async()=>{try{await f()}catch(e){console.error(e)}render()},300)};
+chan=sb.channel('budget-'+u.id)
+ .on('postgres_changes',{event:'*',schema:'public',table:'user_docs',filter:'user_id=eq.'+u.id},()=>later('d',loadDocs))
+ .on('postgres_changes',{event:'*',schema:'public',table:'contribs'},()=>later('c',async()=>{await loadContribs();await loadNames()}))
+ .on('postgres_changes',{event:'*',schema:'public',table:'family_settings'},()=>later('f',loadFamily))
+ .subscribe();
+}
+
+/* ---------- start ---------- */
+const C=window.BUDGET_CONFIG||{};let sb=null;
+if(!C.supabaseUrl||!C.supabaseKey||C.supabaseUrl.startsWith("PASTE")||!window.supabase){S.fatal=!window.supabase?'The app could not load. Check your internet connection and reload.':'Setup isn’t finished: add your Supabase project URL and key to config.js.';render()}
+else{sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);render();
+sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPassword,0);setTimeout(()=>startFor(session),0)});}
+}
+</script>
+</body>
+</html>
