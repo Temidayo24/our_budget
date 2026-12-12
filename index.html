@@ -162,6 +162,16 @@ main{padding:32px 40px 48px}
 </style>
 <style>
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.pie{padding:18px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:640px){.pie{grid-template-columns:minmax(0,1fr)}.pie svg{max-width:240px;margin:0 auto}}
+.pie svg{width:100%;height:auto;display:block}
+.leg{display:grid;gap:2px}
+.lg{display:grid;grid-template-columns:12px minmax(0,1fr) auto 52px;column-gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.lg:first-child{border-top:0}
+.lg i{width:12px;height:12px;border-radius:3px}
+.lg .pc{text-align:right;color:var(--mut);font-size:14px}
+.lg .pb{grid-column:2/5;height:5px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:6px}
+.lg .pb span{display:block;height:100%;border-radius:3px}
 .chart{display:flex;align-items:flex-end;gap:6px;height:200px;overflow-x:auto;padding-bottom:2px}
 .chart .col{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
 .chart .bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--line)}
@@ -363,37 +373,38 @@ h+='</tbody></table></div><p class="sub" style="margin:0">To split savings, edit
 return h;
 }
 
+const PIE=[['#2F56B0','#fff'],['#E07A2E','#1A1D1B'],['#1F8A63','#fff'],['#C2417B','#fff'],['#7A5CC2','#fff'],['#E3B92E','#1A1D1B'],['#2A9BB3','#1A1D1B'],['#8A918C','#1A1D1B']];
 function reportsView(){
 const owners=[S.uid].concat(Object.keys(S.shared).filter(o=>o!==S.uid));
 if(S.repWho!=='all'&&!owners.includes(S.repWho))S.repWho='all';
 const sel=S.repWho==='all'?owners:[S.repWho];
-const docs=[];sel.forEach(o=>Object.values(docsOf(o)).forEach(d=>docs.push(d)));
-let h='<div class="top"><div><div class="sub">Every budgeted item over time</div><h1>Reports</h1></div>';
-h+='<div class="chips" role="group" aria-label="Report period"><button class="chip'+(S.repMode==='month'?' on':'')+'" data-rm="month">Month by month</button><button class="chip'+(S.repMode==='year'?' on':'')+'" data-rm="year">Year by year</button></div>';
-if(owners.length>1)h+='<div class="chips" role="group" aria-label="Whose budgets"><button class="chip sm'+(S.repWho==='all'?' dk':'')+'" data-rw="all">Both of us</button>'+owners.map(o=>'<button class="chip sm'+(S.repWho===o?' dk':'')+'" data-rw="'+esc(o)+'">'+esc(nameOf(o))+'</button>').join('')+'</div>';
-const years=[...new Set(docs.map(d=>d.month.slice(0,4)))].sort();
-if(!docs.length)return h+'</div><div class="card empty">No budgets yet.</div>';
-if(S.repMode==='month'){if(!years.includes(S.repYear))S.repYear=years.includes(today().slice(0,4))?today().slice(0,4):years[years.length-1];
- h+='<div class="chips" role="group" aria-label="Year">'+years.map(y=>'<button class="chip sm'+(y===S.repYear?' dk':'')+'" data-ry="'+y+'">'+y+'</button>').join('')+'</div>'}
-h+='</div>';
-const colOf=d=>S.repMode==='month'?d.month:d.month.slice(0,4);
-const use=docs.filter(d=>S.repMode==='year'||d.month.startsWith(S.repYear));
-const cols=[...new Set(use.map(colOf))].sort();
-const colLbl=c=>S.repMode==='month'?MN[+c.slice(5)-1].slice(0,3):c;
-const items={},budg={},spent={};
-use.forEach(d=>{const c=colOf(d);(d.items||[]).forEach(it=>{const k=String(it.name).trim().toLowerCase();const r=items[k]||(items[k]={name:String(it.name).trim(),v:{}});r.v[c]=Math.round(((r.v[c]||0)+(+it.amount||0))*100)/100;budg[c]=Math.round(((budg[c]||0)+(+it.amount||0))*100)/100});
- expenseRows(d).forEach(r=>spent[c]=Math.round(((spent[c]||0)+r.amt)*100)/100)});
-const max=Math.max(1,...cols.map(c=>Math.max(budg[c]||0,spent[c]||0)));
-const tB=Math.round(cols.reduce((a,c)=>a+(budg[c]||0),0)*100)/100,tS=Math.round(cols.reduce((a,c)=>a+(spent[c]||0),0)*100)/100;
-h+='<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><span class="lbl">Budgeted'+(S.repMode==='month'?' in '+esc(S.repYear):', all years')+'</span><b class="num">'+esc(eur(tB))+'</b></div><div class="card"><span class="lbl">Spent (paid, not savings)</span><b class="num" style="color:var(--b)">'+esc(eur(tS))+'</b></div></div>';
-h+='<section class="card" style="padding:16px"><div class="lh" style="margin-bottom:12px"><h2>Budgeted vs spent</h2><div style="display:flex;gap:12px;font-size:13px;color:var(--mut)"><span><i class="key" style="background:var(--g)"></i>Budgeted</span><span><i class="key" style="background:var(--b)"></i>Spent</span></div></div>';
-h+='<div class="chart" role="img" aria-label="Budgeted and spent per '+(S.repMode==='month'?'month':'year')+'">'+cols.map(c=>{const b=budg[c]||0,sp=spent[c]||0;return '<div class="col"><div class="bars"><i style="height:'+(b/max*100)+'%;background:var(--g)" title="Budgeted '+esc(eur(b))+'"></i><i style="height:'+(sp/max*100)+'%;background:var(--b)" title="Spent '+esc(eur(sp))+'"></i></div><span>'+esc(colLbl(c))+'</span></div>'}).join('')+'</div></section>';
-const rowsArr=Object.values(items).sort((a,b)=>a.name.localeCompare(b.name));
-h+='<div class="lh"><h2>All budgeted items</h2></div><div class="card scrollx"><table class="pv"><thead><tr><th>Item</th>'+cols.map(c=>'<th>'+esc(colLbl(c))+'</th>').join('')+'<th>Total</th></tr></thead><tbody>';
-const cell=v=>v?esc(eur(v)):'<span style="color:var(--mut)">—</span>';
-h+=rowsArr.map(r=>{const t=Math.round(cols.reduce((a,c)=>a+(r.v[c]||0),0)*100)/100;return '<tr><td>'+esc(r.name)+'</td>'+cols.map(c=>'<td>'+cell(r.v[c])+'</td>').join('')+'<td><b>'+cell(t)+'</b></td></tr>'}).join('');
-h+='</tbody><tfoot><tr><td>Total budgeted</td>'+cols.map(c=>'<td>'+cell(budg[c])+'</td>').join('')+'<td>'+cell(tB)+'</td></tr><tr class="sp"><td>Spent</td>'+cols.map(c=>'<td>'+cell(spent[c])+'</td>').join('')+'<td>'+cell(tS)+'</td></tr></tfoot></table></div>';
-h+='<p class="sub" style="margin:0">Items with the same name are added together across budgets. Sub-items are included in their main item. Spent uses “Actual spent” when entered and leaves out savings.'+(owners.length>1?' Your partner’s personal savings are not included.':'')+'</p>';
+const all=[];sel.forEach(o=>Object.values(docsOf(o)).forEach(d=>expenseRows(d).forEach(r=>all.push({...r,month:d.month}))));
+let h='<div class="top"><div><div class="sub">Where your expenses go, from items ticked as paid (savings not included)</div><h1>Reports</h1></div>';
+h+='<div class="chips" role="group" aria-label="Report period"><button class="chip'+(S.repMode==='month'?' on':'')+'" data-rm="month">By month</button><button class="chip'+(S.repMode==='year'?' on':'')+'" data-rm="year">By year</button></div>';
+if(owners.length>1)h+='<div class="chips" role="group" aria-label="Whose expenses"><button class="chip sm'+(S.repWho==='all'?' dk':'')+'" data-rw="all">Both of us</button>'+owners.map(o=>'<button class="chip sm'+(S.repWho===o?' dk':'')+'" data-rw="'+esc(o)+'">'+esc(nameOf(o))+'</button>').join('')+'</div>';
+const key=r=>S.repMode==='month'?r.month:r.month.slice(0,4);
+const periods=[...new Set(all.map(key))].sort();
+if(!periods.length)return h+'</div><div class="card empty">No expenses yet. Tick items as paid in the Budget section and they appear here.</div>';
+const now=S.repMode==='month'?today():today().slice(0,4);
+if(!periods.includes(S.repYear))S.repYear=periods.includes(now)?now:periods[periods.length-1];
+const lbl=p=>S.repMode==='month'?mShort(p):p;
+h+='<div class="chips" role="group" aria-label="'+(S.repMode==='month'?'Month':'Year')+'">'+periods.map(p=>'<button class="chip sm'+(p===S.repYear?' dk':'')+'" data-ry="'+p+'">'+esc(lbl(p))+'</button>').join('')+'</div></div>';
+const grp={};all.filter(r=>key(r)===S.repYear).forEach(r=>{const k=String(r.name).trim().toLowerCase();const g=grp[k]||(grp[k]={name:String(r.name).trim(),amt:0});g.amt+=r.amt});
+const list=Object.values(grp).map(g=>({name:g.name,amt:Math.round(g.amt*100)/100})).filter(g=>g.amt>0).sort((a,b)=>b.amt-a.amt);
+const tot=Math.round(list.reduce((a,g)=>a+g.amt,0)*100)/100;
+const top=list.length>8?list.slice(0,7):list;const rest=list.length>8?list.slice(7):[];
+const slices=top.map((g,i)=>({...g,c:PIE[i]})).concat(rest.length?[{name:'Other ('+rest.length+')',amt:Math.round(rest.reduce((a,g)=>a+g.amt,0)*100)/100,c:PIE[7]}]:[]);
+const pct=v=>tot?v/tot*100:0;const pf=v=>{const p=pct(v);return (p>=9.95||p===0?Math.round(p):p.toFixed(1))+'%'};
+let ang=-Math.PI/2,svg='';const R=90,C=100;
+slices.forEach(sl=>{const f=sl.amt/tot,a2=ang+f*Math.PI*2;
+ if(f>=0.9999)svg+='<circle cx="100" cy="100" r="90" fill="'+sl.c[0]+'"/>';
+ else{const x1=C+R*Math.cos(ang),y1=C+R*Math.sin(ang),x2=C+R*Math.cos(a2),y2=C+R*Math.sin(a2);svg+='<path d="M100 100L'+x1.toFixed(2)+' '+y1.toFixed(2)+'A90 90 0 '+(f>0.5?1:0)+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)+'Z" fill="'+sl.c[0]+'" stroke="var(--card)" stroke-width="1.5"/>'}
+ if(f>=0.06){const m=(ang+a2)/2,rr=f>=0.9999?0:58;svg+='<text x="'+(C+rr*Math.cos(m)).toFixed(1)+'" y="'+(C+rr*Math.sin(m)).toFixed(1)+'" fill="'+sl.c[1]+'" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">'+pf(sl.amt)+'</text>'}
+ ang=a2});
+h+='<section class="inc" aria-label="Total expenses"><div class="row"><span style="opacity:.85;font-size:14px">Expenses in '+esc(S.repMode==='month'?mLabel(S.repYear):S.repYear)+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div></section>';
+h+='<section class="card pie"><svg viewBox="0 0 200 200" role="img" aria-label="Pie chart of expenses: '+esc(slices.map(sl=>sl.name+' '+pf(sl.amt)).join(', '))+'">'+svg+'</svg>';
+h+='<div class="leg">'+list.map((g,i)=>{const c=(top.includes(g)?PIE[i]:PIE[7])[0];return '<div class="lg"><i style="background:'+c+'"></i><span class="ln3">'+esc(g.name)+'</span><b>'+esc(eur(g.amt))+'</b><span class="pc">'+pf(g.amt)+'</span><span class="pb"><span style="width:'+pct(g.amt).toFixed(1)+'%;background:'+c+'"></span></span></div>'}).join('')+'</div></section>';
+h+='<p class="sub" style="margin:0">Items with the same name are added together. Amounts use “Actual spent” when entered, otherwise the planned amount.'+(owners.length>1?' Your partner’s personal savings are never included.':'')+'</p>';
 return h;
 }
 
