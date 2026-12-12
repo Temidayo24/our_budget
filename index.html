@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Budget</title>
+<title>Pennywise</title>
 <meta name="theme-color" content="#1F5C46">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Budget">
+<meta name="apple-mobile-web-app-title" content="Pennywise">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,10 +35,10 @@ main{padding:20px 16px 100px;max-width:980px;width:100%;margin:0 auto;display:fl
 .tabs{position:fixed;left:0;right:0;bottom:0;height:68px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{border:0;background:none;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs button[aria-current=page],.nav button[aria-current=page]{color:var(--g);font-weight:600}
-.mbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 14px) 12px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.mbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 14px) 12px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
 .mbar .brand{font-size:19px}.mbar .logo{width:30px;height:30px}
 .hb{width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:var(--ink)}
-.mmenu{position:absolute;left:12px;top:calc(100% + 6px);min-width:210px;padding:6px;display:grid;gap:2px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.mmenu{position:absolute;right:12px;top:calc(100% + 6px);min-width:210px;padding:6px;display:grid;gap:2px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .mmenu[hidden],.hb[hidden]{display:none}
 .mi{min-height:48px;border:0;background:none;border-radius:8px;text-align:left;padding:0 12px;font-size:16px;display:flex;align-items:center;gap:10px;justify-content:flex-start}
 .mi:hover{background:var(--bg)}
@@ -87,13 +87,13 @@ main{padding:32px 40px 48px}
 </style>
 
 <header class="mbar">
+<div class="brand"><span class="logo">P</span>Pennywise</div>
 <button type="button" class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div class="brand"><span class="logo">B</span>Our Budget</div>
 <div class="mmenu card" id="mmenu" hidden><button type="button" class="mi tt" data-tt></button><button type="button" class="mi" data-so><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </header>
 <div class="app">
 <aside class="side">
-<div class="brand"><span class="logo">B</span>Our Budget</div>
+<div class="brand"><span class="logo">P</span>Pennywise</div>
 <nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="expenses">Expenses</button><button data-v="savings">Savings</button><button data-v="reports">Reports</button></nav>
 <div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn tt" data-tt id="tts"></button><button class="btn" id="so" data-so hidden>Sign out</button></div>
 </aside>
@@ -542,7 +542,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- auth ---------- */
 function authView(){const up=S.authMode==='up';
-return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><span class="logo">B</span>Our Budget</div>'+themeBtn()+'</div>'+
+return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><span class="logo">P</span>Pennywise</div>'+themeBtn()+'</div>'+
 '<h1 style="margin:0;font-size:28px">'+(up?'Create your account':'Sign in')+'</h1>'+
 (S.authMsg?'<div class="card" style="padding:12px 14px;background:var(--gbg);color:var(--g);border:0;font-size:15px">'+esc(S.authMsg)+'</div>':'')+
 '<form id="af" style="display:grid;gap:14px">'+(up?'<div class="fld"><label for="an">Your name</label><input id="an" autocomplete="name" maxlength="40"></div>':'')+
