@@ -261,7 +261,12 @@ Object.values(S.months).forEach(d=>{const s=sums(d);if(!s.joint&&!s.jointPaid)re
 S.contribs={...S.contribs,[S.uid]:{months}};save('contribs/'+S.uid,{months});
 }
 function saveMeta(meta){S.meta=meta;save(P()+'/meta',meta);save('shared/meta',{budgets:meta.budgets||[]})}
-function saveMonth(doc){S.months[mkey(doc.budgetId,doc.month)]=doc;save(P()+'/'+mkey(doc.budgetId,doc.month),doc);save('shared/'+mkey(doc.budgetId,doc.month),sanitize(doc));pushContribs();render()}
+/* a main item with sub-items: amount = sum of sub-items, ticked only when every sub-item is ticked */
+function normalize(doc){(doc?.items||[]).forEach(it=>{const subs=it.subs||[];if(!subs.length)return;
+ it.amount=Math.round(subs.reduce((a,x)=>a+(+x.amount||0),0)*100)/100;
+ it.actual=subs.some(x=>x.actual!=null)?Math.round(subs.reduce((a,x)=>a+(x.actual!=null?+x.actual:+x.amount||0),0)*100)/100:null;
+ const all=subs.every(x=>x.paid);if(all&&!it.paid)it.paidAt=subs.map(x=>x.paidAt||'').sort().pop()||new Date().toISOString();if(!all)delete it.paidAt;it.paid=all});return doc}
+function saveMonth(doc){normalize(doc);S.months[mkey(doc.budgetId,doc.month)]=doc;save(P()+'/'+mkey(doc.budgetId,doc.month),doc);save('shared/'+mkey(doc.budgetId,doc.month),sanitize(doc));pushContribs();render()}
 function nameOf(id){return id===S.uid?'You':(S.names[id]||'Your partner')}
 async function loadNames(){const {data}=await sb.from('profiles').select('id,display_name');(data||[]).forEach(p=>{S.names[p.id]=p.display_name||'';S.members[p.id]=1});render()}
 
@@ -305,7 +310,7 @@ const items=d.items||[];
 if(!items.length)h+='<div class="empty">'+(R?'No items yet.':'No items yet. Tap “Add item”.')+'</div>';
 items.forEach(it=>{
  const subs=it.subs||[];const subSum=subs.reduce((a,x)=>a+(+x.amount||0),0);
- const note=subs.length?(subs.length+' sub-item'+(subs.length>1?'s':'')+(Math.round(subSum*100)!==Math.round((+it.amount||0)*100)?' · '+eur(subSum)+' of '+eur(it.amount)+' split':'')):'';
+ const note=subs.length?(subs.length+' sub-item'+(subs.length>1?'s':'')+' · total of sub-items'):'';
  h+=row(it,null,note,subs.length>0,R);
  subs.forEach(sb=>h+=row(sb,it,'',false,R));
 });
@@ -428,7 +433,7 @@ document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.repMode=b.dat
 document.querySelectorAll('[data-ry]').forEach(b=>b.onclick=()=>{S.repYear=b.dataset.ry;render()});
 document.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{S.repWho=b.dataset.rw;render()});on('nm',newMonth);on('sal',salary);on('add',()=>itemDlg(null));
 on('fg',()=>goalDlg('family'));on('pgb',()=>goalDlg('personal'));
-document.querySelectorAll('[data-pay]').forEach(c=>c.onchange=()=>{const d=clone(curDoc());const f=find(d,c.dataset.pay);if(f){f.it.paid=c.checked;if(c.checked)f.it.paidAt=new Date().toISOString();else delete f.it.paidAt;saveMonth(d)}});
+document.querySelectorAll('[data-pay]').forEach(c=>c.onchange=()=>{const d=clone(curDoc());const f=find(d,c.dataset.pay);if(f){const now=new Date().toISOString();const set=x=>{x.paid=c.checked;if(c.checked)x.paidAt=x.paidAt&&x.paid?x.paidAt:now;else delete x.paidAt};set(f.it);if(!f.parent)(f.it.subs||[]).forEach(x=>{if(x.paid!==c.checked||!c.checked)set(x)});saveMonth(d)}});
 document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>itemDlg(b.dataset.ed));
 document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delDlg(b.dataset.del));
 }
@@ -453,12 +458,13 @@ function itemDlg(id){const d=curDoc();const f=id?find(d,id):null;const it=f?.it;
 const parents=(d.items||[]).filter(x=>x.id!==id);
 dlg('<h2 id="dt">'+(it?'Edit item':'Add budget item')+'</h2><form id="f" style="display:grid;gap:14px">'+
 '<div class="fld"><label for="n">Name</label><input id="n" maxlength="60" value="'+esc(it?.name||'')+'" autocomplete="off"></div>'+
+(isParent?'<div class="card" style="padding:12px 14px;background:var(--bg);font-size:14px;display:grid;gap:4px"><div class="lh"><span class="sub">Planned (total of sub-items)</span><b>'+esc(eur(it.amount))+'</b></div>'+(it.actual!=null?'<div class="lh"><span class="sub">Actual (total of sub-items)</span><b>'+esc(eur(it.actual))+'</b></div>':'')+'<span class="sub" style="font-size:13px">Change the amounts on the sub-items.</span></div>':
 '<div class="fld"><label for="a">Planned amount (€)</label><input id="a" inputmode="decimal" placeholder="0.00" value="'+(it?.amount??'')+'"></div>'+
-'<div class="fld"><label for="ac">Actual spent (€, optional)</label><input id="ac" inputmode="decimal" placeholder="Leave empty if same" value="'+(it?.actual??'')+'"></div>'+
+'<div class="fld"><label for="ac">Actual spent (€, optional)</label><input id="ac" inputmode="decimal" placeholder="Leave empty if same" value="'+(it?.actual??'')+'"></div>')+
 '<div class="fld"><label for="k">Savings type</label><select id="k">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'"'+((it?.kind||'none')===k?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></div>'+
 (isParent?'':'<div class="fld"><label for="pa">Belongs to</label><select id="pa"><option value="">Main item (not a sub-item)</option>'+parents.map(p=>'<option value="'+esc(p.id)+'"'+(f?.parent?.id===p.id?' selected':'')+'>Sub-item of '+esc(p.name)+'</option>').join('')+'</select></div>')+
 '<div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">'+(it?'Save':'Add item')+'</button></div></form>',()=>{
-$('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim(),a=num($('#a').value),ac=num($('#ac').value);
+$('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim(),a=isParent?it.amount:num($('#a').value),ac=isParent?it.actual:num($('#ac').value);
 if(!name){$('#e').textContent='Give the item a name.';return}if(a==null||isNaN(a)||a<0){$('#e').textContent='Enter a valid planned amount.';return}if(isNaN(ac)){$('#e').textContent='Enter a valid actual amount, or leave it empty.';return}
 const nd=clone(d);nd.items=nd.items||[];const pa=isParent?'':$('#pa').value;
 let obj;if(id){const ff=find(nd,id);obj=ff.it;if(ff.parent)ff.parent.subs=ff.parent.subs.filter(x=>x.id!==id);else if(!isParent)nd.items=nd.items.filter(x=>x.id!==id)}
@@ -545,10 +551,10 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-so]'))sb.auth.s
 
 /* ---------- data ---------- */
 async function loadDocs(){const {data,error}=await sb.from('user_docs').select('doc_id,data').eq('user_id',S.uid);if(error)throw error;
-const months={};let meta=null;data.forEach(r=>{if(r.doc_id==='meta')meta=r.data;else if(r.doc_id.startsWith('m_'))months[r.doc_id]=r.data});S.months=months;S.meta=meta}
+const months={};let meta=null;data.forEach(r=>{if(r.doc_id==='meta')meta=r.data;else if(r.doc_id.startsWith('m_'))months[r.doc_id]=normalize(r.data)});S.months=months;S.meta=meta}
 async function loadContribs(){const {data}=await sb.from('contribs').select('user_id,months');const c={};(data||[]).forEach(r=>c[r.user_id]={months:r.months||{}});S.contribs=c}
 async function loadShared(){const {data,error}=await sb.from('shared_docs').select('user_id,doc_id,data').neq('user_id',S.uid);if(error)throw error;
-const sh={};data.forEach(r=>{const x=sh[r.user_id]||(sh[r.user_id]={meta:null,months:{}});if(r.doc_id==='meta')x.meta=r.data;else if(r.doc_id.startsWith('m_'))x.months[r.doc_id]=r.data});S.shared=sh}
+const sh={};data.forEach(r=>{const x=sh[r.user_id]||(sh[r.user_id]={meta:null,months:{}});if(r.doc_id==='meta')x.meta=r.data;else if(r.doc_id.startsWith('m_'))x.months[r.doc_id]=normalize(r.data)});S.shared=sh}
 async function syncShared(){const now=new Date().toISOString();const rows=Object.entries(S.months).map(([k,d])=>({user_id:S.uid,doc_id:k,data:sanitize(d),updated_at:now}));
 if(S.meta)rows.push({user_id:S.uid,doc_id:'meta',data:{budgets:S.meta.budgets||[]},updated_at:now});if(rows.length){const r=await sb.from('shared_docs').upsert(rows);if(r.error)console.error(r.error)}}
 async function loadFamily(){let r=await sb.from('family_settings').select('goal,goal_by').eq('id',1).maybeSingle();if(r.error)r=await sb.from('family_settings').select('goal').eq('id',1).maybeSingle();const data=r.data;S.family={goal:data&&data.goal!=null?+data.goal:null,goalBy:(data&&data.goal_by)||null}}
