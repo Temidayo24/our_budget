@@ -32,7 +32,7 @@ button{cursor:pointer}
 .app{display:grid;min-height:100vh}
 .side{display:none}
 main{padding:16px 16px 100px;max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-.tabs{position:fixed;left:0;right:0;bottom:0;height:68px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;height:68px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{border:0;background:none;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs button[aria-current=page],.nav button[aria-current=page]{color:var(--g);font-weight:600}
 @media(min-width:900px){
@@ -64,6 +64,7 @@ main{padding:32px 40px 48px}
 .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
 .tj{background:var(--bbg);color:var(--b)}.tp{background:var(--gbg);color:var(--g)}.ts{background:var(--bg);color:var(--mut)}
 .empty{padding:28px 20px;text-align:center;color:var(--mut)}
+.ln2{border:1px solid var(--line);background:var(--card);color:var(--g);min-height:32px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600}
 .pw{position:relative}.pw input{width:100%;padding-right:52px}
 .eye{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;border-radius:8px;color:var(--mut);display:grid;place-items:center}
 .tt{display:inline-flex;align-items:center;gap:8px;justify-content:center}
@@ -73,7 +74,7 @@ main{padding:32px 40px 48px}
 <div class="app">
 <aside class="side">
 <div class="brand"><span class="logo">B</span>Our Budget</div>
-<nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="expenses">Expenses</button><button data-v="savings">Savings</button></nav>
+<nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="expenses">Expenses</button><button data-v="savings">Savings</button><button data-v="reports">Reports</button></nav>
 <div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn tt" data-tt id="tts"></button><button class="btn" id="so" data-so hidden>Sign out</button></div>
 </aside>
 
@@ -84,6 +85,7 @@ main{padding:32px 40px 48px}
 <button data-v="budget"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Budget</button>
 <button data-v="expenses"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Expenses</button>
 <button data-v="savings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4zM2 10l10-6 10 6"/></svg>Savings</button>
+<button data-v="reports"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</button>
 </nav>
 
 <style>
@@ -152,6 +154,21 @@ main{padding:32px 40px 48px}
 .acts{display:flex;gap:10px}.acts .btn{flex:1}
 .err{color:var(--red);font-size:14px}
 </style>
+<style>
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.chart{display:flex;align-items:flex-end;gap:6px;height:200px;overflow-x:auto;padding-bottom:2px}
+.chart .col{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.chart .bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--line)}
+.chart .bars i{display:block;width:40%;max-width:22px;min-height:1px;border-radius:4px 4px 0 0}
+.chart span{font-size:12px;color:var(--mut)}
+.scrollx{overflow-x:auto}
+.pv{border-collapse:collapse;font-size:14px;min-width:100%}
+.pv th,.pv td{padding:10px 12px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}
+.pv thead th{border-top:0;font-size:12px;color:var(--mut);font-weight:600}
+.pv th:first-child,.pv td:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:500}
+.pv tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+.pv tfoot tr.sp td{border-top:1px solid var(--line);color:var(--b)}
+</style>
 <div id="dlg"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
@@ -172,7 +189,7 @@ const KIND={none:'Not savings',savings:'Savings (not split yet)',joint:'Joint sa
 const TAG={joint:'<span class="tag tj">Family savings</span>',personal:'<span class="tag tp">Only you</span>',savings:'<span class="tag ts">Savings</span>'};
 const TRASH='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
-const S={members:{},needAuth:false,authMode:'in',authMsg:'',view:['#savings','#expenses'].includes(location.hash)?location.hash.slice(1):'budget',owner:null,shared:{},expMonth:null,expWho:'all',db:null,user:null,uid:null,meta:null,months:{},loaded:false,contribs:{},family:{},names:{},bid:null,month:null,fail:null};
+const S={members:{},needAuth:false,authMode:'in',authMsg:'',view:['#savings','#expenses','#reports'].includes(location.hash)?location.hash.slice(1):'budget',owner:null,shared:{},expMonth:null,expWho:'all',repMode:'month',repYear:null,repWho:'all',db:null,user:null,uid:null,meta:null,months:{},loaded:false,contribs:{},family:{},names:{},bid:null,month:null,fail:null};
 const P=()=>'data/users/'+S.uid;
 
 /* ---------- writes: one at a time per doc ---------- */
@@ -194,6 +211,11 @@ const metaOf=o=>o===S.uid?S.meta:(S.shared[o]||{}).meta;
 const curDoc=()=>docsOf(own())[mkey(S.bid,S.month)];
 const monthsOf=b=>Object.values(docsOf(own())).filter(d=>d.budgetId===b).map(d=>d.month).sort();
 /* the copy your partner sees: personal savings removed */
+const isSav=it=>it&&['savings','joint','personal'].includes(it.kind);
+/* paid spending in a month: savings never count */
+function expenseRows(d){const out=[];(d?.items||[]).forEach(it=>{const subs=it.subs||[];
+ if(it.paid&&!isSav(it)){let amt=it.actual!=null?+it.actual:+it.amount||0;if(it.actual==null)amt-=subs.filter(isSav).reduce((a,x)=>a+(+x.amount||0),0);if(amt>0)out.push({name:it.name,amt:Math.round(amt*100)/100,at:it.paidAt||null,kind:it.kind})}
+ if(!it.paid&&!isSav(it))subs.forEach(x=>{if(x.paid&&!isSav(x))out.push({name:it.name+' · '+x.name,amt:x.actual!=null?+x.actual:+x.amount||0,at:x.paidAt||null,kind:x.kind})})});return out}
 function sanitize(doc){const d=clone(doc);d.items=(d.items||[]).filter(it=>it.kind!=='personal').map(it=>{const subs=it.subs||[];if(subs.length){const hid=subs.filter(x=>x.kind==='personal').reduce((a,x)=>a+(+x.amount||0),0);it.subs=subs.filter(x=>x.kind!=='personal');if(hid)it.amount=Math.round(((+it.amount||0)-hid)*100)/100;if(!it.subs.length)delete it.subs}return it});return d}
 function each(doc,fn){(doc?.items||[]).forEach(it=>{fn(it,null);(it.subs||[]).forEach(s=>fn(s,it))})}
 function sums(doc){
@@ -231,7 +253,7 @@ if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;ju
 if(S.needAuth){m.innerHTML=authView();bindAuth();return}
 if(!S.loaded){m.innerHTML='<div class="empty">Loading your budget…</div>';return}
 if(!S.meta){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center"><h1 style="margin:0;font-size:28px;color:var(--ink)">Welcome</h1><p style="margin:0">Your budgets are private to you. Family savings are shared with your household.</p><button class="btn pri" id="start">Create my first budget</button></div>';$('#start').onclick=()=>newBudget(true);return}
-m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():S.view==='expenses'?expensesView():savingsView())+'<div class="tabs-so" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:8px">'+themeBtn()+'<button class="btn" data-so>Sign out</button></div>';
+m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():S.view==='expenses'?expensesView():S.view==='reports'?reportsView():savingsView())+'<div class="tabs-so" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:8px">'+themeBtn()+'<button class="btn" data-so>Sign out</button></div>';
 if(S.fail)$('#dfail').onclick=()=>{S.fail=null;render()};
 bind();
 }
@@ -244,7 +266,7 @@ if(!all.find(b=>b.o===own()&&b.id===S.bid)){S.owner=S.uid;S.bid=mine[0]?.id}
 const ms=monthsOf(S.bid);
 if(!ms.includes(S.month)){const t=today();S.month=ms.includes(t)?t:(ms.find(x=>x>t)||ms[ms.length-1]||null)}
 const cur=all.find(b=>b.o===own()&&b.id===S.bid)||{};const R=ro();
-let h='<div class="top"><div><div class="sub">'+(R?esc(nameOf(own()))+'’s · ':'')+esc(cur.name||'')+'</div><h1>'+(S.month?esc(mLabel(S.month)):'No months yet')+'</h1></div>';
+let h='<div class="top"><div><div class="sub" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+(R?esc(nameOf(own()))+'’s · ':'')+esc(cur.name||'')+(R?'':' <button class="ln2" id="rnb">Rename</button>')+'</div><h1>'+(S.month?esc(mLabel(S.month)):'No months yet')+'</h1></div>';
 h+='<div class="chips" role="group" aria-label="Budgets">'+all.map(b=>'<button class="chip'+(b.o===own()&&b.id===S.bid?' on':'')+'" data-b="'+esc(b.o+'|'+b.id)+'">'+(b.o===S.uid?'':esc(nameOf(b.o))+'’s ')+esc(b.name)+'</button>').join('')+'<button class="chip add" id="nb">+ New budget</button></div>';
 h+='<div class="chips" role="group" aria-label="Months">'+ms.map(x=>'<button class="chip sm'+(x===S.month?' dk':'')+'" data-m="'+x+'">'+esc(mShort(x))+'</button>').join('')+(R?'':'<button class="chip sm add" id="nm">+ Month</button>')+'</div></div>';
 if(R)h+='<div class="card" style="padding:12px 16px;background:var(--bbg);color:var(--b);border:0;font-size:14px">You’re viewing '+esc(nameOf(own()))+'’s budget. Only they can change it, and their personal savings are hidden.</div>';
@@ -280,13 +302,12 @@ function expensesView(){
 const owners=[S.uid].concat(Object.keys(S.shared).filter(o=>o!==S.uid));
 const rows=[];const monthSet=new Set();
 owners.forEach(o=>{const meta=metaOf(o)||{};const bn=id=>((meta.budgets||[]).find(b=>b.id===id)||{}).name||'';
- Object.values(docsOf(o)).forEach(d=>{each(d,(it,parent)=>{if(!it.paid||(parent&&parent.paid))return;
-  monthSet.add(d.month);rows.push({o,month:d.month,name:parent?parent.name+' · '+it.name:it.name,budget:bn(d.budgetId),amt:it.actual!=null?+it.actual:+it.amount||0,at:it.paidAt||null,kind:it.kind})})})});
+ Object.values(docsOf(o)).forEach(d=>{expenseRows(d).forEach(r=>{monthSet.add(d.month);rows.push({o,month:d.month,name:r.name,budget:bn(d.budgetId),amt:r.amt,at:r.at,kind:r.kind})})})});
 const months=[...monthSet].sort();
 if(!months.includes(S.expMonth)){const t=today();S.expMonth=months.includes(t)?t:months[months.length-1]||null}
 if(S.expWho!=='all'&&!owners.includes(S.expWho))S.expWho='all';
-let h='<div class="top"><div><div class="sub">Everything ticked as paid in your budgets</div><h1>Expenses</h1></div>';
-if(!months.length)return h+'</div><div class="card empty">Nothing paid yet. Tick items as paid in the Budget section and they appear here.</div>';
+let h='<div class="top"><div><div class="sub">Everything ticked as paid in your budgets, not counting savings</div><h1>Expenses</h1></div>';
+if(!months.length)return h+'</div><div class="card empty">Nothing paid yet. Tick items as paid in the Budget section and they appear here. Savings are not counted as expenses.</div>';
 h+='<div class="chips" role="group" aria-label="Months">'+months.map(x=>'<button class="chip sm'+(x===S.expMonth?' dk':'')+'" data-em="'+x+'">'+esc(mShort(x))+'</button>').join('')+'</div>';
 h+='<div class="chips" role="group" aria-label="Whose expenses"><button class="chip'+(S.expWho==='all'?' on':'')+'" data-ew="all">Both of us</button>'+owners.map(o=>'<button class="chip'+(S.expWho===o?' on':'')+'" data-ew="'+esc(o)+'">'+esc(nameOf(o))+'</button>').join('')+'</div></div>';
 const list=rows.filter(r=>r.month===S.expMonth&&(S.expWho==='all'||r.o===S.expWho)).sort((a,b)=>(a.o===b.o?0:a.o===S.uid?-1:1)||String(b.at||'').localeCompare(String(a.at||'')));
@@ -298,7 +319,7 @@ h+='</section><div class="card" style="overflow:hidden">';
 const fmtD=x=>{if(!x)return '';const d=new Date(x);return d.getDate()+' '+MN[d.getMonth()].slice(0,3)};
 h+=list.length?list.map(r=>'<div class="it"><div class="nm" style="padding:8px 0"><span>'+esc(r.name)+'</span><small>'+esc(nameOf(r.o))+(r.budget?' · '+esc(r.budget):'')+(r.at?' · paid '+esc(fmtD(r.at)):'')+(TAG[r.kind]?' '+TAG[r.kind]:'')+'</small></div><div class="am" style="padding-right:12px">'+esc(eur(r.amt))+'</div></div>').join(''):'<div class="empty">Nothing paid this month for this person.</div>';
 h+='<div class="tot"><span>Total paid</span><span class="num">'+esc(eur(tot))+'</span></div></div>';
-h+='<p class="sub" style="margin:0">Amounts use “Actual spent” when you entered one, otherwise the planned amount. Personal savings stay private to each person.</p>';
+h+='<p class="sub" style="margin:0">Amounts use “Actual spent” when you entered one, otherwise the planned amount. Savings are not counted as expenses.</p>';
 return h;
 }
 
@@ -329,6 +350,40 @@ h+='</tbody></table></div><p class="sub" style="margin:0">To split savings, edit
 return h;
 }
 
+function reportsView(){
+const owners=[S.uid].concat(Object.keys(S.shared).filter(o=>o!==S.uid));
+if(S.repWho!=='all'&&!owners.includes(S.repWho))S.repWho='all';
+const sel=S.repWho==='all'?owners:[S.repWho];
+const docs=[];sel.forEach(o=>Object.values(docsOf(o)).forEach(d=>docs.push(d)));
+let h='<div class="top"><div><div class="sub">Every budgeted item over time</div><h1>Reports</h1></div>';
+h+='<div class="chips" role="group" aria-label="Report period"><button class="chip'+(S.repMode==='month'?' on':'')+'" data-rm="month">Month by month</button><button class="chip'+(S.repMode==='year'?' on':'')+'" data-rm="year">Year by year</button></div>';
+if(owners.length>1)h+='<div class="chips" role="group" aria-label="Whose budgets"><button class="chip sm'+(S.repWho==='all'?' dk':'')+'" data-rw="all">Both of us</button>'+owners.map(o=>'<button class="chip sm'+(S.repWho===o?' dk':'')+'" data-rw="'+esc(o)+'">'+esc(nameOf(o))+'</button>').join('')+'</div>';
+const years=[...new Set(docs.map(d=>d.month.slice(0,4)))].sort();
+if(!docs.length)return h+'</div><div class="card empty">No budgets yet.</div>';
+if(S.repMode==='month'){if(!years.includes(S.repYear))S.repYear=years.includes(today().slice(0,4))?today().slice(0,4):years[years.length-1];
+ h+='<div class="chips" role="group" aria-label="Year">'+years.map(y=>'<button class="chip sm'+(y===S.repYear?' dk':'')+'" data-ry="'+y+'">'+y+'</button>').join('')+'</div>'}
+h+='</div>';
+const colOf=d=>S.repMode==='month'?d.month:d.month.slice(0,4);
+const use=docs.filter(d=>S.repMode==='year'||d.month.startsWith(S.repYear));
+const cols=[...new Set(use.map(colOf))].sort();
+const colLbl=c=>S.repMode==='month'?MN[+c.slice(5)-1].slice(0,3):c;
+const items={},budg={},spent={};
+use.forEach(d=>{const c=colOf(d);(d.items||[]).forEach(it=>{const k=String(it.name).trim().toLowerCase();const r=items[k]||(items[k]={name:String(it.name).trim(),v:{}});r.v[c]=Math.round(((r.v[c]||0)+(+it.amount||0))*100)/100;budg[c]=Math.round(((budg[c]||0)+(+it.amount||0))*100)/100});
+ expenseRows(d).forEach(r=>spent[c]=Math.round(((spent[c]||0)+r.amt)*100)/100)});
+const max=Math.max(1,...cols.map(c=>Math.max(budg[c]||0,spent[c]||0)));
+const tB=Math.round(cols.reduce((a,c)=>a+(budg[c]||0),0)*100)/100,tS=Math.round(cols.reduce((a,c)=>a+(spent[c]||0),0)*100)/100;
+h+='<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><span class="lbl">Budgeted'+(S.repMode==='month'?' in '+esc(S.repYear):', all years')+'</span><b class="num">'+esc(eur(tB))+'</b></div><div class="card"><span class="lbl">Spent (paid, not savings)</span><b class="num" style="color:var(--b)">'+esc(eur(tS))+'</b></div></div>';
+h+='<section class="card" style="padding:16px"><div class="lh" style="margin-bottom:12px"><h2>Budgeted vs spent</h2><div style="display:flex;gap:12px;font-size:13px;color:var(--mut)"><span><i class="key" style="background:var(--g)"></i>Budgeted</span><span><i class="key" style="background:var(--b)"></i>Spent</span></div></div>';
+h+='<div class="chart" role="img" aria-label="Budgeted and spent per '+(S.repMode==='month'?'month':'year')+'">'+cols.map(c=>{const b=budg[c]||0,sp=spent[c]||0;return '<div class="col"><div class="bars"><i style="height:'+(b/max*100)+'%;background:var(--g)" title="Budgeted '+esc(eur(b))+'"></i><i style="height:'+(sp/max*100)+'%;background:var(--b)" title="Spent '+esc(eur(sp))+'"></i></div><span>'+esc(colLbl(c))+'</span></div>'}).join('')+'</div></section>';
+const rowsArr=Object.values(items).sort((a,b)=>a.name.localeCompare(b.name));
+h+='<div class="lh"><h2>All budgeted items</h2></div><div class="card scrollx"><table class="pv"><thead><tr><th>Item</th>'+cols.map(c=>'<th>'+esc(colLbl(c))+'</th>').join('')+'<th>Total</th></tr></thead><tbody>';
+const cell=v=>v?esc(eur(v)):'<span style="color:var(--mut)">—</span>';
+h+=rowsArr.map(r=>{const t=Math.round(cols.reduce((a,c)=>a+(r.v[c]||0),0)*100)/100;return '<tr><td>'+esc(r.name)+'</td>'+cols.map(c=>'<td>'+cell(r.v[c])+'</td>').join('')+'<td><b>'+cell(t)+'</b></td></tr>'}).join('');
+h+='</tbody><tfoot><tr><td>Total budgeted</td>'+cols.map(c=>'<td>'+cell(budg[c])+'</td>').join('')+'<td>'+cell(tB)+'</td></tr><tr class="sp"><td>Spent</td>'+cols.map(c=>'<td>'+cell(spent[c])+'</td>').join('')+'<td>'+cell(tS)+'</td></tr></tfoot></table></div>';
+h+='<p class="sub" style="margin:0">Items with the same name are added together across budgets. Sub-items are included in their main item. Spent uses “Actual spent” when entered and leaves out savings.'+(owners.length>1?' Your partner’s personal savings are not included.':'')+'</p>';
+return h;
+}
+
 /* ---------- events ---------- */
 function bind(){
 document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const [o,id]=b.dataset.b.split('|');S.owner=o;S.bid=id;S.month=null;render()});
@@ -336,7 +391,10 @@ document.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{S.expMonth=b.da
 document.querySelectorAll('[data-ew]').forEach(b=>b.onclick=()=>{S.expWho=b.dataset.ew;render()});
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.month=b.dataset.m;render()});
 const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
-on('nb',()=>newBudget(false));on('nm',newMonth);on('sal',salary);on('add',()=>itemDlg(null));
+on('nb',()=>newBudget(false));on('rnb',renameBudget);
+document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.repMode=b.dataset.rm;render()});
+document.querySelectorAll('[data-ry]').forEach(b=>b.onclick=()=>{S.repYear=b.dataset.ry;render()});
+document.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{S.repWho=b.dataset.rw;render()});on('nm',newMonth);on('sal',salary);on('add',()=>itemDlg(null));
 on('fg',()=>goalDlg('family'));on('pgb',()=>goalDlg('personal'));
 document.querySelectorAll('[data-pay]').forEach(c=>c.onchange=()=>{const d=clone(curDoc());const f=find(d,c.dataset.pay);if(f){f.it.paid=c.checked;if(c.checked)f.it.paidAt=new Date().toISOString();else delete f.it.paidAt;saveMonth(d)}});
 document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>itemDlg(b.dataset.ed));
@@ -345,7 +403,7 @@ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delDlg(b.datase
 const clone=o=>JSON.parse(JSON.stringify(o));
 function find(d,id){for(const it of d.items||[]){if(it.id===id)return{it,parent:null};for(const s of it.subs||[])if(s.id===id)return{it:s,parent:it}}return null}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;history.replaceState(null,'','#'+S.view);render();scrollTo(0,0)});
-addEventListener('hashchange',()=>{S.view=['#savings','#expenses'].includes(location.hash)?location.hash.slice(1):'budget';render()});
+addEventListener('hashchange',()=>{S.view=['#savings','#expenses','#reports'].includes(location.hash)?location.hash.slice(1):'budget';render()});
 
 /* ---------- dialogs ---------- */
 let lastFocus=null;
@@ -387,6 +445,11 @@ dlg('<h2 id="dt">'+(first?'Create your budget':'New budget')+'</h2><p>Your budge
 $('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name){$('#e').textContent='Give the budget a name.';return}
 const meta=clone(S.meta||{budgets:[],personalGoal:null});const b={id:uid_(),name};meta.budgets.push(b);saveMeta(meta);
 const m=today();const doc={budgetId:b.id,month:m,salary:null,items:[]};S.owner=S.uid;S.bid=b.id;S.month=m;saveMonth(doc);close()}})}
+
+function renameBudget(){const meta=S.meta;const b=(meta.budgets||[]).find(x=>x.id===S.bid);if(!b)return;
+dlg('<h2 id="dt">Rename budget</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Budget name</label><input id="n" maxlength="40" value="'+esc(b.name)+'"></div><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save name</button></div></form>',()=>{
+$('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name){$('#e').textContent='Give the budget a name.';return}
+const m=clone(meta);m.budgets.find(x=>x.id===S.bid).name=name;saveMeta(m);render();close()}})}
 
 function newMonth(){const ms=monthsOf(S.bid);const last=ms[ms.length-1];const m=last?nextM(last):today();
 dlg('<h2 id="dt">Add '+esc(mLabel(m))+'</h2><form id="f" style="display:grid;gap:14px">'+(last?'<label class="chk"><input type="checkbox" id="cp"> Copy the items from '+esc(mLabel(last))+' (not paid, no salary)</label>':'<p>This starts an empty month.</p>')+'<div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Add month</button></div></form>',()=>{
