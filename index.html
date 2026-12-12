@@ -519,6 +519,7 @@ if(startedFor===session.user.id)return;startedFor=session.user.id;
 S.needAuth=false;S.uid=session.user.id;S.loaded=false;S.fatal=null;render();
 const u=session.user;const nm=(u.user_metadata&&u.user_metadata.name)||u.email.split('@')[0];
 const pr=await sb.from('profiles').upsert({id:u.id,display_name:nm},{onConflict:'id',ignoreDuplicates:true});
+if(pr.error&&pr.error.code!=='42501'){startedFor=null;S.fatal='Couldn’t reach the server. Check your connection, then reopen the app. You are still signed in.';render();return}
 if(pr.error){S.fatal='This email ('+u.email+') isn’t on the household list, so it can’t use this app. Ask the owner to add it in Supabase, or sign out and use another email.';$('#main').innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+'<button class="btn" data-so>Sign out</button></div>';return}
 try{await Promise.all([loadDocs(),loadContribs(),loadFamily(),loadNames(),loadShared()]);S.loaded=true;syncShared()}catch(e){console.error(e);S.fatal='Your budget could not be loaded. Check your connection and reopen the app.'}
 render();
@@ -534,7 +535,20 @@ chan=sb.channel('budget-'+u.id)
 /* ---------- start ---------- */
 const C=window.BUDGET_CONFIG||{};let sb=null;
 if(!C.supabaseUrl||!C.supabaseKey||C.supabaseUrl.startsWith("PASTE")||!window.supabase){S.fatal=!window.supabase?'The app could not load. Check your internet connection and reload.':'Setup isn’t finished: add your Supabase project URL and key to config.js.';render()}
-else{sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);render();
+else{
+/* keep the sign-in saved in two places on the phone, so it survives the app being closed */
+const idb=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('our-budget',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+ const tx=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv',mode);const q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+ return{get:k=>tx('readonly',st=>st.get(k)).catch(()=>null),set:(k,v)=>tx('readwrite',st=>st.put(v,k)).catch(()=>{}),del:k=>tx('readwrite',st=>st.delete(k)).catch(()=>{})}})();
+const keep={
+ async getItem(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}if(v==null){v=await idb.get(k);if(v!=null){try{localStorage.setItem(k,v)}catch(e){}}}else if((await idb.get(k))!==v){await idb.set(k,v)}return v??null},
+ async setItem(k,v){try{localStorage.setItem(k,v)}catch(e){}await idb.set(k,v)},
+ async removeItem(k){try{localStorage.removeItem(k)}catch(e){}await idb.del(k)}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+/* move an existing sign-in from the old storage name, so nobody is signed out by this update */
+try{const old=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));if(old&&!localStorage.getItem('our-budget-auth')){localStorage.setItem('our-budget-auth',localStorage.getItem(old))}}catch(e){}
+sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:keep,storageKey:'our-budget-auth'}});
+render();
 sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPassword,0);setTimeout(()=>startFor(session),0)});}
 }
 </script>
