@@ -162,8 +162,8 @@ main{padding:32px 40px 48px}
 </style>
 <style>
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
-.pie{padding:18px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center}
-@media(max-width:640px){.pie{grid-template-columns:minmax(0,1fr)}.pie svg{max-width:240px;margin:0 auto}}
+.pie{padding:14px;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.pie{grid-template-columns:minmax(0,1fr)}.pie svg{max-width:460px;margin:0 auto}}
 .pie svg{width:100%;height:auto;display:block}
 .leg{display:grid;gap:2px}
 .lg{display:grid;grid-template-columns:12px minmax(0,1fr) auto 52px;column-gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
@@ -395,14 +395,22 @@ const tot=Math.round(list.reduce((a,g)=>a+g.amt,0)*100)/100;
 const top=list.length>8?list.slice(0,7):list;const rest=list.length>8?list.slice(7):[];
 const slices=top.map((g,i)=>({...g,c:PIE[i]})).concat(rest.length?[{name:'Other ('+rest.length+')',amt:Math.round(rest.reduce((a,g)=>a+g.amt,0)*100)/100,c:PIE[7]}]:[]);
 const pct=v=>tot?v/tot*100:0;const pf=v=>{const p=pct(v);return (p>=9.95||p===0?Math.round(p):p.toFixed(1))+'%'};
-let ang=-Math.PI/2,svg='';const R=90,C=100;
+/* pie with a label beside every slice */
+const W=440,H=330,CX=220,CY=165,R=70;let ang=-Math.PI/2,svg='';const labs=[];
 slices.forEach(sl=>{const f=sl.amt/tot,a2=ang+f*Math.PI*2;
- if(f>=0.9999)svg+='<circle cx="100" cy="100" r="90" fill="'+sl.c[0]+'"/>';
- else{const x1=C+R*Math.cos(ang),y1=C+R*Math.sin(ang),x2=C+R*Math.cos(a2),y2=C+R*Math.sin(a2);svg+='<path d="M100 100L'+x1.toFixed(2)+' '+y1.toFixed(2)+'A90 90 0 '+(f>0.5?1:0)+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)+'Z" fill="'+sl.c[0]+'" stroke="var(--card)" stroke-width="1.5"/>'}
- if(f>=0.06){const m=(ang+a2)/2,rr=f>=0.9999?0:58;svg+='<text x="'+(C+rr*Math.cos(m)).toFixed(1)+'" y="'+(C+rr*Math.sin(m)).toFixed(1)+'" fill="'+sl.c[1]+'" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">'+pf(sl.amt)+'</text>'}
- ang=a2});
+ if(f>=0.9999)svg+='<circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="'+sl.c[0]+'"/>';
+ else{const x1=CX+R*Math.cos(ang),y1=CY+R*Math.sin(ang),x2=CX+R*Math.cos(a2),y2=CY+R*Math.sin(a2);svg+='<path d="M'+CX+' '+CY+'L'+x1.toFixed(2)+' '+y1.toFixed(2)+'A'+R+' '+R+' 0 '+(f>0.5?1:0)+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)+'Z" fill="'+sl.c[0]+'" stroke="var(--card)" stroke-width="1.5"/>'}
+ const m=f>=0.9999?0:(ang+a2)/2;labs.push({m,sl,right:Math.cos(m)>=0,y:CY+(R+18)*Math.sin(m)});ang=a2});
+const place=side=>{const g=labs.filter(l=>l.right===side).sort((p,q)=>p.y-q.y);const gap=40;
+ for(let i=0;i<g.length;i++){g[i].y=Math.max(g[i].y,i?g[i-1].y+gap:20)}
+ const over=g.length?g[g.length-1].y-(H-20):0;if(over>0){g.forEach(l=>l.y-=over);for(let i=1;i<g.length;i++)if(g[i].y<g[i-1].y+gap)g[i].y=g[i-1].y+gap}
+ g.forEach(l=>{const ex=CX+R*Math.cos(l.m),ey=CY+R*Math.sin(l.m),kx=CX+(R+12)*Math.cos(l.m),tx=side?CX+R+22:CX-R-22;
+  const nm=l.sl.name.length>12?l.sl.name.slice(0,11)+'…':l.sl.name;
+  svg+='<polyline points="'+ex.toFixed(1)+','+ey.toFixed(1)+' '+kx.toFixed(1)+','+l.y.toFixed(1)+' '+(side?tx-4:tx+4)+','+l.y.toFixed(1)+'" fill="none" stroke="var(--mut)" stroke-width="1"/>';
+  svg+='<text x="'+tx+'" y="'+(l.y-9.5).toFixed(1)+'" text-anchor="'+(side?'start':'end')+'" dominant-baseline="central" font-size="17" fill="var(--ink)">'+esc(nm)+'</text><text x="'+tx+'" y="'+(l.y+10.5).toFixed(1)+'" text-anchor="'+(side?'start':'end')+'" dominant-baseline="central" font-size="17" font-weight="700" fill="var(--ink)">'+pf(l.sl.amt)+'</text>'})};
+place(true);place(false);
 h+='<section class="inc" aria-label="Total expenses"><div class="row"><span style="opacity:.85;font-size:14px">Expenses in '+esc(S.repMode==='month'?mLabel(S.repYear):S.repYear)+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div></section>';
-h+='<section class="card pie"><svg viewBox="0 0 200 200" role="img" aria-label="Pie chart of expenses: '+esc(slices.map(sl=>sl.name+' '+pf(sl.amt)).join(', '))+'">'+svg+'</svg>';
+h+='<section class="card pie"><svg viewBox="0 0 440 330" role="img" aria-label="Pie chart of expenses: '+esc(slices.map(sl=>sl.name+' '+pf(sl.amt)).join(', '))+'">'+svg+'</svg>';
 h+='<div class="leg">'+list.map((g,i)=>{const c=(top.includes(g)?PIE[i]:PIE[7])[0];return '<div class="lg"><i style="background:'+c+'"></i><span class="ln3">'+esc(g.name)+'</span><b>'+esc(eur(g.amt))+'</b><span class="pc">'+pf(g.amt)+'</span><span class="pb"><span style="width:'+pct(g.amt).toFixed(1)+'%;background:'+c+'"></span></span></div>'}).join('')+'</div></section>';
 h+='<p class="sub" style="margin:0">Items with the same name are added together. Amounts use “Actual spent” when entered, otherwise the planned amount.'+(owners.length>1?' Your partner’s personal savings are never included.':'')+'</p>';
 return h;
