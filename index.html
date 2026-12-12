@@ -169,6 +169,13 @@ main{padding:32px 40px 48px}
 .pv tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 .pv tfoot tr.sp td{border-top:1px solid var(--line);color:var(--b)}
 </style>
+<div id="ptr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+<style>
+html,body{overscroll-behavior-y:none}
+#ptr{position:fixed;top:0;left:50%;z-index:30;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--card);color:var(--g);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.15);display:grid;place-items:center;transform:translateY(-60px);opacity:0;pointer-events:none}
+#ptr.go svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
 <div id="dlg"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
@@ -269,7 +276,7 @@ const cur=all.find(b=>b.o===own()&&b.id===S.bid)||{};const R=ro();
 let h='<div class="top"><div><div class="sub" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+(R?esc(nameOf(own()))+'’s · ':'')+esc(cur.name||'')+(R?'':' <button class="ln2" id="rnb">Rename</button>')+'</div><h1>'+(S.month?esc(mLabel(S.month)):'No months yet')+'</h1></div>';
 h+='<div class="chips" role="group" aria-label="Budgets">'+all.map(b=>'<button class="chip'+(b.o===own()&&b.id===S.bid?' on':'')+'" data-b="'+esc(b.o+'|'+b.id)+'">'+(b.o===S.uid?'':esc(nameOf(b.o))+'’s ')+esc(b.name)+'</button>').join('')+'<button class="chip add" id="nb">+ New budget</button></div>';
 h+='<div class="chips" role="group" aria-label="Months">'+ms.map(x=>'<button class="chip sm'+(x===S.month?' dk':'')+'" data-m="'+x+'">'+esc(mShort(x))+'</button>').join('')+(R?'':'<button class="chip sm add" id="nm">+ Month</button>')+'</div></div>';
-if(R)h+='<div class="card" style="padding:12px 16px;background:var(--bbg);color:var(--b);border:0;font-size:14px">You’re viewing '+esc(nameOf(own()))+'’s budget. Only they can change it, and their personal savings are hidden.</div>';
+if(R)h+='<div class="card" style="padding:12px 16px;background:var(--bbg);color:var(--b);border:0;font-size:14px">View only</div>';
 if(!S.month)return h+'<div class="card empty">'+(R?'No months in this budget yet.':'Add a month to start this budget.')+'</div>';
 const d=curDoc(),s=sums(d),sal=d.salary;
 h+='<section class="inc" aria-label="Income"><div class="row"><span style="opacity:.85;font-size:14px">Income · '+esc(MN[+S.month.split('-')[1]-1])+' salary</span>'+(R?'':'<button id="sal">'+(sal==null?'Enter salary':'Edit salary')+'</button>')+'</div>';
@@ -452,8 +459,8 @@ $('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name
 const m=clone(meta);m.budgets.find(x=>x.id===S.bid).name=name;saveMeta(m);render();close()}})}
 
 function newMonth(){const ms=monthsOf(S.bid);const last=ms[ms.length-1];const m=last?nextM(last):today();
-dlg('<h2 id="dt">Add '+esc(mLabel(m))+'</h2><form id="f" style="display:grid;gap:14px">'+(last?'<label class="chk"><input type="checkbox" id="cp"> Copy the items from '+esc(mLabel(last))+' (not paid, no salary)</label>':'<p>This starts an empty month.</p>')+'<div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Add month</button></div></form>',()=>{
-$('#f').onsubmit=e=>{e.preventDefault();let items=[];if(last&&$('#cp').checked){items=clone(S.months[mkey(S.bid,last)].items||[]);const strip=x=>{x.id=uid_();x.paid=false;x.actual=null;(x.subs||[]).forEach(strip)};items.forEach(strip)}
+dlg('<h2 id="dt">Add '+esc(mLabel(m))+'</h2><form id="f" style="display:grid;gap:14px"><p>'+(last?'All items from '+esc(mLabel(last))+', paid and unpaid, will be copied with their amounts and sub-items. Ticks start unpaid and the salary is left blank.':'This starts an empty month.')+'</p><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Add month</button></div></form>',()=>{
+$('#f').onsubmit=e=>{e.preventDefault();let items=[];if(last){items=clone(S.months[mkey(S.bid,last)].items||[]);const strip=x=>{x.id=uid_();x.paid=false;x.actual=null;delete x.paidAt;(x.subs||[]).forEach(strip)};items.forEach(strip)}
 S.month=m;saveMonth({budgetId:S.bid,month:m,salary:null,items});close()}})}
 
 function goalDlg(which){const cur=which==='family'?S.family.goal:S.meta.personalGoal;
@@ -531,6 +538,17 @@ chan=sb.channel('budget-'+u.id)
  .on('postgres_changes',{event:'*',schema:'public',table:'shared_docs'},()=>later('s',async()=>{await loadShared();await loadNames()}))
  .subscribe();
 }
+
+/* ---------- pull down to refresh ---------- */
+{const ind=document.getElementById('ptr');let y0=null,x0=0,pull=0,busy=false;
+const show=p=>{ind.style.transition='none';ind.style.opacity=Math.min(1,p/60);ind.style.transform='translateY('+(p-50)+'px) rotate('+(p*3)+'deg)'};
+const hide=()=>{ind.style.transition='transform .2s,opacity .2s';ind.style.opacity=0;ind.style.transform='translateY(-60px)'};
+addEventListener('touchstart',e=>{if(busy||e.touches.length!==1||window.scrollY>0||document.getElementById('ov')){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;pull=0},{passive:true});
+addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0,dx=Math.abs(e.touches[0].clientX-x0);
+ if(dy<=0||dx>dy||window.scrollY>0){if(pull){pull=0;hide()}return}
+ pull=Math.min(dy*0.5,110);if(pull>4){e.preventDefault();show(pull)}},{passive:false});
+addEventListener('touchend',()=>{if(y0==null)return;y0=null;
+ if(pull>70){busy=true;ind.style.transition='transform .2s';ind.style.transform='translateY(24px)';ind.classList.add('go');setTimeout(()=>location.reload(),250)}else if(pull){hide()}pull=0});}
 
 /* ---------- start ---------- */
 const C=window.BUDGET_CONFIG||{};let sb=null;
