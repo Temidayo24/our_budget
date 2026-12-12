@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Budget</title>
+<meta name="theme-color" content="#1F5C46">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Budget">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +41,7 @@ main{padding:16px 16px 100px;max-width:980px;width:100%;margin:0 auto;display:fl
 .tabs{display:none}
 main{padding:32px 40px 48px}
 }
-.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-size:20px;font-weight:700}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-size:20px;font-weight:700}
 .logo{width:32px;height:32px;border-radius:8px;background:var(--g);color:#fff;display:grid;place-items:center}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--mut)}
@@ -55,6 +64,9 @@ main{padding:32px 40px 48px}
 .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
 .tj{background:var(--bbg);color:var(--b)}.tp{background:var(--gbg);color:var(--g)}.ts{background:var(--bg);color:var(--mut)}
 .empty{padding:28px 20px;text-align:center;color:var(--mut)}
+.pw{position:relative}.pw input{width:100%;padding-right:52px}
+.eye{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;border-radius:8px;color:var(--mut);display:grid;place-items:center}
+.tt{display:inline-flex;align-items:center;gap:8px;justify-content:center}
 @media(min-width:900px){.tabs-so{display:none}}
 </style>
 
@@ -62,7 +74,7 @@ main{padding:32px 40px 48px}
 <aside class="side">
 <div class="brand"><span class="logo">B</span>Our Budget</div>
 <nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="savings">Savings</button></nav>
-<div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn" id="so" data-so hidden>Sign out</button></div>
+<div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn tt" data-tt id="tts"></button><button class="btn" id="so" data-so hidden>Sign out</button></div>
 </aside>
 
 <main id="main"><div class="empty">Loading your budget…</div></main>
@@ -204,13 +216,13 @@ function render(){
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
 const others=Object.keys({...S.members,...S.contribs}).filter(i=>i!==S.uid);
 $('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(nameOf).join(', ')):'Just you so far. Your husband appears here once he signs up.');
-$('#so').hidden=!S.uid;
+$('#so').hidden=!S.uid;document.querySelector('.tabs').style.display=S.uid?'':'none';$('#tts').innerHTML=themeLabel();
 const m=$('#main');
 if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
 if(S.needAuth){m.innerHTML=authView();bindAuth();return}
 if(!S.loaded){m.innerHTML='<div class="empty">Loading your budget…</div>';return}
 if(!S.meta){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center"><h1 style="margin:0;font-size:28px;color:var(--ink)">Welcome</h1><p style="margin:0">Your budgets are private to you. Family savings are shared with your household.</p><button class="btn pri" id="start">Create my first budget</button></div>';$('#start').onclick=()=>newBudget(true);return}
-m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():savingsView())+'<div class="tabs-so" style="text-align:center;padding-top:8px"><button class="btn" data-so>Sign out</button></div>';
+m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():savingsView())+'<div class="tabs-so" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:8px">'+themeBtn()+'<button class="btn" data-so>Sign out</button></div>';
 if(S.fail)$('#dfail').onclick=()=>{S.fail=null;render()};
 bind();
 }
@@ -345,14 +357,30 @@ dlg('<h2 id="dt">'+(which==='family'?'Family savings goal':'Personal savings goa
 $('#f').onsubmit=e=>{e.preventDefault();const n=num($('#v').value);if(isNaN(n)||(n!=null&&n<=0)){$('#e').textContent='Enter a valid amount.';return}
 if(which==='family'){S.family={...S.family,goal:n};save('family/settings',{goal:n})}else{const meta=clone(S.meta);meta.personalGoal=n;S.meta=meta;save(P()+'/meta',meta)}render();close()}})}
 
+/* ---------- theme & password eye ---------- */
+const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEX='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const themeLabel=()=>(isDark()?SUN+'Light mode':MOON+'Dark mode');
+const themeBtn=()=>'<button class="btn tt" data-tt>'+themeLabel()+'</button>';
+function pwField(id,auto){return '<div class="pw"><input id="'+id+'" type="password" autocomplete="'+auto+'" minlength="8"><button type="button" class="eye" data-eye="'+id+'" aria-label="Show password" aria-pressed="false">'+EYE+'</button></div>'}
+document.addEventListener('click',e=>{
+ const tt=e.target.closest('[data-tt]');
+ if(tt){const next=isDark()?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(_){}document.querySelectorAll('[data-tt]').forEach(b=>b.innerHTML=themeLabel());return}
+ const ey=e.target.closest('[data-eye]');
+ if(ey){const inp=document.getElementById(ey.dataset.eye);if(!inp)return;const show=inp.type==='password';inp.type=show?'text':'password';ey.innerHTML=show?EYEX:EYE;ey.setAttribute('aria-label',show?'Hide password':'Show password');ey.setAttribute('aria-pressed',String(show))}
+});
+
 /* ---------- auth ---------- */
 function authView(){const up=S.authMode==='up';
-return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="brand"><span class="logo">B</span>Our Budget</div>'+
+return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><span class="logo">B</span>Our Budget</div>'+themeBtn()+'</div>'+
 '<h1 style="margin:0;font-size:28px">'+(up?'Create your account':'Sign in')+'</h1>'+
 (S.authMsg?'<div class="card" style="padding:12px 14px;background:var(--gbg);color:var(--g);border:0;font-size:15px">'+esc(S.authMsg)+'</div>':'')+
 '<form id="af" style="display:grid;gap:14px">'+(up?'<div class="fld"><label for="an">Your name</label><input id="an" autocomplete="name" maxlength="40"></div>':'')+
 '<div class="fld"><label for="ae">Email</label><input id="ae" type="email" autocomplete="email"></div>'+
-'<div class="fld"><label for="ap">Password</label><input id="ap" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="8"></div>'+
+'<div class="fld"><label for="ap">Password</label>'+pwField('ap',up?'new-password':'current-password')+'</div>'+
 '<div class="err" id="aerr"></div><button class="btn pri">'+(up?'Create account':'Sign in')+'</button></form>'+
 '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">'+(up?'I already have an account':'Create an account')+'</button>'+(up?'':'<button class="btn" id="aforgot" style="border:0;background:none;color:var(--mut);padding:0">Forgot password?</button>')+'</div>'+
 '<p class="sub" style="margin:0">Only the household’s two email addresses can use this app.</p></div>'}
@@ -367,7 +395,7 @@ $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim(),pw
   if(error){er.textContent=error.message;return}
   if(!data.session){S.authMode='in';S.authMsg='Check your email and tap the confirmation link, then sign in here.';render()}}
  else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)er.textContent=error.message==='Invalid login credentials'?'Wrong email or password.':error.message}}}
-function newPassword(){dlg('<h2 id="dt">Set a new password</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">New password</label><input id="v" type="password" autocomplete="new-password" minlength="8"></div><div class="err" id="e"></div><div class="acts"><button class="btn pri">Save password</button></div></form>',()=>{
+function newPassword(){dlg('<h2 id="dt">Set a new password</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">New password</label>'+pwField('v','new-password')+'</div><div class="err" id="e"></div><div class="acts"><button class="btn pri">Save password</button></div></form>',()=>{
 $('#f').onsubmit=async e=>{e.preventDefault();const v=$('#v').value;if(v.length<8){$('#e').textContent='Use at least 8 characters.';return}const {error}=await sb.auth.updateUser({password:v});if(error){$('#e').textContent=error.message;return}close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-so]'))sb.auth.signOut()});
 
