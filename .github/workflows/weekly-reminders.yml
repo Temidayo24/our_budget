@@ -2,8 +2,8 @@ name: DuoPurse reminders
 
 on:
   schedule:
-    - cron: '00 18 * * 0'   # weekly: every Sunday 18:00 UTC (18:00 Lisbon in winter, 19:00 in summer)
-    - cron: '00 12 * * *'    # payday check: every morning 12:00 UTC; only sends on payday
+    - cron: '23 18 * * 0'   # weekly: every Sunday 18:23 UTC (reminder + backup)
+    - cron: '13 8 * * *'    # payday check: every morning 08:13 UTC; only sends on payday
   workflow_dispatch:        # "Run workflow" button for testing
     inputs:
       mode:
@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-save --no-audit --no-fund @supabase/supabase-js@2.49.4 web-push@3.6.7
-      - run: node reminders/send-reminders.mjs
+      - run: node send-reminders.mjs
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
@@ -32,3 +32,17 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           MODE: ${{ github.event.inputs.mode }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+      # weekly backup (Sundays, and whenever you press Run workflow)
+      - name: Back up database
+        if: github.event.schedule == '23 18 * * 0' || github.event_name == 'workflow_dispatch'
+        run: node backup.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      - name: Keep backup for 90 days
+        if: github.event.schedule == '23 18 * * 0' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: duopurse-backup-${{ github.run_number }}
+          path: duopurse-backup-*.json
+          retention-days: 90
