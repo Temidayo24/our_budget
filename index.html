@@ -418,6 +418,15 @@ img.logo{width:34px;height:34px;display:block;object-fit:contain;flex:none}
 .house .btn svg{flex:none}
 .house .btn[hidden]{display:none}
 .sr{position:absolute;left:-9999px}
+/* budget title line: one row on every screen; long names shorten with … */
+.bline{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-height:34px}
+.bline .bn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bline .icb,.bline .vo{flex:none}
+/* income card: same rows and height in your view and your partner's */
+.incb>.row:first-child{min-height:44px}
+.incb .big{min-height:40px;display:flex;align-items:center}
+.ts{border:1px solid var(--line)}
+.bih{min-height:44px}
 .sub .vo{font-size:13px;padding:2px 3px 2px 10px;gap:6px;align-self:center}.sub .vo .vo-i{width:26px;height:26px;font-size:12px}.sub .vo .vo-b svg{width:15px;height:15px}
 </style>
 <div id="dlg"></div>
@@ -522,12 +531,12 @@ if(!all.find(b=>b.o===own()&&b.id===S.bid)){S.owner=S.uid;S.bid=mine[0]?.id}
 const ms=monthsOf(S.bid);
 if(!ms.includes(S.month)){const t=today();S.month=ms.includes(t)?t:(ms.find(x=>x>t)||ms[ms.length-1]||null)}
 const cur=all.find(b=>b.o===own()&&b.id===S.bid)||{};const R=ro();
-let h='<div class="top"><div><div class="sub" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+(R?esc(nameOf(own()))+'’s · ':'')+esc(cur.name||'')+(R?' <span class="vo"><span class="vo-b">'+EYEX+'View only</span><button type="button" class="vo-i" aria-label="More about view only" aria-expanded="false" aria-describedby="vo-tip">i</button><span class="vo-t" id="vo-tip" role="tooltip">You can only view '+esc(nameOf(own()))+'’s budget and cannot edit it.</span></span>':' <button class="icb" id="rnb" aria-label="Rename budget" title="Rename budget"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button>')+'</div><h1>'+(S.month?esc(mLabel(S.month)):'No months yet')+'</h1></div>';
+let h='<div class="top"><div><div class="sub bline"><span class="bn">'+(R?esc(nameOf(own()))+'’s · ':'')+esc(cur.name||'')+'</span>'+(R?' <span class="vo"><span class="vo-b">'+EYEX+'View only</span><button type="button" class="vo-i" aria-label="More about view only" aria-expanded="false" aria-describedby="vo-tip">i</button><span class="vo-t" id="vo-tip" role="tooltip">You can only view '+esc(nameOf(own()))+'’s budget and cannot edit it.</span></span>':' <button class="icb" id="rnb" aria-label="Rename budget" title="Rename budget"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button>')+'</div><h1>'+(S.month?esc(mLabel(S.month)):'No months yet')+'</h1></div>';
 h+='<div class="chips" role="group" aria-label="Budgets">'+all.map(b=>'<button class="chip'+(b.o===own()&&b.id===S.bid?' on':'')+'" data-b="'+esc(b.o+'|'+b.id)+'">'+(b.o===S.uid?'':esc(nameOf(b.o))+'’s ')+esc(b.name)+'</button>').join('')+'<button class="chip add" id="nb">+ New budget</button></div>';
 h+=monthNav('b',ms,S.month,R?'':'<button class="chip sm add" id="nm">+ Month</button>')+'</div>';
 if(!S.month)return h+'<div class="card empty">'+(R?'No months in this budget yet.':'Add a month to start this budget.')+'</div>';
 const d=curDoc(),s=sums(d),sal=d.salary;
-h+='<section class="inc" aria-label="Income"><div class="row"><span style="opacity:.85;font-size:14px">Income · '+esc(MN[+S.month.split('-')[1]-1])+' salary</span>'+(R?'':'<button id="sal">'+(sal==null?'Enter salary':'Edit salary')+'</button>')+'</div>';
+h+='<section class="inc incb" aria-label="Income"><div class="row"><span style="opacity:.85;font-size:14px">Income · '+esc(MN[+S.month.split('-')[1]-1])+' salary</span>'+(R?'':'<button id="sal">'+(sal==null?'Enter salary':'Edit salary')+'</button>')+'</div>';
 h+='<div class="big num">'+(sal==null?'<span style="opacity:.7;font-size:24px">Not entered</span>':esc(eur(sal)))+'</div><div class="line"></div>';
 h+='<div class="row" style="font-size:14px"><span style="opacity:.85">− Budgeted</span><b>'+esc(eur(s.total))+'</b></div>';
 h+='<div class="row"><b>Left from salary</b><b class="num" style="font-size:18px">'+(sal==null?'<span style="font-weight:400;font-size:14px;opacity:.8">'+(R?'Salary not entered':'Enter salary to see')+'</span>':esc(eur(Math.round((sal-s.total)*100)/100)))+'</b></div></section>';
@@ -536,7 +545,7 @@ if(R)S.reorder=false;
 {const over=[];(d.items||[]).forEach(it=>{const subs=it.subs||[];if(subs.length){const g=overBy(it);if(g)over.push([it.name,g,true]);else subs.forEach(x=>{const o=overBy(x);if(o)over.push([it.name+' · '+x.name,o])})}else{const o=overBy(it);if(o)over.push([it.name,o])}});
  const sal=d.salary,tot=sums(d).total,salOver=sal!=null&&tot>sal?Math.round((tot-sal)*100)/100:0;
  if(over.length||salOver){h+='<div class="alert" role="status"><div class="alert-h">'+WARN+(salOver&&over.length?'Over budget':salOver?'Budget is more than salary':over.length+' item'+(over.length>1?'s':'')+' over budget')+'</div><ul>'+(salOver?'<li>Budgeted items are <b>'+esc(eur(salOver))+'</b> more than '+esc(MN[+S.month.split('-')[1]-1])+'’s salary.</li>':'')+over.map(([n,o,grp])=>'<li>'+esc(n)+': spent <b>'+esc(eur(o))+'</b> more than planned'+(grp?' across its sub-items':'')+'.</li>').join('')+'</ul></div>'}}
-h+='<div class="lh"><h2>Budget items</h2>'+(R?'':'<div style="display:flex;gap:8px">'+((d.items||[]).length>1||(d.items||[]).some(x=>(x.subs||[]).length>1)?'<button class="icb big'+(S.reorder?' on':'')+'" id="reo" aria-pressed="'+!!S.reorder+'" aria-label="'+(S.reorder?'Done reordering':'Reorder items')+'" title="'+(S.reorder?'Done':'Reorder items')+'">'+(S.reorder?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>')+'</button>':'')+(S.reorder?'':'<button class="btn pri" id="add">+ Add item</button>')+'</div>')+'</div>'+(S.reorder?'<p class="sub" style="margin:-6px 0 0;font-size:14px">Use the arrows to move items. Sub-items move within their main item.</p>':'')+'<div class="card" style="overflow:hidden">';
+h+='<div class="lh bih"><h2>Budget items</h2>'+(R?'':'<div style="display:flex;gap:8px">'+((d.items||[]).length>1||(d.items||[]).some(x=>(x.subs||[]).length>1)?'<button class="icb big'+(S.reorder?' on':'')+'" id="reo" aria-pressed="'+!!S.reorder+'" aria-label="'+(S.reorder?'Done reordering':'Reorder items')+'" title="'+(S.reorder?'Done':'Reorder items')+'">'+(S.reorder?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>')+'</button>':'')+(S.reorder?'':'<button class="btn pri" id="add">+ Add item</button>')+'</div>')+'</div>'+(S.reorder?'<p class="sub" style="margin:-6px 0 0;font-size:14px">Use the arrows to move items. Sub-items move within their main item.</p>':'')+'<div class="card" style="overflow:hidden">';
 const items=d.items||[];
 if(!items.length)h+='<div class="empty">'+(R?'No items yet.':'No items yet. Tap “Add item”.')+'</div>';
 items.forEach(it=>{
