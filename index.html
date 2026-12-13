@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DuoPurse</title>
-<meta name="theme-color" content="#FFFDF0">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FBF8C7,#151A12);--card:light-dark(#FFFDF0,#1E2519);--ink:light-dark(#202918,#F1F0E2);--mut:light-dark(#5A6350,#AEB5A3);--line:light-dark(#E9E4C6,#313929);--soft:light-dark(#F1F4EC,#1A2116);--g:light-dark(#566A47,#B8CBA6);--gbg:light-dark(#DCE5D3,#2C3725);--b:light-dark(#566A47,#B8CBA6);--bbg:light-dark(#DCE5D3,#2C3725);--red:light-dark(#A4573F,#E8A28E);--rbg:light-dark(#F7E7E0,#3B261F);--brand:#849873;--sage:#DCE5D3;--lemon:#FBF8C7;--cream:#FFFDF0;--onb:#202918;--terra:#C77B65;--sh:0 1px 2px rgba(32,41,24,.05),0 6px 20px rgba(32,41,24,.05)}
+:root{color-scheme:light dark;--bg:light-dark(#FFFDF0,#141912);--card:light-dark(#FFFFFF,#1D2419);--ink:light-dark(#202918,#F1F0E6);--mut:light-dark(#596150,#AFB6A5);--line:light-dark(#ECE8D8,#30392B);--soft:light-dark(#F6F8F2,#192015);--g:light-dark(#566A47,#B8CBA6);--gbg:light-dark(#DCE5D3,#2B3624);--b:light-dark(#566A47,#B8CBA6);--bbg:light-dark(#DCE5D3,#2B3624);--red:light-dark(#A4573F,#E8A28E);--rbg:light-dark(#F8EAE4,#3A251E);--brand:#849873;--sage:#DCE5D3;--lemon:#FBF8C7;--cream:#FFFDF0;--onb:#202918;--terra:#C77B65;--sh:0 1px 2px rgba(32,41,24,.05),0 6px 18px rgba(32,41,24,.05)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -247,7 +247,7 @@ main{gap:20px}
 /* income / totals */
 .inc{background:var(--brand);color:var(--onb);border-radius:20px;padding:20px 22px;gap:12px;box-shadow:0 8px 24px rgba(88,106,71,.18)}
 .inc .line{border-top:1px solid rgba(32,41,24,.18);opacity:1}
-.inc button{background:var(--cream);color:#3E4F31;border-radius:10px}
+.inc button{background:#FFFFFF;color:#3E4F31;border-radius:10px}
 .inc.exp{background:var(--rbg);color:var(--ink);box-shadow:var(--sh);border:1px solid color-mix(in srgb,var(--terra) 25%,transparent)}
 .inc.exp .big{color:var(--red)}
 /* stats */
@@ -289,7 +289,7 @@ main{gap:20px}
 .it .am small.ovr{color:var(--red)}
 /* dialogs & menus */
 .dl{background:var(--card)}
-.fld input,.fld select{background:light-dark(#FFFFFF,#161C13);border:1px solid light-dark(#D9D3AE,#3A4332);color:var(--ink)}
+.fld input,.fld select{background:light-dark(#FFFFFF,#161C13);border:1px solid light-dark(#DAD8CC,#3A4332);color:var(--ink)}
 .fld input:focus,.fld select:focus{border-color:var(--brand)}
 .mmenu{background:var(--card)}
 .segi span{background:var(--card);border-color:var(--line)}.segi input:checked+span{background:var(--gbg);border-color:var(--brand);color:var(--ink)}
