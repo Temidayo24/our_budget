@@ -1,16 +1,16 @@
-// Pennywise — shows the weekly reminder notifications
+// DuoPurse — shows the weekly reminder notifications
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
-  const title = d.title || 'Pennywise';
+  const title = d.title || 'DuoPurse';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || 'Time for a quick look at your budget.',
     icon: '/icon-192.png',
     badge: '/icon-192.png',
-    tag: 'pennywise-weekly',
+    tag: 'duopurse-weekly',
     data: { url: d.url || '/' }
   }));
 });

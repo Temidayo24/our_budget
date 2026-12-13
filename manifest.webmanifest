@@ -1,11 +1,11 @@
 {
-  "name": "Pennywise",
-  "short_name": "Pennywise",
+  "name": "DuoPurse",
+  "short_name": "DuoPurse",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F4F5F2",
-  "theme_color": "#1F5C46",
+  "background_color": "#FBF8C7",
+  "theme_color": "#FFFDF0",
   "icons": [
     {
       "src": "/icon-192.png",

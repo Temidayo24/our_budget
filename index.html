@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DuoPurse</title>
-<meta name="theme-color" content="#7B9268">
+<meta name="theme-color" content="#FFFDF0">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FBF9CA,#151A12);--card:light-dark(#fff,#1E241A);--ink:light-dark(#1B2414,#EEF0E6);--mut:light-dark(#5F6656,#A9B09F);--line:light-dark(#E6E3BE,#2F3629);--soft:light-dark(#FDFCE8,#191F15);--g:light-dark(#556B45,#B9CFA4);--gbg:light-dark(#F2F098,#3A3F1E);--b:light-dark(#556B45,#B9CFA4);--bbg:light-dark(#E4EDD9,#26301F);--red:light-dark(#9A3B2E,#F08A7A);--rbg:light-dark(#FBEAE7,#3A1F1B);--brand:#7B9268;--sage:#9CB687;--lemon:#F2F098;--cream:#FBF9CA;--onb:#1B2414}
+:root{color-scheme:light dark;--bg:light-dark(#FBF8C7,#151A12);--card:light-dark(#FFFDF0,#1E2519);--ink:light-dark(#202918,#F1F0E2);--mut:light-dark(#5A6350,#AEB5A3);--line:light-dark(#E9E4C6,#313929);--soft:light-dark(#F1F4EC,#1A2116);--g:light-dark(#566A47,#B8CBA6);--gbg:light-dark(#DCE5D3,#2C3725);--b:light-dark(#566A47,#B8CBA6);--bbg:light-dark(#DCE5D3,#2C3725);--red:light-dark(#A4573F,#E8A28E);--rbg:light-dark(#F7E7E0,#3B261F);--brand:#849873;--sage:#DCE5D3;--lemon:#FBF8C7;--cream:#FFFDF0;--onb:#202918;--terra:#C77B65;--sh:0 1px 2px rgba(32,41,24,.05),0 6px 20px rgba(32,41,24,.05)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -97,13 +97,13 @@ main{padding:32px 40px 48px}
 </style>
 
 <header class="mbar">
-<div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#7B9268"/><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5"/><circle cx="59" cy="32" r="12" fill="none" stroke="#F2F098" stroke-width="5.5"/><clipPath id="dpclip1"><rect x="45" y="35" width="12" height="12"/></clipPath><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5" clip-path="url(#dpclip1)"/><path d="M24 44 h52 a8 8 0 0 1 8 8 l-2.5 22 a10 10 0 0 1 -10 9 h-43 a10 10 0 0 1 -10 -9 L16 52 a8 8 0 0 1 8 -8z" fill="#FBF9CA"/><text x="50" y="72.5" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#556B45">D<tspan fill="#7B9268">P</tspan></text></svg></span>DuoPurse</div>
+<div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#849873"/><circle cx="41" cy="32" r="12" fill="none" stroke="#FFFDF0" stroke-width="5.5"/><circle cx="59" cy="32" r="12" fill="none" stroke="#C77B65" stroke-width="5.5"/><clipPath id="dpclip1"><rect x="45" y="35" width="12" height="12"/></clipPath><circle cx="41" cy="32" r="12" fill="none" stroke="#FFFDF0" stroke-width="5.5" clip-path="url(#dpclip1)"/><path d="M24 44 h52 a8 8 0 0 1 8 8 l-2.5 22 a10 10 0 0 1 -10 9 h-43 a10 10 0 0 1 -10 -9 L16 52 a8 8 0 0 1 8 -8z" fill="#FFFDF0"/><text x="50" y="72.5" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#202918">D<tspan fill="#566A47">P</tspan></text></svg></span>DuoPurse</div>
 <button type="button" class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="mmenu card" id="mmenu" hidden><button type="button" class="mi tt" data-tt></button><button type="button" class="mi" data-push></button><button type="button" class="mi" data-so><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </header>
 <div class="app">
 <aside class="side">
-<div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#7B9268"/><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5"/><circle cx="59" cy="32" r="12" fill="none" stroke="#F2F098" stroke-width="5.5"/><clipPath id="dpclip2"><rect x="45" y="35" width="12" height="12"/></clipPath><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5" clip-path="url(#dpclip2)"/><path d="M24 44 h52 a8 8 0 0 1 8 8 l-2.5 22 a10 10 0 0 1 -10 9 h-43 a10 10 0 0 1 -10 -9 L16 52 a8 8 0 0 1 8 -8z" fill="#FBF9CA"/><text x="50" y="72.5" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#556B45">D<tspan fill="#7B9268">P</tspan></text></svg></span>DuoPurse</div>
+<div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#849873"/><circle cx="41" cy="32" r="12" fill="none" stroke="#FFFDF0" stroke-width="5.5"/><circle cx="59" cy="32" r="12" fill="none" stroke="#C77B65" stroke-width="5.5"/><clipPath id="dpclip2"><rect x="45" y="35" width="12" height="12"/></clipPath><circle cx="41" cy="32" r="12" fill="none" stroke="#FFFDF0" stroke-width="5.5" clip-path="url(#dpclip2)"/><path d="M24 44 h52 a8 8 0 0 1 8 8 l-2.5 22 a10 10 0 0 1 -10 9 h-43 a10 10 0 0 1 -10 -9 L16 52 a8 8 0 0 1 8 -8z" fill="#FFFDF0"/><text x="50" y="72.5" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#202918">D<tspan fill="#566A47">P</tspan></text></svg></span>DuoPurse</div>
 <nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="expenses">Expenses</button><button data-v="savings">Savings</button><button data-v="reports">Reports</button></nav>
 <div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn tt" data-tt id="tts"></button><button class="btn tt" data-push id="pushs" hidden></button><button class="btn" id="so" data-so hidden>Sign out</button></div>
 </aside>
@@ -213,6 +213,88 @@ html,body{overscroll-behavior-y:none}
 #ptr{position:fixed;top:0;left:50%;z-index:30;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--card);color:var(--g);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.15);display:grid;place-items:center;transform:translateY(-60px);opacity:0;pointer-events:none}
 #ptr.go svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<style>
+/* DuoPurse refinement */
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{gap:20px}
+.top{gap:14px}.top h1{font-size:30px;line-height:1.1;letter-spacing:-.015em;color:var(--ink)}
+.sub{color:var(--mut)}
+.lh h2{font-size:18px;letter-spacing:-.005em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.mbar{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(32,41,24,.03)}
+.tabs{background:var(--card);border-top:1px solid var(--line)}
+.tabs button{color:var(--mut)}.tabs button[aria-current=page]{color:var(--g)}
+.side{background:var(--card);border-right:1px solid var(--line)}
+.nav button{color:var(--mut)}.nav button[aria-current=page]{background:var(--gbg);color:var(--g)}
+.house{background:var(--soft)}
+/* buttons */
+.btn{background:var(--card);border-color:var(--line);color:var(--ink);border-radius:12px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--onb)}
+.btn.pri:hover{filter:brightness(.96)}
+.btn.del{background:var(--terra);border-color:var(--terra);color:#fff}
+:root[data-theme=dark] .btn.del{color:#2A140D}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.del{color:#2A140D}}
+.icb{background:var(--card);border-color:var(--line);color:var(--g);box-shadow:var(--sh)}
+.icb.on{background:var(--brand);border-color:var(--brand);color:var(--onb)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+/* chips */
+.chip{background:var(--card);border-color:var(--line);color:var(--mut)}
+.chip.on{background:var(--gbg);border:1.5px solid var(--brand);color:var(--ink)}
+.chip.dk{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.chip.add{background:transparent;border:1px dashed color-mix(in srgb,var(--brand) 70%,transparent);color:var(--g)}
+.ln2{background:var(--card);color:var(--g)}
+/* income / totals */
+.inc{background:var(--brand);color:var(--onb);border-radius:20px;padding:20px 22px;gap:12px;box-shadow:0 8px 24px rgba(88,106,71,.18)}
+.inc .line{border-top:1px solid rgba(32,41,24,.18);opacity:1}
+.inc button{background:var(--cream);color:#3E4F31;border-radius:10px}
+.inc.exp{background:var(--rbg);color:var(--ink);box-shadow:var(--sh);border:1px solid color-mix(in srgb,var(--terra) 25%,transparent)}
+.inc.exp .big{color:var(--red)}
+/* stats */
+.stats{gap:10px}.stats div{padding:14px}
+.stats .lbl{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);font-weight:600}
+.stats b{font-size:19px;margin-top:2px}
+.sv-stat{background:var(--gbg)!important;border-color:transparent!important}.sv-stat .lbl{color:var(--g)}.sv-stat svg{width:14px;height:14px}
+/* item list */
+.it{border-top:1px solid var(--line);min-height:60px}
+.it.p{background:var(--soft)}.it.s{background:var(--soft)}
+.it .nm small{color:var(--mut)}
+.it.done .nm span{color:var(--mut)}
+.ico{color:var(--terra)}.ico.mv{color:var(--g)}
+.tot{border-top:2px solid var(--ink);background:var(--card)}
+.exlist .am{color:var(--red)}
+/* tags */
+.tag{font-size:11.5px;padding:2px 9px;border-radius:999px;letter-spacing:.01em}
+.tj{background:var(--gbg);color:var(--g)}
+.tp{background:var(--lemon);color:#5D561C;border:1px solid #E9E1A6}
+.ts{background:var(--soft);color:var(--mut)}
+:root[data-theme=dark] .tp{background:#3A3820;color:#EDE6A8;border-color:#4A4628}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tp{background:#3A3820;color:#EDE6A8;border-color:#4A4628}}
+/* savings feel rewarding */
+.svh{display:flex;align-items:center;gap:8px}.svh svg{width:20px;height:20px}
+.pot{border-radius:20px;padding:22px;gap:14px}
+.pot.fam{background:var(--sage);color:var(--onb);border:1px solid #CCD8C0;box-shadow:var(--sh)}
+:root[data-theme=dark] .pot.fam{background:#2C3725;color:var(--ink);border-color:#3A4732}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pot.fam{background:#2C3725;color:var(--ink);border-color:#3A4732}}
+.pot.fam .svh svg,.pot .big{color:var(--g)}.pot.fam .big{color:#3E5230}
+:root[data-theme=dark] .pot.fam .big{color:var(--g)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pot.fam .big{color:var(--g)}}
+.pot.card .svh svg{color:var(--g)}
+.bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--brand) 22%,transparent)}
+.bar i{background:var(--brand);border-radius:999px}
+.pot .ln{border-color:color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);background:var(--card)}
+.mt td{border-top:1px solid var(--line)}
+/* alerts use terracotta */
+.alert{background:var(--rbg);color:var(--red);border:1px solid color-mix(in srgb,var(--terra) 30%,transparent);border-radius:16px}
+.it .am small.ovr{color:var(--red)}
+/* dialogs & menus */
+.dl{background:var(--card)}
+.fld input,.fld select{background:light-dark(#FFFFFF,#161C13);border:1px solid light-dark(#D9D3AE,#3A4332);color:var(--ink)}
+.fld input:focus,.fld select:focus{border-color:var(--brand)}
+.mmenu{background:var(--card)}
+.segi span{background:var(--card);border-color:var(--line)}.segi input:checked+span{background:var(--gbg);border-color:var(--brand);color:var(--ink)}
+.vo{background:var(--gbg);color:var(--g)}
+.pie{background:var(--card)}
 </style>
 <div id="dlg"></div>
 
@@ -326,7 +408,7 @@ h+='<section class="inc" aria-label="Income"><div class="row"><span style="opaci
 h+='<div class="big num">'+(sal==null?'<span style="opacity:.7;font-size:24px">Not entered</span>':esc(eur(sal)))+'</div><div class="line"></div>';
 h+='<div class="row" style="font-size:14px"><span style="opacity:.85">− Budgeted</span><b>'+esc(eur(s.total))+'</b></div>';
 h+='<div class="row"><b>Left from salary</b><b class="num" style="font-size:18px">'+(sal==null?'<span style="font-weight:400;font-size:14px;opacity:.8">'+(R?'Salary not entered':'Enter salary to see')+'</span>':esc(eur(Math.round((sal-s.total)*100)/100)))+'</b></div></section>';
-h+='<div class="stats"><div class="card"><span class="lbl">Paid</span><b class="num">'+esc(eur(s.paid))+'</b></div><div class="card"><span class="lbl">Left to pay</span><b class="num">'+esc(eur(Math.round((s.total-s.paid)*100)/100))+'</b></div><div class="card"><span class="lbl">To savings</span><b class="num" style="color:var(--g)">'+esc(eur(s.sav))+'</b></div></div>';
+h+='<div class="stats"><div class="card"><span class="lbl">Paid</span><b class="num">'+esc(eur(s.paid))+'</b></div><div class="card"><span class="lbl">Left to pay</span><b class="num" style="color:var(--red)">'+esc(eur(Math.round((s.total-s.paid)*100)/100))+'</b></div><div class="card sv-stat"><span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>To savings</span><b class="num" style="color:var(--g)">'+esc(eur(s.sav))+'</b></div></div>';
 if(R)S.reorder=false;
 {const over=[];(d.items||[]).forEach(it=>{const subs=it.subs||[];if(subs.length)subs.forEach(x=>{const o=overBy(x);if(o)over.push([it.name+' · '+x.name,o])});else{const o=overBy(it);if(o)over.push([it.name,o])}});
  const sal=d.salary,tot=sums(d).total,salOver=sal!=null&&tot>sal?Math.round((tot-sal)*100)/100:0;
@@ -374,9 +456,9 @@ h+='<div class="chips" role="group" aria-label="Whose expenses"><button class="c
 const list=rows.filter(r=>r.month===S.expMonth&&(S.expWho==='all'||r.o===S.expWho)).sort((a,b)=>(a.o===b.o?0:a.o===S.uid?-1:1)||String(b.at||'').localeCompare(String(a.at||'')));
 const tot=Math.round(list.reduce((a,r)=>a+r.amt,0)*100)/100;
 const per={};list.forEach(r=>per[r.o]=(per[r.o]||0)+r.amt);
-h+='<section class="inc" aria-label="Total spent"><div class="row"><span style="opacity:.85;font-size:14px">Paid in '+esc(mLabel(S.expMonth))+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div>';
+h+='<section class="inc exp" aria-label="Total spent"><div class="row"><span style="opacity:.85;font-size:14px">Paid in '+esc(mLabel(S.expMonth))+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div>';
 if(S.expWho==='all'&&Object.keys(per).length>1)h+='<div class="line"></div>'+Object.keys(per).map(o=>'<div class="row" style="font-size:14px"><span style="opacity:.85">'+esc(nameOf(o))+'</span><b>'+esc(eur(Math.round(per[o]*100)/100))+'</b></div>').join('');
-h+='</section><div class="card" style="overflow:hidden">';
+h+='</section><div class="card exlist" style="overflow:hidden">';
 const fmtD=x=>{if(!x)return '';const d=new Date(x);return d.getDate()+' '+MN[d.getMonth()].slice(0,3)};
 h+=list.length?list.map(r=>'<div class="it"><div class="nm" style="padding:8px 0"><span>'+esc(r.name)+'</span><small>'+esc(nameOf(r.o))+(r.budget?' · '+esc(r.budget):'')+(r.at?' · paid '+esc(fmtD(r.at)):'')+(TAG[r.kind]?' '+TAG[r.kind]:'')+'</small></div><div class="am" style="padding-right:12px">'+esc(eur(r.amt))+'</div></div>').join(''):'<div class="empty">Nothing paid this month for this person.</div>';
 h+='<div class="tot"><span>Total paid</span><span class="num">'+esc(eur(tot))+'</span></div></div>';
@@ -395,11 +477,11 @@ pPlan=Math.round(pPlan*100)/100;pPaid=Math.round(pPaid*100)/100;
 const pg=S.meta.personalGoal;
 const pct=(a,g)=>g?Math.min(100,Math.round(a/g*100)):0;
 let h='<div class="top"><div><h1>Savings</h1></div></div><div class="sv">';
-h+='<section class="pot fam"><div class="lh"><div><h2>Family savings</h2></div><span class="tag" style="background:color-mix(in srgb,currentColor 16%,transparent)">Shared</span></div>';
+h+='<section class="pot fam"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>Family savings</h2></div><span class="tag tj">Shared</span></div>';
 h+='<div><div style="font-size:13px;opacity:.85">Planned</div><div class="big num">'+esc(eur(fPlan))+'</div><div style="font-size:14px;opacity:.85">Paid in so far: '+esc(eur(fPaid))+'</div></div>';
 h+='<div style="display:grid;gap:6px"><div class="lh" style="font-size:13px"><span>Goal '+(goal?esc(eur(goal))+(S.family.goalBy?' by '+esc(mLabel(S.family.goalBy)):''):'not set')+'</span><button class="ln" id="fg">'+(goal?'Edit goal':'Set goal')+'</button></div><div class="bar" role="img" aria-label="Paid in '+pct(fPaid,goal)+'% of goal"><i style="width:'+pct(fPaid,goal)+'%"></i></div></div>';
 h+='</section>';
-h+='<section class="pot card"><div class="lh"><div><h2>Personal savings</h2></div><span class="tag tp">Only you</span></div>';
+h+='<section class="pot card"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>Personal savings</h2></div><span class="tag tp">Only you</span></div>';
 h+='<div><div class="sub" style="font-size:13px">Planned</div><div class="big num" style="color:var(--g)">'+esc(eur(pPlan))+'</div><div class="sub">Paid in so far: '+esc(eur(pPaid))+'</div></div>';
 h+='<div style="display:grid;gap:6px;color:var(--g)"><div class="lh" style="font-size:13px;color:var(--mut)"><span>Goal '+(pg?esc(eur(pg))+(S.meta.personalGoalBy?' by '+esc(mLabel(S.meta.personalGoalBy)):''):'not set')+'</span><button class="ln" id="pgb" style="color:var(--g)">'+(pg?'Edit goal':'Set goal')+'</button></div><div class="bar" role="img" aria-label="Paid in '+pct(pPaid,pg)+'% of goal"><i style="width:'+pct(pPaid,pg)+'%"></i></div></div></section></div>';
 const ms=Object.keys(byM).sort();
@@ -409,7 +491,7 @@ h+='</tbody></table></div>';
 return h;
 }
 
-const PIE=[['#7B9268','#1B2414'],['#D9913A','#1B2414'],['#4E6A7D','#fff'],['#C1643F','#fff'],['#E6DE5C','#1B2414'],['#8C6D9E','#fff'],['#A9C493','#1B2414'],['#A3A89A','#1B2414']];
+const PIE=[['#849873','#202918'],['#C77B65','#202918'],['#5F7C8A','#fff'],['#D8A84A','#202918'],['#A9BC93','#202918'],['#8E6E7F','#fff'],['#6E5F45','#fff'],['#B9B4A2','#202918']];
 const repOwners=()=>[S.uid].concat(Object.keys(S.shared).filter(o=>o!==S.uid));
 function repRows(who){const owners=repOwners();const sel=who==='all'?owners:[who];const all=[];sel.forEach(o=>Object.values(docsOf(o)).forEach(d=>expenseRows(d).forEach(r=>all.push({...r,month:d.month}))));return all}
 const repKey=(mode,m)=>mode==='month'?m:m.slice(0,4);
@@ -446,7 +528,7 @@ const place=side=>{const g=labs.filter(l=>l.right===side).sort((p,q)=>p.y-q.y);c
   svg+='<polyline points="'+ex.toFixed(1)+','+ey.toFixed(1)+' '+kx.toFixed(1)+','+l.y.toFixed(1)+' '+(side?tx-4:tx+4)+','+l.y.toFixed(1)+'" fill="none" stroke="var(--mut)" stroke-width="1"/>';
   svg+='<text x="'+tx+'" y="'+(l.y-7.5).toFixed(1)+'" text-anchor="'+(side?'start':'end')+'" dominant-baseline="central" font-size="14" fill="var(--ink)">'+esc(nm)+'</text><text x="'+tx+'" y="'+(l.y+8.5).toFixed(1)+'" text-anchor="'+(side?'start':'end')+'" dominant-baseline="central" font-size="14" font-weight="700" fill="var(--ink)">'+pf(l.sl.amt)+'</text>'})};
 place(true);place(false);
-h+='<section class="inc" aria-label="Total expenses"><div class="row"><span style="opacity:.85;font-size:14px">Expenses in '+esc(repLabel(S.repMode,S.repYear))+(owners.length>1?' · '+esc(S.repWho==='all'?'Both of us':nameOf(S.repWho)):'')+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div></section>';
+h+='<section class="inc exp" aria-label="Total expenses"><div class="row"><span style="opacity:.85;font-size:14px">Expenses in '+esc(repLabel(S.repMode,S.repYear))+(owners.length>1?' · '+esc(S.repWho==='all'?'Both of us':nameOf(S.repWho)):'')+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div></section>';
 h+='<section class="card pie"><svg viewBox="0 0 440 320" role="img" aria-label="Pie chart of expenses: '+esc(slices.map(sl=>sl.name+' '+pf(sl.amt)).join(', '))+'">'+svg+'</svg>';
 h+='<div class="leg">'+list.map((g,i)=>{const c=(top.includes(g)?PIE[i]:PIE[7])[0];return '<div class="lg"><i style="background:'+c+'"></i><span class="ln3">'+esc(g.name)+'</span><b>'+esc(eur(g.amt))+'</b><span class="pc">'+pf(g.amt)+'</span><span class="pb"><span style="width:'+pct(g.amt).toFixed(1)+'%;background:'+c+'"></span></span></div>'}).join('')+'</div></section>';
 return h;
@@ -572,7 +654,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- auth ---------- */
 function authView(){const up=S.authMode==='up';
-return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#7B9268"/><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5"/><circle cx="59" cy="32" r="12" fill="none" stroke="#F2F098" stroke-width="5.5"/><clipPath id="dpclip3"><rect x="45" y="35" width="12" height="12"/></clipPath><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5" clip-path="url(#dpclip3)"/><path d="M24 44 h52 a8 8 0 0 1 8 8 l-2.5 22 a10 10 0 0 1 -10 9 h-43 a10 10 0 0 1 -10 -9 L16 52 a8 8 0 0 1 8 -8z" fill="#FBF9CA"/><text x="50" y="72.5" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#556B45">D<tspan fill="#7B9268">P</tspan></text></svg></span>DuoPurse</div>'+themeBtn()+'</div>'+
+return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#849873"/><circle cx="41" cy="32" r="12" fill="none" stroke="#FFFDF0" stroke-width="5.5"/><circle cx="59" cy="32" r="12" fill="none" stroke="#C77B65" stroke-width="5.5"/><clipPath id="dpclip3"><rect x="45" y="35" width="12" height="12"/></clipPath><circle cx="41" cy="32" r="12" fill="none" stroke="#FFFDF0" stroke-width="5.5" clip-path="url(#dpclip3)"/><path d="M24 44 h52 a8 8 0 0 1 8 8 l-2.5 22 a10 10 0 0 1 -10 9 h-43 a10 10 0 0 1 -10 -9 L16 52 a8 8 0 0 1 8 -8z" fill="#FFFDF0"/><text x="50" y="72.5" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#202918">D<tspan fill="#566A47">P</tspan></text></svg></span>DuoPurse</div>'+themeBtn()+'</div>'+
 '<h1 style="margin:0;font-size:28px">'+(up?'Create your account':'Sign in')+'</h1>'+
 (S.authMsg?'<div class="card" style="padding:12px 14px;background:var(--gbg);color:var(--g);border:0;font-size:15px">'+esc(S.authMsg)+'</div>':'')+
 '<form id="af" style="display:grid;gap:14px">'+(up?'<div class="fld"><label for="an">Your name</label><input id="an" autocomplete="name" maxlength="40"></div>':'')+
