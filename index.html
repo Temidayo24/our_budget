@@ -83,6 +83,10 @@ main{padding:32px 40px 48px}
 .alert-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
 .alert ul{margin:6px 0 0;padding-left:26px}.alert li{margin:2px 0}
 .it .am small.ovr{color:var(--red);font-weight:600}
+.fs{border:0;padding:0;margin:0;display:grid;gap:8px}.fs legend{font-size:13px;font-weight:600;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.segi{position:relative}.segi input{position:absolute;opacity:0;width:1px;height:1px}
+.segi span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-size:15px;cursor:pointer}
+.segi input:checked+span{border:1.5px solid var(--brand);background:var(--gbg);color:var(--g);font-weight:600}.segi input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
 .icb{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--g);display:inline-grid;place-items:center;padding:0}
 .icb.big{width:44px;height:44px;border-radius:10px}.icb.on{background:var(--brand);border-color:var(--brand);color:var(--onb)}
 .ln2{border:1px solid var(--line);background:var(--card);color:var(--g);min-height:32px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600}
@@ -406,21 +410,22 @@ return h;
 }
 
 const PIE=[['#7B9268','#1B2414'],['#D9913A','#1B2414'],['#4E6A7D','#fff'],['#C1643F','#fff'],['#E6DE5C','#1B2414'],['#8C6D9E','#fff'],['#A9C493','#1B2414'],['#A3A89A','#1B2414']];
+const repOwners=()=>[S.uid].concat(Object.keys(S.shared).filter(o=>o!==S.uid));
+function repRows(who){const owners=repOwners();const sel=who==='all'?owners:[who];const all=[];sel.forEach(o=>Object.values(docsOf(o)).forEach(d=>expenseRows(d).forEach(r=>all.push({...r,month:d.month}))));return all}
+const repKey=(mode,m)=>mode==='month'?m:m.slice(0,4);
+const repPeriods=(mode,who)=>[...new Set(repRows(who).map(r=>repKey(mode,r.month)))].sort();
+const repLabel=(mode,p)=>mode==='month'?mLabel(p):p;
 function reportsView(){
-const owners=[S.uid].concat(Object.keys(S.shared).filter(o=>o!==S.uid));
+const owners=repOwners();
 if(S.repWho!=='all'&&!owners.includes(S.repWho))S.repWho='all';
-const sel=S.repWho==='all'?owners:[S.repWho];
-const all=[];sel.forEach(o=>Object.values(docsOf(o)).forEach(d=>expenseRows(d).forEach(r=>all.push({...r,month:d.month}))));
-let h='<div class="top"><div><h1>Reports</h1></div>';
-h+='<div class="chips" role="group" aria-label="Report period"><button class="chip'+(S.repMode==='month'?' on':'')+'" data-rm="month">By month</button><button class="chip'+(S.repMode==='year'?' on':'')+'" data-rm="year">By year</button></div>';
-if(owners.length>1)h+='<div class="chips" role="group" aria-label="Whose expenses"><button class="chip sm'+(S.repWho==='all'?' dk':'')+'" data-rw="all">Both of us</button>'+owners.map(o=>'<button class="chip sm'+(S.repWho===o?' dk':'')+'" data-rw="'+esc(o)+'">'+esc(nameOf(o))+'</button>').join('')+'</div>';
-const key=r=>S.repMode==='month'?r.month:r.month.slice(0,4);
+const all=repRows(S.repWho);
+const key=r=>repKey(S.repMode,r.month);
+let h='<div class="top"><div class="lh"><h1>Reports</h1><button class="icb big'+(S.repWho!=='all'||S.repMode!=='month'?' on':'')+'" id="rfil" aria-label="Filter reports" title="Filter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg></button></div>';
 const periods=[...new Set(all.map(key))].sort();
 if(!periods.length)return h+'</div><div class="card empty">No expenses yet. Tick items as paid in the Budget section and they appear here.</div>';
 const now=S.repMode==='month'?today():today().slice(0,4);
 if(!periods.includes(S.repYear))S.repYear=periods.includes(now)?now:periods[periods.length-1];
-const lbl=p=>S.repMode==='month'?mShort(p):p;
-h+='<div class="chips" role="group" aria-label="'+(S.repMode==='month'?'Month':'Year')+'">'+periods.map(p=>'<button class="chip sm'+(p===S.repYear?' dk':'')+'" data-ry="'+p+'">'+esc(lbl(p))+'</button>').join('')+'</div></div>';
+h+='</div>';
 const grp={};all.filter(r=>key(r)===S.repYear).forEach(r=>{const k=String(r.name).trim().toLowerCase();const g=grp[k]||(grp[k]={name:String(r.name).trim(),amt:0});g.amt+=r.amt});
 const list=Object.values(grp).map(g=>({name:g.name,amt:Math.round(g.amt*100)/100})).filter(g=>g.amt>0).sort((a,b)=>b.amt-a.amt);
 const tot=Math.round(list.reduce((a,g)=>a+g.amt,0)*100)/100;
@@ -441,7 +446,7 @@ const place=side=>{const g=labs.filter(l=>l.right===side).sort((p,q)=>p.y-q.y);c
   svg+='<polyline points="'+ex.toFixed(1)+','+ey.toFixed(1)+' '+kx.toFixed(1)+','+l.y.toFixed(1)+' '+(side?tx-4:tx+4)+','+l.y.toFixed(1)+'" fill="none" stroke="var(--mut)" stroke-width="1"/>';
   svg+='<text x="'+tx+'" y="'+(l.y-7.5).toFixed(1)+'" text-anchor="'+(side?'start':'end')+'" dominant-baseline="central" font-size="14" fill="var(--ink)">'+esc(nm)+'</text><text x="'+tx+'" y="'+(l.y+8.5).toFixed(1)+'" text-anchor="'+(side?'start':'end')+'" dominant-baseline="central" font-size="14" font-weight="700" fill="var(--ink)">'+pf(l.sl.amt)+'</text>'})};
 place(true);place(false);
-h+='<section class="inc" aria-label="Total expenses"><div class="row"><span style="opacity:.85;font-size:14px">Expenses in '+esc(S.repMode==='month'?mLabel(S.repYear):S.repYear)+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div></section>';
+h+='<section class="inc" aria-label="Total expenses"><div class="row"><span style="opacity:.85;font-size:14px">Expenses in '+esc(repLabel(S.repMode,S.repYear))+(owners.length>1?' · '+esc(S.repWho==='all'?'Both of us':nameOf(S.repWho)):'')+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div></section>';
 h+='<section class="card pie"><svg viewBox="0 0 440 320" role="img" aria-label="Pie chart of expenses: '+esc(slices.map(sl=>sl.name+' '+pf(sl.amt)).join(', '))+'">'+svg+'</svg>';
 h+='<div class="leg">'+list.map((g,i)=>{const c=(top.includes(g)?PIE[i]:PIE[7])[0];return '<div class="lg"><i style="background:'+c+'"></i><span class="ln3">'+esc(g.name)+'</span><b>'+esc(eur(g.amt))+'</b><span class="pc">'+pf(g.amt)+'</span><span class="pb"><span style="width:'+pct(g.amt).toFixed(1)+'%;background:'+c+'"></span></span></div>'}).join('')+'</div></section>';
 return h;
@@ -455,9 +460,7 @@ document.querySelectorAll('[data-ew]').forEach(b=>b.onclick=()=>{S.expWho=b.data
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.month=b.dataset.m;render()});
 const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
 on('nb',()=>newBudget(false));on('rnb',renameBudget);
-document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.repMode=b.dataset.rm;render()});
-document.querySelectorAll('[data-ry]').forEach(b=>b.onclick=()=>{S.repYear=b.dataset.ry;render()});
-document.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>{S.repWho=b.dataset.rw;render()});on('nm',newMonth);on('sal',salary);on('add',()=>itemDlg(null));on('reo',()=>{S.reorder=!S.reorder;render()});
+on('rfil',filterDlg);on('nm',newMonth);on('sal',salary);on('add',()=>itemDlg(null));on('reo',()=>{S.reorder=!S.reorder;render()});
 document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const nd=clone(curDoc());const f=find(nd,b.dataset.mv);if(!f)return;const arr=f.parent?f.parent.subs:nd.items;const i=arr.indexOf(f.it),j=i+(+b.dataset.dir);if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];saveMonth(nd);requestAnimationFrame(()=>{const nb=document.querySelector('[data-mv="'+b.dataset.mv+'"][data-dir="'+b.dataset.dir+'"]:not(:disabled)')||document.querySelector('[data-mv="'+b.dataset.mv+'"]:not(:disabled)');nb&&nb.focus()})});
 on('fg',()=>goalDlg('family'));on('pgb',()=>goalDlg('personal'));
 document.querySelectorAll('[data-pay]').forEach(c=>c.onchange=()=>{const d=clone(curDoc());const f=find(d,c.dataset.pay);if(f){const now=new Date().toISOString();const set=x=>{x.paid=c.checked;if(c.checked)x.paidAt=x.paidAt&&x.paid?x.paidAt:now;else delete x.paidAt};set(f.it);if(!f.parent)(f.it.subs||[]).forEach(x=>{if(x.paid!==c.checked||!c.checked)set(x)});saveMonth(d)}});
@@ -510,6 +513,20 @@ dlg('<h2 id="dt">'+(first?'Create your budget':'New budget')+'</h2><p>Your budge
 $('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name){$('#e').textContent='Give the budget a name.';return}
 const meta=clone(S.meta||{budgets:[],personalGoal:null});const b={id:uid_(),name};meta.budgets.push(b);saveMeta(meta);
 const m=today();const doc={budgetId:b.id,month:m,salary:null,items:[]};S.owner=S.uid;S.bid=b.id;S.month=m;saveMonth(doc);close()}})}
+
+function filterDlg(){const owners=repOwners();let mode=S.repMode,who=S.repWho;
+const radios=(name,opts,cur)=>'<div class="seg" role="radiogroup">'+opts.map(([v,l])=>'<label class="segi"><input type="radio" name="'+name+'" value="'+esc(v)+'"'+(v===cur?' checked':'')+'><span>'+esc(l)+'</span></label>').join('')+'</div>';
+dlg('<h2 id="dt">Filter</h2><form id="f" style="display:grid;gap:16px">'+
+'<fieldset class="fs"><legend>Show by</legend>'+radios('fm',[['month','Month'],['year','Year']],mode)+'</fieldset>'+
+'<div class="fld"><label for="fp" id="fpl"></label><select id="fp"></select></div>'+
+(owners.length>1?'<fieldset class="fs"><legend>Whose</legend>'+radios('fw',[['all','Both of us']].concat(owners.map(o=>[o,nameOf(o)])),who)+'</fieldset>':'')+
+'<div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Apply</button></div></form>',()=>{
+ const fill=()=>{const ps=repPeriods(mode,who);const cur=ps.includes(S.repYear)&&mode===S.repMode?S.repYear:(ps.includes(repKey(mode,today()))?repKey(mode,today()):ps[ps.length-1]);
+  $('#fpl').textContent=mode==='month'?'Month':'Year';$('#fp').innerHTML=ps.length?ps.map(p=>'<option value="'+p+'"'+(p===cur?' selected':'')+'>'+esc(repLabel(mode,p))+'</option>').join(''):'<option value="">No expenses yet</option>'};
+ fill();
+ document.querySelectorAll('#f input[name=fm]').forEach(r=>r.onchange=()=>{mode=r.value;fill()});
+ document.querySelectorAll('#f input[name=fw]').forEach(r=>r.onchange=()=>{who=r.value;fill()});
+ $('#f').onsubmit=e=>{e.preventDefault();S.repMode=mode;S.repWho=who;if($('#fp').value)S.repYear=$('#fp').value;render();close()}})}
 
 function renameBudget(){const meta=S.meta;const b=(meta.budgets||[]).find(x=>x.id===S.bid);if(!b)return;
 dlg('<h2 id="dt">Rename budget</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Budget name</label><input id="n" maxlength="40" value="'+esc(b.name)+'"></div><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save name</button></div></form>',()=>{
