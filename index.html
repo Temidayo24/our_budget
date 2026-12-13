@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pennywise</title>
-<meta name="theme-color" content="#1F5C46">
+<title>DuoPurse</title>
+<meta name="theme-color" content="#7B9268">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pennywise">
+<meta name="apple-mobile-web-app-title" content="DuoPurse">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F4F5F2,#111413);--card:light-dark(#fff,#1A1E1C);--ink:light-dark(#1A1D1B,#ECEFEC);--mut:light-dark(#5E6560,#A3ABA6);--line:light-dark(#E3E5E0,#2C322F);--soft:light-dark(#FAFBF9,#151917);--g:light-dark(#1F5C46,#5FBF98);--gbg:light-dark(#E8F0EC,#1C3229);--b:light-dark(#2F56B0,#7EA2F0);--bbg:light-dark(#E6ECFA,#1C2540);--red:light-dark(#9A3B2E,#F08A7A);--rbg:light-dark(#FBEAE7,#3A1F1B)}
+:root{color-scheme:light dark;--bg:light-dark(#FBF9CA,#151A12);--card:light-dark(#fff,#1E241A);--ink:light-dark(#1B2414,#EEF0E6);--mut:light-dark(#5F6656,#A9B09F);--line:light-dark(#E6E3BE,#2F3629);--soft:light-dark(#FDFCE8,#191F15);--g:light-dark(#556B45,#B9CFA4);--gbg:light-dark(#F2F098,#3A3F1E);--b:light-dark(#556B45,#B9CFA4);--bbg:light-dark(#E4EDD9,#26301F);--red:light-dark(#9A3B2E,#F08A7A);--rbg:light-dark(#FBEAE7,#3A1F1B);--brand:#7B9268;--sage:#9CB687;--lemon:#F2F098;--cream:#FBF9CA;--onb:#1B2414}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -36,7 +36,7 @@ main{padding:20px 16px 100px;max-width:980px;width:100%;margin:0 auto;display:fl
 .tabs button{border:0;background:none;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs button[aria-current=page],.nav button[aria-current=page]{color:var(--g);font-weight:600}
 .mbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 14px) 12px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
-.mbar .brand{font-size:19px}.mbar .logo{width:30px;height:30px}
+.mbar .brand{font-size:19px}.mbar .logo{width:32px;height:32px}
 .hb{width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:var(--ink)}
 .mmenu{position:absolute;right:12px;top:calc(100% + 6px);min-width:210px;padding:6px;display:grid;gap:2px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .mmenu[hidden],.hb[hidden]{display:none}
@@ -51,7 +51,7 @@ main{padding:20px 16px 100px;max-width:980px;width:100%;margin:0 auto;display:fl
 main{padding:32px 40px 48px}
 }
 .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-size:20px;font-weight:700}
-.logo{width:32px;height:32px;border-radius:8px;background:var(--g);color:#fff;display:grid;place-items:center}
+.logo{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none}.logo svg{width:100%;height:100%;display:block}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--mut)}
 .nav button[aria-current=page]{background:var(--gbg)}
@@ -65,13 +65,12 @@ main{padding:32px 40px 48px}
 .chip.sm{min-height:38px;padding:0 13px;font-size:13px}
 .chip.dk{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
-.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
-:root[data-theme=dark] .btn.pri{color:#0D1A14}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#0D1A14}}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--onb)}
+
 .btn.del{background:var(--red);border-color:var(--red);color:#fff}
 .ico{width:44px;height:44px;border:0;background:none;border-radius:8px;display:inline-grid;place-items:center;color:var(--red);flex:none}
 .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
-.tj{background:var(--bbg);color:var(--b)}.tp{background:var(--gbg);color:var(--g)}.ts{background:var(--bg);color:var(--mut)}
+.tj{background:var(--lemon);color:#5A5410}.tp{background:var(--bbg);color:var(--g)}.ts{background:var(--bg);color:var(--mut)}
 .empty{padding:28px 20px;text-align:center;color:var(--mut)}
 .vo{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border-radius:20px;background:var(--bbg);color:var(--b);font-size:14px;font-weight:600}
 .vo-b{display:inline-flex;align-items:center;gap:6px}.vo-b svg{width:16px;height:16px}
@@ -80,6 +79,12 @@ main{padding:32px 40px 48px}
 .vo-t{position:absolute;left:0;top:calc(100% + 8px);z-index:6;width:max-content;max-width:min(280px,80vw);padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .15s}
 .vo-i:hover+.vo-t,.vo-i:focus-visible+.vo-t,.vo.open .vo-t{opacity:1;visibility:visible}
 .ico.mv{color:var(--g)}.ico.mv:disabled{color:var(--line);cursor:default}
+.alert{background:var(--rbg);color:var(--red);border-radius:14px;padding:12px 16px;font-size:14px}
+.alert-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.alert ul{margin:6px 0 0;padding-left:26px}.alert li{margin:2px 0}
+.it .am small.ovr{color:var(--red);font-weight:600}
+.icb{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--g);display:inline-grid;place-items:center;padding:0}
+.icb.big{width:44px;height:44px;border-radius:10px}.icb.on{background:var(--brand);border-color:var(--brand);color:var(--onb)}
 .ln2{border:1px solid var(--line);background:var(--card);color:var(--g);min-height:32px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600}
 .pw{position:relative}.pw input{width:100%;padding-right:52px}
 .eye{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;border-radius:8px;color:var(--mut);display:grid;place-items:center}
@@ -88,13 +93,13 @@ main{padding:32px 40px 48px}
 </style>
 
 <header class="mbar">
-<div class="brand"><span class="logo">P</span>Pennywise</div>
+<div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#7B9268"/><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5"/><circle cx="59" cy="32" r="12" fill="none" stroke="#F2F098" stroke-width="5.5"/><clipPath id="dpclip1"><rect x="45" y="35" width="12" height="12"/></clipPath><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5" clip-path="url(#dpclip1)"/><path d="M24 44 h52 a8 8 0 0 1 8 8 l-2.5 22 a10 10 0 0 1 -10 9 h-43 a10 10 0 0 1 -10 -9 L16 52 a8 8 0 0 1 8 -8z" fill="#FBF9CA"/><text x="50" y="72.5" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#556B45">D<tspan fill="#7B9268">P</tspan></text></svg></span>DuoPurse</div>
 <button type="button" class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="mmenu card" id="mmenu" hidden><button type="button" class="mi tt" data-tt></button><button type="button" class="mi" data-push></button><button type="button" class="mi" data-so><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </header>
 <div class="app">
 <aside class="side">
-<div class="brand"><span class="logo">P</span>Pennywise</div>
+<div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#7B9268"/><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5"/><circle cx="59" cy="32" r="12" fill="none" stroke="#F2F098" stroke-width="5.5"/><clipPath id="dpclip2"><rect x="45" y="35" width="12" height="12"/></clipPath><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5" clip-path="url(#dpclip2)"/><path d="M24 44 h52 a8 8 0 0 1 8 8 l-2.5 22 a10 10 0 0 1 -10 9 h-43 a10 10 0 0 1 -10 -9 L16 52 a8 8 0 0 1 8 -8z" fill="#FBF9CA"/><text x="50" y="72.5" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#556B45">D<tspan fill="#7B9268">P</tspan></text></svg></span>DuoPurse</div>
 <nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="expenses">Expenses</button><button data-v="savings">Savings</button><button data-v="reports">Reports</button></nav>
 <div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn tt" data-tt id="tts"></button><button class="btn tt" data-push id="pushs" hidden></button><button class="btn" id="so" data-so hidden>Sign out</button></div>
 </aside>
@@ -113,13 +118,12 @@ main{padding:32px 40px 48px}
 .top{display:flex;flex-direction:column;gap:12px}
 .top h1{margin:0;font-size:32px;line-height:1.05}
 .sub{font-size:14px;color:var(--mut)}
-.inc{background:var(--g);color:#fff;border-radius:16px;padding:18px 20px;display:grid;gap:10px}
-:root[data-theme=dark] .inc{color:#0D1A14}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .inc{color:#0D1A14}}
+.inc{background:var(--brand);color:var(--onb);border-radius:16px;padding:18px 20px;display:grid;gap:10px}
+
 .inc .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .inc .big{font-size:30px;font-weight:700;line-height:1.1}
 .inc .line{border-top:1px solid currentColor;opacity:.25}
-.inc button{min-height:40px;padding:0 14px;border-radius:8px;border:0;background:rgba(255,255,255,.92);color:#1F5C46;font-weight:600;font-size:14px}
+.inc button{min-height:40px;padding:0 14px;border-radius:8px;border:0;background:var(--cream);color:#3F5232;font-weight:600;font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stats div{padding:12px 14px}
 .stats b{display:block;font-size:18px}
@@ -143,9 +147,8 @@ main{padding:32px 40px 48px}
 <style>
 .sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .pot{padding:22px;border-radius:16px;display:flex;flex-direction:column;gap:14px}
-.pot.fam{background:var(--b);color:#fff;border:0}
-:root[data-theme=dark] .pot.fam{color:#0E1630}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pot.fam{color:#0E1630}}
+.pot.fam{background:var(--sage);color:var(--onb);border:0}
+
 .pot h2{margin:0;font-size:19px}
 .pot .big{font-size:36px;font-weight:700;line-height:1.1}
 .bar{height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 22%,transparent);overflow:hidden}
@@ -309,7 +312,7 @@ if(!all.find(b=>b.o===own()&&b.id===S.bid)){S.owner=S.uid;S.bid=mine[0]?.id}
 const ms=monthsOf(S.bid);
 if(!ms.includes(S.month)){const t=today();S.month=ms.includes(t)?t:(ms.find(x=>x>t)||ms[ms.length-1]||null)}
 const cur=all.find(b=>b.o===own()&&b.id===S.bid)||{};const R=ro();
-let h='<div class="top"><div><div class="sub" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+(R?esc(nameOf(own()))+'’s · ':'')+esc(cur.name||'')+(R?'':' <button class="ln2" id="rnb">Rename</button>')+'</div><h1>'+(S.month?esc(mLabel(S.month)):'No months yet')+'</h1></div>';
+let h='<div class="top"><div><div class="sub" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+(R?esc(nameOf(own()))+'’s · ':'')+esc(cur.name||'')+(R?'':' <button class="icb" id="rnb" aria-label="Rename budget" title="Rename budget"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button>')+'</div><h1>'+(S.month?esc(mLabel(S.month)):'No months yet')+'</h1></div>';
 h+='<div class="chips" role="group" aria-label="Budgets">'+all.map(b=>'<button class="chip'+(b.o===own()&&b.id===S.bid?' on':'')+'" data-b="'+esc(b.o+'|'+b.id)+'">'+(b.o===S.uid?'':esc(nameOf(b.o))+'’s ')+esc(b.name)+'</button>').join('')+'<button class="chip add" id="nb">+ New budget</button></div>';
 h+='<div class="chips" role="group" aria-label="Months">'+ms.map(x=>'<button class="chip sm'+(x===S.month?' dk':'')+'" data-m="'+x+'">'+esc(mShort(x))+'</button>').join('')+(R?'':'<button class="chip sm add" id="nm">+ Month</button>')+'</div></div>';
 if(R)h+='<div class="vo"><span class="vo-b">'+EYEX+'View only</span><button type="button" class="vo-i" aria-label="More about view only" aria-expanded="false" aria-describedby="vo-tip">i</button><span class="vo-t" id="vo-tip" role="tooltip">You can only view '+esc(nameOf(own()))+'’s budget and cannot edit it.</span></div>';
@@ -321,7 +324,10 @@ h+='<div class="row" style="font-size:14px"><span style="opacity:.85">− Budget
 h+='<div class="row"><b>Left from salary</b><b class="num" style="font-size:18px">'+(sal==null?'<span style="font-weight:400;font-size:14px;opacity:.8">'+(R?'Salary not entered':'Enter salary to see')+'</span>':esc(eur(Math.round((sal-s.total)*100)/100)))+'</b></div></section>';
 h+='<div class="stats"><div class="card"><span class="lbl">Paid</span><b class="num">'+esc(eur(s.paid))+'</b></div><div class="card"><span class="lbl">Left to pay</span><b class="num">'+esc(eur(Math.round((s.total-s.paid)*100)/100))+'</b></div><div class="card"><span class="lbl">To savings</span><b class="num" style="color:var(--g)">'+esc(eur(s.sav))+'</b></div></div>';
 if(R)S.reorder=false;
-h+='<div class="lh"><h2>Budget items</h2>'+(R?'':'<div style="display:flex;gap:8px">'+((d.items||[]).length>1||(d.items||[]).some(x=>(x.subs||[]).length>1)?'<button class="btn'+(S.reorder?' pri':'')+'" id="reo" aria-pressed="'+!!S.reorder+'">'+(S.reorder?'Done':'Reorder')+'</button>':'')+(S.reorder?'':'<button class="btn pri" id="add">+ Add item</button>')+'</div>')+'</div>'+(S.reorder?'<p class="sub" style="margin:-6px 0 0;font-size:14px">Use the arrows to move items. Sub-items move within their main item.</p>':'')+'<div class="card" style="overflow:hidden">';
+{const over=[];(d.items||[]).forEach(it=>{const subs=it.subs||[];if(subs.length)subs.forEach(x=>{const o=overBy(x);if(o)over.push([it.name+' · '+x.name,o])});else{const o=overBy(it);if(o)over.push([it.name,o])}});
+ const sal=d.salary,tot=sums(d).total,salOver=sal!=null&&tot>sal?Math.round((tot-sal)*100)/100:0;
+ if(over.length||salOver){h+='<div class="alert" role="status"><div class="alert-h">'+WARN+(salOver&&over.length?'Over budget':salOver?'Budget is more than salary':over.length+' item'+(over.length>1?'s':'')+' over budget')+'</div><ul>'+(salOver?'<li>Budgeted items are <b>'+esc(eur(salOver))+'</b> more than '+esc(MN[+S.month.split('-')[1]-1])+'’s salary.</li>':'')+over.map(([n,o])=>'<li>'+esc(n)+': spent <b>'+esc(eur(o))+'</b> more than planned.</li>').join('')+'</ul></div>'}}
+h+='<div class="lh"><h2>Budget items</h2>'+(R?'':'<div style="display:flex;gap:8px">'+((d.items||[]).length>1||(d.items||[]).some(x=>(x.subs||[]).length>1)?'<button class="icb big'+(S.reorder?' on':'')+'" id="reo" aria-pressed="'+!!S.reorder+'" aria-label="'+(S.reorder?'Done reordering':'Reorder items')+'" title="'+(S.reorder?'Done':'Reorder items')+'">'+(S.reorder?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>')+'</button>':'')+(S.reorder?'':'<button class="btn pri" id="add">+ Add item</button>')+'</div>')+'</div>'+(S.reorder?'<p class="sub" style="margin:-6px 0 0;font-size:14px">Use the arrows to move items. Sub-items move within their main item.</p>':'')+'<div class="card" style="overflow:hidden">';
 const items=d.items||[];
 if(!items.length)h+='<div class="empty">'+(R?'No items yet.':'No items yet. Tap “Add item”.')+'</div>';
 items.forEach(it=>{
@@ -333,7 +339,9 @@ items.forEach(it=>{
 h+='<div class="tot"><span>Total</span><span class="num">'+esc(eur(s.total))+'</span></div></div>';
 return h;
 }
+const WARN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>';
 const UP='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',DN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const overBy=it=>it&&it.actual!=null&&(+it.actual)>(+it.amount||0)?Math.round(((+it.actual)-(+it.amount||0))*100)/100:0;
 function row(it,parent,note,isP,R,sib){
 const tag=TAG[it.kind]||'';
 if(S.reorder&&!R){const i=sib.indexOf(it);const lbl='<span style="'+(isP?'font-weight:600':'')+'">'+esc(it.name)+'</span>';
@@ -343,7 +351,7 @@ if(S.reorder&&!R){const i=sib.indexOf(it);const lbl='<span style="'+(isP?'font-w
 const label='<span style="'+(isP?'font-weight:600':'')+'">'+esc(it.name)+'</span>'+((tag||note)?'<small>'+tag+(tag&&note?' ':'')+esc(note)+'</small>':'');
 return '<div class="it'+(parent?' s':'')+(isP?' p':'')+(it.paid?' done':'')+'"><input type="checkbox" aria-label="'+esc(it.name)+' paid" data-pay="'+esc(it.id)+'"'+(it.paid?' checked':'')+(R?' disabled':'')+'>'+
 (R?'<div class="nm">'+label+'</div>':'<button class="nm" data-ed="'+esc(it.id)+'" aria-label="Edit '+esc(it.name)+'">'+label+'</button>')+
-'<div class="am">'+esc(eur(it.amount))+(it.actual!=null?'<small>Actual '+esc(eur(it.actual))+'</small>':'')+'</div>'+
+'<div class="am">'+esc(eur(it.amount))+(it.actual!=null?'<small>Actual '+esc(eur(it.actual))+'</small>':'')+(overBy(it)?'<small class="ovr">'+esc(eur(overBy(it)))+' over</small>':'')+'</div>'+
 (R?'<span style="width:12px"></span>':'<button class="ico" data-del="'+esc(it.id)+'" aria-label="Delete '+esc(it.name)+'">'+TRASH+'</button>')+'</div>';
 }
 
@@ -355,7 +363,7 @@ owners.forEach(o=>{const meta=metaOf(o)||{};const bn=id=>((meta.budgets||[]).fin
 const months=[...monthSet].sort();
 if(!months.includes(S.expMonth)){const t=today();S.expMonth=months.includes(t)?t:months[months.length-1]||null}
 if(S.expWho!=='all'&&!owners.includes(S.expWho))S.expWho='all';
-let h='<div class="top"><div><div class="sub">Everything ticked as paid in your budgets, not counting savings</div><h1>Expenses</h1></div>';
+let h='<div class="top"><div><h1>Expenses</h1></div>';
 if(!months.length)return h+'</div><div class="card empty">Nothing paid yet. Tick items as paid in the Budget section and they appear here. Savings are not counted as expenses.</div>';
 h+='<div class="chips" role="group" aria-label="Months">'+months.map(x=>'<button class="chip sm'+(x===S.expMonth?' dk':'')+'" data-em="'+x+'">'+esc(mShort(x))+'</button>').join('')+'</div>';
 h+='<div class="chips" role="group" aria-label="Whose expenses"><button class="chip'+(S.expWho==='all'?' on':'')+'" data-ew="all">Both of us</button>'+owners.map(o=>'<button class="chip'+(S.expWho===o?' on':'')+'" data-ew="'+esc(o)+'">'+esc(nameOf(o))+'</button>').join('')+'</div></div>';
@@ -368,7 +376,7 @@ h+='</section><div class="card" style="overflow:hidden">';
 const fmtD=x=>{if(!x)return '';const d=new Date(x);return d.getDate()+' '+MN[d.getMonth()].slice(0,3)};
 h+=list.length?list.map(r=>'<div class="it"><div class="nm" style="padding:8px 0"><span>'+esc(r.name)+'</span><small>'+esc(nameOf(r.o))+(r.budget?' · '+esc(r.budget):'')+(r.at?' · paid '+esc(fmtD(r.at)):'')+(TAG[r.kind]?' '+TAG[r.kind]:'')+'</small></div><div class="am" style="padding-right:12px">'+esc(eur(r.amt))+'</div></div>').join(''):'<div class="empty">Nothing paid this month for this person.</div>';
 h+='<div class="tot"><span>Total paid</span><span class="num">'+esc(eur(tot))+'</span></div></div>';
-h+='<p class="sub" style="margin:0">Amounts use “Actual spent” when you entered one, otherwise the planned amount. Savings are not counted as expenses.</p>';
+
 return h;
 }
 
@@ -382,30 +390,28 @@ Object.values(S.months).forEach(d=>{const s=sums(d);pPlan+=s.pers;pPaid+=s.persP
 pPlan=Math.round(pPlan*100)/100;pPaid=Math.round(pPaid*100)/100;
 const pg=S.meta.personalGoal;
 const pct=(a,g)=>g?Math.min(100,Math.round(a/g*100)):0;
-let h='<div class="top"><div><div class="sub">Family savings are shared · personal savings are private</div><h1>Savings</h1></div></div><div class="sv">';
-h+='<section class="pot fam"><div class="lh"><div><h2>Family savings</h2><div style="font-size:13px;opacity:.85">Synced across your household</div></div><span class="tag" style="background:color-mix(in srgb,currentColor 16%,transparent)">Shared</span></div>';
+let h='<div class="top"><div><h1>Savings</h1></div></div><div class="sv">';
+h+='<section class="pot fam"><div class="lh"><div><h2>Family savings</h2></div><span class="tag" style="background:color-mix(in srgb,currentColor 16%,transparent)">Shared</span></div>';
 h+='<div><div style="font-size:13px;opacity:.85">Planned</div><div class="big num">'+esc(eur(fPlan))+'</div><div style="font-size:14px;opacity:.85">Paid in so far: '+esc(eur(fPaid))+'</div></div>';
 h+='<div style="display:grid;gap:6px"><div class="lh" style="font-size:13px"><span>Goal '+(goal?esc(eur(goal))+(S.family.goalBy?' by '+esc(mLabel(S.family.goalBy)):''):'not set')+'</span><button class="ln" id="fg">'+(goal?'Edit goal':'Set goal')+'</button></div><div class="bar" role="img" aria-label="Paid in '+pct(fPaid,goal)+'% of goal"><i style="width:'+pct(fPaid,goal)+'%"></i></div></div>';
-const pm=Object.keys(perMonth).sort();
-h+='<div class="lst">'+(pm.length?pm.map(m=>perMonth[m].map(([id,v])=>'<div><span>'+esc(nameOf(id))+' · '+esc(mShort(m))+'</span><b>'+esc(eur(v.planned))+'</b></div>').join('')).join(''):'<div><span>No joint savings planned yet</span></div>')+'</div>';
-h+='<div style="font-size:13px;opacity:.85">Each person’s “Joint savings” items add here automatically.</div></section>';
-h+='<section class="pot card"><div class="lh"><div><h2>Personal savings</h2><div class="sub" style="font-size:13px">Only you can see this</div></div><span class="tag tp">Only you</span></div>';
+h+='</section>';
+h+='<section class="pot card"><div class="lh"><div><h2>Personal savings</h2></div><span class="tag tp">Only you</span></div>';
 h+='<div><div class="sub" style="font-size:13px">Planned</div><div class="big num" style="color:var(--g)">'+esc(eur(pPlan))+'</div><div class="sub">Paid in so far: '+esc(eur(pPaid))+'</div></div>';
 h+='<div style="display:grid;gap:6px;color:var(--g)"><div class="lh" style="font-size:13px;color:var(--mut)"><span>Goal '+(pg?esc(eur(pg))+(S.meta.personalGoalBy?' by '+esc(mLabel(S.meta.personalGoalBy)):''):'not set')+'</span><button class="ln" id="pgb" style="color:var(--g)">'+(pg?'Edit goal':'Set goal')+'</button></div><div class="bar" role="img" aria-label="Paid in '+pct(pPaid,pg)+'% of goal"><i style="width:'+pct(pPaid,pg)+'%"></i></div></div></section></div>';
 const ms=Object.keys(byM).sort();
 h+='<div class="lh"><h2>My savings by month</h2></div><div class="card" style="overflow-x:auto"><table class="mt"><thead><tr><th>Month</th><th>Total</th><th>Joint</th><th>Personal</th><th>Not split</th></tr></thead><tbody>';
 h+=ms.length?ms.map(m=>{const r=byM[m];const c=v=>v?esc(eur(Math.round(v*100)/100)):'—';return '<tr><td>'+esc(mShort(m))+'</td><td><b>'+c(r.sav)+'</b></td><td style="color:var(--b)">'+c(r.joint)+'</td><td style="color:var(--g)">'+c(r.pers)+'</td><td>'+c(r.uns)+'</td></tr>'}).join(''):'<tr><td colspan="5">No savings planned yet</td></tr>';
-h+='</tbody></table></div><p class="sub" style="margin:0">To split savings, edit the Savings item in your budget and add Joint or Personal sub-items.</p>';
+h+='</tbody></table></div>';
 return h;
 }
 
-const PIE=[['#2F56B0','#fff'],['#E07A2E','#1A1D1B'],['#1F8A63','#fff'],['#C2417B','#fff'],['#7A5CC2','#fff'],['#E3B92E','#1A1D1B'],['#2A9BB3','#1A1D1B'],['#8A918C','#1A1D1B']];
+const PIE=[['#7B9268','#1B2414'],['#D9913A','#1B2414'],['#4E6A7D','#fff'],['#C1643F','#fff'],['#E6DE5C','#1B2414'],['#8C6D9E','#fff'],['#A9C493','#1B2414'],['#A3A89A','#1B2414']];
 function reportsView(){
 const owners=[S.uid].concat(Object.keys(S.shared).filter(o=>o!==S.uid));
 if(S.repWho!=='all'&&!owners.includes(S.repWho))S.repWho='all';
 const sel=S.repWho==='all'?owners:[S.repWho];
 const all=[];sel.forEach(o=>Object.values(docsOf(o)).forEach(d=>expenseRows(d).forEach(r=>all.push({...r,month:d.month}))));
-let h='<div class="top"><div><div class="sub">Where your expenses go, from items ticked as paid (savings not included)</div><h1>Reports</h1></div>';
+let h='<div class="top"><div><h1>Reports</h1></div>';
 h+='<div class="chips" role="group" aria-label="Report period"><button class="chip'+(S.repMode==='month'?' on':'')+'" data-rm="month">By month</button><button class="chip'+(S.repMode==='year'?' on':'')+'" data-rm="year">By year</button></div>';
 if(owners.length>1)h+='<div class="chips" role="group" aria-label="Whose expenses"><button class="chip sm'+(S.repWho==='all'?' dk':'')+'" data-rw="all">Both of us</button>'+owners.map(o=>'<button class="chip sm'+(S.repWho===o?' dk':'')+'" data-rw="'+esc(o)+'">'+esc(nameOf(o))+'</button>').join('')+'</div>';
 const key=r=>S.repMode==='month'?r.month:r.month.slice(0,4);
@@ -438,7 +444,6 @@ place(true);place(false);
 h+='<section class="inc" aria-label="Total expenses"><div class="row"><span style="opacity:.85;font-size:14px">Expenses in '+esc(S.repMode==='month'?mLabel(S.repYear):S.repYear)+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div></section>';
 h+='<section class="card pie"><svg viewBox="0 0 440 320" role="img" aria-label="Pie chart of expenses: '+esc(slices.map(sl=>sl.name+' '+pf(sl.amt)).join(', '))+'">'+svg+'</svg>';
 h+='<div class="leg">'+list.map((g,i)=>{const c=(top.includes(g)?PIE[i]:PIE[7])[0];return '<div class="lg"><i style="background:'+c+'"></i><span class="ln3">'+esc(g.name)+'</span><b>'+esc(eur(g.amt))+'</b><span class="pc">'+pf(g.amt)+'</span><span class="pb"><span style="width:'+pct(g.amt).toFixed(1)+'%;background:'+c+'"></span></span></div>'}).join('')+'</div></section>';
-h+='<p class="sub" style="margin:0">Items with the same name are added together. Amounts use “Actual spent” when entered, otherwise the planned amount.'+(owners.length>1?' Your partner’s personal savings are never included.':'')+'</p>';
 return h;
 }
 
@@ -484,7 +489,7 @@ dlg('<h2 id="dt">'+(it?'Edit item':'Add budget item')+'</h2><form id="f" style="
 '<div class="fld"><label for="a">Planned amount (€)</label><input id="a" inputmode="decimal" placeholder="0.00" value="'+(it?.amount??'')+'"></div>'+
 '<div class="fld"><label for="ac">Actual spent (€, optional)</label><input id="ac" inputmode="decimal" placeholder="Leave empty if same" value="'+(it?.actual??'')+'"></div>')+
 '<div class="fld"><label for="k">Savings type</label><select id="k">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'"'+((it?.kind||'none')===k?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></div>'+
-(isParent?'':'<div class="fld"><label for="pa">Belongs to</label><select id="pa"><option value="">Main item (not a sub-item)</option>'+parents.map(p=>'<option value="'+esc(p.id)+'"'+(f?.parent?.id===p.id?' selected':'')+'>Sub-item of '+esc(p.name)+'</option>').join('')+'</select></div>')+
+(isParent?'':'<div class="fld"><label for="pa">Sub-item of</label><select id="pa"><option value="">None (main item)</option>'+parents.map(p=>'<option value="'+esc(p.id)+'"'+(f?.parent?.id===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></div>')+
 '<div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">'+(it?'Save':'Add item')+'</button></div></form>',()=>{
 $('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim(),a=isParent?it.amount:num($('#a').value),ac=isParent?it.actual:num($('#ac').value);
 if(!name){$('#e').textContent='Give the item a name.';return}if(a==null||isNaN(a)||a<0){$('#e').textContent='Enter a valid planned amount.';return}if(isNaN(ac)){$('#e').textContent='Enter a valid actual amount, or leave it empty.';return}
@@ -550,7 +555,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- auth ---------- */
 function authView(){const up=S.authMode==='up';
-return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><span class="logo">P</span>Pennywise</div>'+themeBtn()+'</div>'+
+return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#7B9268"/><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5"/><circle cx="59" cy="32" r="12" fill="none" stroke="#F2F098" stroke-width="5.5"/><clipPath id="dpclip3"><rect x="45" y="35" width="12" height="12"/></clipPath><circle cx="41" cy="32" r="12" fill="none" stroke="#FBF9CA" stroke-width="5.5" clip-path="url(#dpclip3)"/><path d="M24 44 h52 a8 8 0 0 1 8 8 l-2.5 22 a10 10 0 0 1 -10 9 h-43 a10 10 0 0 1 -10 -9 L16 52 a8 8 0 0 1 8 -8z" fill="#FBF9CA"/><text x="50" y="72.5" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#556B45">D<tspan fill="#7B9268">P</tspan></text></svg></span>DuoPurse</div>'+themeBtn()+'</div>'+
 '<h1 style="margin:0;font-size:28px">'+(up?'Create your account':'Sign in')+'</h1>'+
 (S.authMsg?'<div class="card" style="padding:12px 14px;background:var(--gbg);color:var(--g);border:0;font-size:15px">'+esc(S.authMsg)+'</div>':'')+
 '<form id="af" style="display:grid;gap:14px">'+(up?'<div class="fld"><label for="an">Your name</label><input id="an" autocomplete="name" maxlength="40"></div>':'')+
@@ -621,9 +626,9 @@ function pushLabels(){const t={on:'Weekly reminders: On',off:'Weekly reminders: 
  document.querySelectorAll('[data-push]').forEach(b=>{b.innerHTML=BELL+esc(t);b.setAttribute('aria-pressed',String(S.push==='on'))});const ps=$('#pushs');if(ps)ps.hidden=!S.uid}
 const b64u=str=>{const p='='.repeat((4-str.length%4)%4);const raw=atob((str+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)))};
 async function pushToggle(){
- if(S.push==='install'){infoDlg('Add Pennywise to your Home Screen first','On iPhone, reminders only work in the home-screen app. In Safari, tap Share → Add to Home Screen, open Pennywise from the new icon, then turn reminders on from the menu.');return}
- if(S.push==='unsupported'){infoDlg('Reminders aren’t available here','This browser can’t show notifications from web apps. On Android use Chrome; on iPhone add Pennywise to your Home Screen (iOS 16.4 or later).');return}
- if(S.push==='denied'){infoDlg('Notifications are blocked','Turn notifications on for Pennywise in your phone’s Settings (Notifications), then try again.');return}
+ if(S.push==='install'){infoDlg('Add DuoPurse to your Home Screen first','On iPhone, reminders only work in the home-screen app. In Safari, tap Share → Add to Home Screen, open DuoPurse from the new icon, then turn reminders on from the menu.');return}
+ if(S.push==='unsupported'){infoDlg('Reminders aren’t available here','This browser can’t show notifications from web apps. On Android use Chrome; on iPhone add DuoPurse to your Home Screen (iOS 16.4 or later).');return}
+ if(S.push==='denied'){infoDlg('Notifications are blocked','Turn notifications on for DuoPurse in your phone’s Settings (Notifications), then try again.');return}
  if(S.push==='busy'||!swReg)return;
  const was=S.push;S.push='busy';pushLabels();
  try{
@@ -632,7 +637,7 @@ async function pushToggle(){
    const sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)});
    const r=await sb.from('push_subs').upsert({endpoint:sub.endpoint,user_id:S.uid,subscription:sub.toJSON(),updated_at:new Date().toISOString()});
    if(r.error){await sub.unsubscribe();throw r.error}
-   infoDlg('Reminders are on','You’ll get a short reminder from Pennywise once a week.')}
+   infoDlg('Reminders are on','You’ll get a short reminder from DuoPurse once a week.')}
  }catch(e){console.error(e);S.fail='Couldn’t change reminders. Check your connection and try again.';render()}
  await pushCheck()}
 function infoDlg(t,p){dlg('<h2 id="dt">'+esc(t)+'</h2><p>'+esc(p)+'</p><div class="acts"><button class="btn pri" data-x>OK</button></div>')}
