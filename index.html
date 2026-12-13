@@ -398,6 +398,13 @@ img.logo{width:34px;height:34px;display:block;object-fit:contain;flex:none}
 .cr.cur{background:var(--gbg)}
 .lg .pb{background:var(--soft)}
 #ptr{background:var(--card);color:var(--g);border:1px solid var(--gline)}
+.mnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mnav .icb{width:44px;height:44px;border-radius:12px}.mnav .icb:disabled{opacity:.35;cursor:default}
+.mpick{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.mpk{display:grid;gap:14px;max-height:60vh;overflow:auto}.mpyl{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.mpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mpm{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:500}
+.mpm:disabled{opacity:.35;cursor:default}.mpm.on{background:var(--brand);border-color:var(--brand);color:var(--onb);font-weight:600}
 .ysum{padding:16px;display:grid;gap:12px}.rate{font-size:13px;color:var(--mut)}.rate b{color:var(--sv);font-size:15px}
 .ygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:700px){.ygrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ygrid div{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--gline)}.ygrid span{font-size:12.5px;color:var(--mut)}.ygrid b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -515,7 +522,7 @@ if(!ms.includes(S.month)){const t=today();S.month=ms.includes(t)?t:(ms.find(x=>x
 const cur=all.find(b=>b.o===own()&&b.id===S.bid)||{};const R=ro();
 let h='<div class="top"><div><div class="sub" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+(R?esc(nameOf(own()))+'’s · ':'')+esc(cur.name||'')+(R?'':' <button class="icb" id="rnb" aria-label="Rename budget" title="Rename budget"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button>')+'</div><h1>'+(S.month?esc(mLabel(S.month)):'No months yet')+'</h1></div>';
 h+='<div class="chips" role="group" aria-label="Budgets">'+all.map(b=>'<button class="chip'+(b.o===own()&&b.id===S.bid?' on':'')+'" data-b="'+esc(b.o+'|'+b.id)+'">'+(b.o===S.uid?'':esc(nameOf(b.o))+'’s ')+esc(b.name)+'</button>').join('')+'<button class="chip add" id="nb">+ New budget</button></div>';
-h+='<div class="chips" role="group" aria-label="Months">'+ms.map(x=>'<button class="chip sm'+(x===S.month?' dk':'')+'" data-m="'+x+'">'+esc(mShort(x))+'</button>').join('')+(R?'':'<button class="chip sm add" id="nm">+ Month</button>')+'</div></div>';
+h+=monthNav('b',ms,S.month,R?'':'<button class="chip sm add" id="nm">+ Month</button>')+'</div>';
 if(R)h+='<div class="vo"><span class="vo-b">'+EYEX+'View only</span><button type="button" class="vo-i" aria-label="More about view only" aria-expanded="false" aria-describedby="vo-tip">i</button><span class="vo-t" id="vo-tip" role="tooltip">You can only view '+esc(nameOf(own()))+'’s budget and cannot edit it.</span></div>';
 if(!S.month)return h+'<div class="card empty">'+(R?'No months in this budget yet.':'Add a month to start this budget.')+'</div>';
 const d=curDoc(),s=sums(d),sal=d.salary;
@@ -558,6 +565,19 @@ return '<div class="it'+(parent?' s':'')+(isP?' p':'')+(it.paid?' done':'')+'"><
 (R?'<span style="width:12px"></span>':'<button class="ico" data-del="'+esc(it.id)+'" aria-label="Delete '+esc(it.name)+'">'+TRASH+'</button>')+'</div>';
 }
 
+/* compact month switcher: arrows + picker grouped by year (scales to many years) */
+function monthNav(kind,ms,cur,extra){if(!ms.length)return extra?'<div class="mnav">'+extra+'</div>':'';const i=ms.indexOf(cur);
+ return '<div class="mnav" role="group" aria-label="Month"><button class="icb mv" data-mn="'+kind+'" data-dir="-1" aria-label="Previous month"'+(i<=0?' disabled':'')+'><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>'+
+ '<button class="mpick" data-mp="'+kind+'" aria-label="Choose month, now '+esc(cur?mLabel(cur):'')+'">'+esc(cur?mLabel(cur):'Choose month')+' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
+ '<button class="icb mv" data-mn="'+kind+'" data-dir="1" aria-label="Next month"'+(i<0||i>=ms.length-1?' disabled':'')+'><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'+extra+'</div>'}
+function monthsFor(kind){return kind==='b'?monthsOf(S.bid):[...new Set(expAllRows().rows.map(r=>r.month))].sort()}
+function setMonth(kind,m){if(kind==='b'){S.month=m;S.reorder=false}else S.expMonth=m;render()}
+function monthPicker(kind){const ms=monthsFor(kind);const cur=kind==='b'?S.month:S.expMonth;const have=new Set(ms);
+ const years=[...new Set(ms.map(m=>m.slice(0,4)))].sort().reverse();
+ dlg('<h2 id="dt">Choose month</h2><div class="mpk">'+years.map(y=>'<div class="mpy"><div class="mpyl">'+y+'</div><div class="mpg">'+MN.map((n,i)=>{const k=y+'-'+String(i+1).padStart(2,'0');return '<button class="mpm'+(k===cur?' on':'')+'" data-pm="'+k+'"'+(have.has(k)?'':' disabled')+'>'+n.slice(0,3)+'</button>'}).join('')+'</div></div>').join('')+'</div><div class="acts"><button class="btn" data-x>Close</button></div>',()=>{
+ document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{close();setMonth(kind,b.dataset.pm)});const on=document.querySelector('.mpm.on');on&&on.scrollIntoView({block:'center'})})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-mn]');if(a&&!a.disabled){const ms=monthsFor(a.dataset.mn);const cur=a.dataset.mn==='b'?S.month:S.expMonth;const j=ms.indexOf(cur)+(+a.dataset.dir);if(ms[j])setMonth(a.dataset.mn,ms[j]);return}
+ const p=e.target.closest('[data-mp]');if(p)monthPicker(p.dataset.mp)});
 function expAllRows(){const owners=[S.uid].concat(Object.keys(S.shared).filter(o=>o!==S.uid));const rows=[];
 owners.forEach(o=>{const meta=metaOf(o)||{};const bn=id=>((meta.budgets||[]).find(b=>b.id===id)||{}).name||'';
  Object.values(docsOf(o)).forEach(d=>expenseRows(d).forEach(r=>rows.push({o,month:d.month,name:r.name,budget:bn(d.budgetId),amt:r.amt,planned:r.planned,at:r.at,kind:r.kind,cat:r.cat})))});return {owners,rows}}
@@ -587,7 +607,7 @@ let h='<div class="top"><div class="lh"><h1>Expenses</h1>'+(months.length?'<butt
 if(!months.length)return h+'</div><div class="card empty">Nothing paid yet. Tick items as paid in the Budget section and they appear here. Savings are not counted as expenses.</div>';
 h+='<div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="eq" type="search" placeholder="Search expenses" aria-label="Search expenses" value="'+esc(S.expQ||'')+'" autocomplete="off"></div>';
 if(active)h+='<div class="chips">'+(S.expCat?'<button class="chip sm on" data-clr="cat" aria-label="Remove item filter '+esc(S.expCat)+'">'+esc(S.expCat)+' ×</button>':'')+(S.expFrom||S.expTo?'<button class="chip sm on" data-clr="range" aria-label="Remove date range">'+esc((S.expFrom?mShort(S.expFrom):'Start')+' – '+(S.expTo?mShort(S.expTo):'now'))+' ×</button>':'')+'</div>';
-if(!expRanged())h+='<div class="chips" role="group" aria-label="Months">'+months.map(x=>'<button class="chip sm'+(x===S.expMonth?' dk':'')+'" data-em="'+x+'">'+esc(mShort(x))+'</button>').join('')+'</div>';
+if(!expRanged())h+=monthNav('e',months,S.expMonth,'');
 h+='<div class="chips" role="group" aria-label="Whose expenses"><button class="chip'+(S.expWho==='all'?' on':'')+'" data-ew="all">Both of us</button>'+owners.map(o=>'<button class="chip'+(S.expWho===o?' on':'')+'" data-ew="'+esc(o)+'">'+esc(nameOf(o))+'</button>').join('')+'</div></div>';
 h+='<div id="exres" style="display:flex;flex-direction:column;gap:20px">'+expResults(rows)+'</div>';
 return h;
