@@ -596,6 +596,7 @@ html[data-skin=cyber] .bv-p{background:#00F0FF}html[data-skin=cyber] .bv-a{backg
 .xp{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 2px;font-size:12.5px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.04em}.xp b{color:var(--ink);text-transform:none;letter-spacing:0;font-size:13px}
 .lsp{color:var(--g);font-weight:700;padding-top:8px}.lsp span:first-child{text-transform:uppercase;letter-spacing:.04em;font-size:12px}.lss{padding-left:12px}
 .bv-p2>span:first-child{font-weight:700;color:var(--g)!important;text-transform:uppercase;letter-spacing:.04em;font-size:12px}.bv-ps{padding-left:12px}
+.mpdel{width:100%;margin-top:12px;color:var(--red)!important;display:flex;align-items:center;justify-content:center;gap:6px}
 </style>
 <div id="dlg"></div>
 
@@ -772,7 +773,7 @@ function monthsFor(kind){return kind==='b'?monthsOf(S.bid):[...new Set(expAllRow
 function setMonth(kind,m){if(kind==='b'){S.month=m;S.reorder=false}else S.expMonth=m;render()}
 function monthPicker(kind){const ms=monthsFor(kind);const cur=kind==='b'?S.month:S.expMonth;const have=new Set(ms);
  const years=[...new Set(ms.map(m=>m.slice(0,4)))].sort().reverse();
- dlg('<h2 id="dt">Choose month</h2><div class="mpk">'+years.map(y=>'<div class="mpy"><div class="mpyl">'+y+'</div><div class="mpg">'+MN.map((n,i)=>{const k=y+'-'+String(i+1).padStart(2,'0');return '<button class="mpm'+(k===cur?' on':'')+'" data-pm="'+k+'"'+(have.has(k)?'':' disabled')+'>'+n.slice(0,3)+'</button>'}).join('')+'</div></div>').join('')+'</div><div class="acts"><button class="btn" data-x>Close</button></div>',()=>{
+ dlg('<h2 id="dt">Choose month</h2><div class="mpk">'+years.map(y=>'<div class="mpy"><div class="mpyl">'+y+'</div><div class="mpg">'+MN.map((n,i)=>{const k=y+'-'+String(i+1).padStart(2,'0');return '<button class="mpm'+(k===cur?' on':'')+'" data-pm="'+k+'"'+(have.has(k)?'':' disabled')+'>'+n.slice(0,3)+'</button>'}).join('')+'</div></div>').join('')+'</div>'+(kind==='b'&&own()===S.uid&&cur&&S.months[mkey(S.bid,cur)]?'<button type="button" class="btn mpdel" data-delmonth><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete '+esc(mLabel(cur))+'</button>':'')+'<div class="acts"><button class="btn" data-x>Close</button></div>',()=>{
  document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{close();setMonth(kind,b.dataset.pm)});const on=document.querySelector('.mpm.on');on&&on.scrollIntoView({block:'center'})})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-mn]');if(a&&!a.disabled){const ms=monthsFor(a.dataset.mn);const cur=a.dataset.mn==='b'?S.month:S.expMonth;const j=ms.indexOf(cur)+(+a.dataset.dir);if(ms[j])setMonth(a.dataset.mn,ms[j]);return}
  const p=e.target.closest('[data-mp]');if(p)monthPicker(p.dataset.mp)});
@@ -1165,6 +1166,13 @@ function skinDlg(){const cur=curSkin();
  dlg('<h2 id="dt">Theme</h2><div class="skl" role="radiogroup" aria-label="Theme">'+SKINS.map(([k,n,c])=>'<button type="button" role="radio" class="sko'+(k===cur?' on':'')+'" aria-checked="'+(k===cur)+'" data-sk="'+k+'"><span class="skw">'+c.map(x=>'<i style="background:'+x+'"></i>').join('')+'</span><span>'+n+'</span></button>').join('')+'</div><div class="acts"><button class="btn" data-x>Done</button></div>',()=>{
  document.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;applySkin(k);document.querySelectorAll('[data-sk]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});if(S.uid&&S.meta){const meta=clone(S.meta);meta.skin=k;saveMeta(meta)}})})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-skinpick]'))skinDlg()});
+/* delete the month being viewed (own budget only), after confirming */
+function delMonthDlg(){const m=S.month,b=S.bid;if(!m||!S.months[mkey(b,m)])return;const k=mkey(b,m);
+ dlg('<h2 id="dt">Delete '+esc(mLabel(m))+'?</h2><p>All items, ticks and the salary for '+esc(mLabel(m))+' in '+esc(((S.meta?.budgets||[]).find(x=>x.id===b)||{}).name||'this budget')+' will be deleted. This can’t be undone.</p><div class="acts"><button class="btn" data-x>Cancel</button><button class="btn del" id="yes">Delete month</button></div>',()=>{
+ $('#yes').onclick=async()=>{const r1=await sb.from('user_docs').delete().eq('user_id',S.uid).eq('doc_id',k);const r2=await sb.from('shared_docs').delete().eq('user_id',S.uid).eq('doc_id',k);
+  if(r1.error||r2.error){console.error(r1.error||r2.error);S.fail='Couldn’t delete the month. Check your connection and try again.';close();render();return}
+  delete S.months[k];const ms=monthsOf(b);S.month=ms.filter(x=>x<m).pop()||ms[0]||null;pushContribs();close();render()}})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-delmonth]'))delMonthDlg()});
 
 /* ---------- data ---------- */
 async function loadDocs(){const {data,error}=await sb.from('user_docs').select('doc_id,data').eq('user_id',S.uid);if(error)throw error;
