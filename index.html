@@ -100,6 +100,7 @@ button{cursor:pointer}
 .fxkin{margin:2px 2px 12px;padding:4px 2px 12px;border-bottom:1px solid var(--line)}
 .rcalin{position:static!important;box-shadow:none!important;border:0!important;padding:0!important;background:none!important}.rcalin~.fxdim,#fxdim:has(+.rcalin){display:none!important}
 .rwho .fxw{position:relative}.rwho .fxm{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:200px;margin-top:0;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.rdim{position:fixed!important;inset:0;z-index:300!important;background:rgba(6,5,7,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.rcalc{position:fixed!important;left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));z-index:301!important;max-height:calc(100vh - 32px);overflow:auto}
 </style>
 </head>
 <body>
@@ -1116,9 +1117,10 @@ function reportsView(){
  {const ins=repInsights(D,cats,bva);if(ins.length)h+='<section class="card rsec"><div class="rch"><h2 class="rkh">'+RI.bulb+'Key insights</h2>'+(ins.length>3?'<button type="button" class="rsee" data-rsub="insights">See all '+RI.next+'</button>':'')+'</div>'+ins.slice(0,3).map(insRow).join('')+'</section>'}
  h+='<div class="racts"><button type="button" class="btn rbtn" data-rexp>'+RI.exp+'Export report</button><button type="button" class="btn rbtn" data-rshare>'+RI.shr+'Share report</button></div>';
  return h}
-function repCalDlg(){dlg('<h2 id="dt">Custom dates</h2><div class="fxdim" id="fxdim" hidden></div><div class="fxcal rcalin" id="fxcal" hidden></div>',()=>{
- const open=()=>fxCalendar({a:S.repD1||'',b:S.repD2||'',range:!!(S.repD1&&S.repD2&&S.repD1!==S.repD2)},(x,z)=>{S.repD1=x;S.repD2=z;S.repMode='dates';S.repSub=null;close();render()});open()})}
-document.addEventListener('click',e=>{if(e.target.closest('.rcalin #fxcc'))close()});
+function repCalDlg(){document.querySelectorAll('#fxdim,#fxcal').forEach(x=>x.remove());document.body.insertAdjacentHTML('beforeend','<div class="fxdim rdim" id="fxdim" hidden></div><div class="fxcal rcalc" id="fxcal" role="dialog" aria-modal="true" aria-label="Custom dates" hidden></div>');
+ const done=()=>document.querySelectorAll('.rdim,.rcalc').forEach(x=>x.remove());
+ fxCalendar({a:S.repD1||'',b:S.repD2||'',range:!!(S.repD1&&S.repD2&&S.repD1!==S.repD2),onCancel:done},(x,z)=>{done();S.repD1=x;S.repD2=z;S.repMode='dates';S.repSub=null;render()})}
+
 /* export and share */
 let pdfP=null;const loadPDF=()=>pdfP||(pdfP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='/jspdf.umd.min.js';sc.onload=()=>res(window.jspdf);sc.onerror=()=>{pdfP=null;rej(new Error('pdf'))};document.head.appendChild(sc)}));
 function repReport(){const D=repData();const cats=catGroups(D.rows);const tot=r2(cats.reduce((a,c)=>a+c.amt,0));const bva=S.repMode!=='dates'?bvaData(D.sel,S.repMode,S.repYear):null;const yr=S.repMode==='dates'?(S.repD1||today()).slice(0,4):S.repYear.slice(0,4);const y=yearData(D.sel,yr);const wl=repWhoLbl(D.owners);
@@ -1284,9 +1286,9 @@ function fxCalendar(st,onApply){const host=$('#fxcal');let view=(st.a||isoDay(ne
   host.querySelector('[data-cm]').onclick=()=>{a=view+'-01';b=view+'-'+String(n).padStart(2,'0');picking=0;draw()};
   host.querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>{const k=x.dataset.day;if(!st.range){a=b=k}else if(!picking||!a){a=k;b='';picking=1}else{b=k;picking=0}draw()});
   $('#fxri').onchange=()=>{st.range=$('#fxri').checked;if(!st.range&&b)b=a;picking=0;if(st.onRange)st.onRange(st.range);draw()};
-  $('#fxcc').onclick=closeCal;$('#fxcok').onclick=()=>{if(!a)return closeCal();let x=a,z=b||a;if(z<x)[x,z]=[z,x];closeCal();onApply(x,z)}};
+  $('#fxcc').onclick=()=>{closeCal();if(st.onCancel)st.onCancel()};$('#fxcok').onclick=()=>{if(!a)return closeCal();let x=a,z=b||a;if(z<x)[x,z]=[z,x];closeCal();onApply(x,z)}};
  const closeCal=()=>{host.hidden=true;$('#fxdim').hidden=true;host.innerHTML=''};
- host.hidden=false;$('#fxdim').hidden=false;$('#fxdim').onclick=closeCal;draw()}
+ host.hidden=false;$('#fxdim').hidden=false;$('#fxdim').onclick=()=>{closeCal();if(st.onCancel)st.onCancel()};draw()}
 function fxSheet(title,body){return '<div class="fxh"><button type="button" class="fxx" data-x aria-label="Close">'+FX_X+'</button><h2 id="dt">'+title+'</h2><span class="fxx" aria-hidden="true"></span></div><form id="f" class="fxf">'+body+'</form><div class="fxdim" id="fxdim" hidden></div><div class="fxcal" id="fxcal" hidden></div>'}
 const fxDates=(a,b,range)=>'<div id="fxdw"><div class="fxw"><button type="button" class="fxd" id="fxdb">'+FX_CAL+'<span class="fxv">'+esc(a?dLabel(a,b).replace(/^Paid (on |in )?/,''):'Select dates')+'</span>'+FX_DN+'</button></div></div>';
 
