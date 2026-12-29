@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DuoPurse</title>
-<meta name="theme-color" content="#F4F7FB">
-<link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3">
-<link rel="icon" sizes="any" href="/favicon.ico?v=3">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<meta name="theme-color" content="#F4F3F6">
+<link rel="manifest" href="/manifest.webmanifest?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=4">
+<link rel="icon" sizes="any" href="/favicon.ico?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DuoPurse">
@@ -98,13 +98,13 @@ main{padding:32px 40px 48px}
 </style>
 
 <header class="mbar">
-<div class="brand"><img class="logo" src="/logo-mark.png" alt="" width="34" height="34">DuoPurse</div>
+<div class="brand"><img class="logo" src="/logo-mark.png?v=4" alt="" width="34" height="34">DuoPurse</div>
 <button type="button" class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="mmenu card" id="mmenu" hidden><button type="button" class="mi tt" data-tt></button><button type="button" class="mi" data-push></button><button type="button" class="mi" data-exp><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export &amp; backup</button><button type="button" class="mi" data-so><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </header>
 <div class="app">
 <aside class="side">
-<div class="brand"><img class="logo" src="/logo-mark.png" alt="" width="34" height="34">DuoPurse</div>
+<div class="brand"><img class="logo" src="/logo-mark.png?v=4" alt="" width="34" height="34">DuoPurse</div>
 <nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="expenses">Expenses</button><button data-v="savings">Savings</button><button data-v="reports">Reports</button></nav>
 <div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn tt" data-tt id="tts"></button><button class="btn tt" data-push id="pushs" hidden></button><button class="btn tt" data-exp id="exps" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export &amp; backup</button><button class="btn" id="so" data-so hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </aside>
@@ -448,6 +448,47 @@ html,body{overflow-x:clip}
 .addm:hover{text-decoration:underline}
 .cbt{gap:6px;margin-top:4px}.cbt .chip{min-height:36px;padding:0 12px;font-size:13px;border-radius:18px}
 .sub .vo{font-size:13px;padding:2px 3px 2px 10px;gap:6px;align-self:center}.sub .vo .vo-i{width:26px;height:26px;font-size:12px}.sub .vo .vo-b svg{width:15px;height:15px}
+/* DuoPurse: plum, lavender and lime, metallic */
+:root{--bg:light-dark(#F4F3F6,#060507);--card:light-dark(#FFFFFF,#16131A);--ink:light-dark(#060507,#F4F3F6);--mut:light-dark(#6E6878,#A39DAE);--line:light-dark(#E4E1EA,#2A2530);--soft:light-dark(#F7F6F9,#100E13);
+--g:light-dark(#452C52,#B3ABE6);--gbg:light-dark(#ECE9F4,#221D29);--b:light-dark(#5B4F9E,#B3ABE6);--bbg:light-dark(#ECE9F4,#221D29);
+--sv:light-dark(#5E6B1C,#C3D56B);--svbg:light-dark(#F1F5DC,#23281A);--brand:light-dark(#452C52,#776EB5);--onb:#F4F3F6;
+--red:light-dark(#C2364F,#F08C9C);--rbg:light-dark(#FCEFF2,#36192A);--terra:light-dark(#C2364F,#E07A8C);
+--glass:light-dark(rgba(255,255,255,.8),rgba(22,19,26,.82));--gline:light-dark(rgba(6,5,7,.08),rgba(255,255,255,.08));
+--metal:light-dark(linear-gradient(145deg,#FFFFFF 0%,#ECEAF1 38%,#FAF9FC 52%,#DEDAE5 100%),linear-gradient(145deg,#2A2531 0%,#17141B 40%,#2E2836 55%,#121015 100%));
+--edge:light-dark(linear-gradient(145deg,#FFFFFF,#C4BECF),linear-gradient(145deg,#5A5266,#1C1820));
+--lime:linear-gradient(145deg,#E4F09A 0%,#B5C85A 45%,#D9E785 60%,#97AA3E 100%);
+--sh:0 1px 0 light-dark(#ffffffaa,#ffffff12) inset,0 6px 18px light-dark(rgba(6,5,7,.08),rgba(0,0,0,.5))}
+html,body{background:radial-gradient(140% 50% at 50% 0%,light-dark(#FFFFFF,#1C1822) 0%,var(--bg) 60%) fixed}
+.card,.icb,.chip:not(.on):not(.add):not(.dk),.btn:not(.pri):not(.del):not(.ghost){background:light-dark(linear-gradient(145deg,#FFFFFF 0%,#ECEAF1 38%,#FAF9FC 52%,#DEDAE5 100%),linear-gradient(145deg,#2A2531 0%,#17141B 40%,#2E2836 55%,#121015 100%)) padding-box,light-dark(linear-gradient(145deg,#FFFFFF,#C4BECF),linear-gradient(145deg,#5A5266,#1C1820)) border-box;border:1px solid transparent;box-shadow:var(--sh)}
+.inc{position:relative;overflow:hidden;color:#F4F3F6;background:linear-gradient(135deg,#2A1A33 0%,#452C52 30%,#8A80C9 48%,#5B3F6C 60%,#1E1424 100%);box-shadow:0 1px 0 #ffffff55 inset,0 -1px 0 #0006 inset,0 14px 30px #452C5255}
+.inc:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(115deg,transparent 35%,#ffffff2e 45%,transparent 55%);pointer-events:none}
+.inc>*{position:relative;z-index:1}.inc button{background:linear-gradient(145deg,#FFFFFF,#DCD8E4);color:#452C52}
+.sv-stat,.stats .sv-stat{background:var(--lime)!important;color:#060507!important;border:1px solid #B5C85A!important}.sv-stat .lbl,.sv-stat b{color:#060507!important}
+.btn.pri,.icb.on{background:var(--lime);border:1px solid #A5B84B;color:#060507;box-shadow:0 1px 0 #ffffff99 inset,0 4px 10px #97AA3E44}
+.chip.on{background:light-dark(linear-gradient(145deg,#3A3340,#060507 55%,#2A2530),linear-gradient(145deg,#FFFFFF,#CFCAD8 50%,#F4F3F6));color:light-dark(#F4F3F6,#060507);border:1px solid transparent}
+.chip.add{border-color:#776EB5;color:var(--g)}
+.pot.fam{position:relative;overflow:hidden;color:#F4F3F6;background:linear-gradient(135deg,#2A1A33 0%,#452C52 35%,#7B71BE 52%,#3D2849 68%,#1E1424 100%);border:0;box-shadow:0 1px 0 #ffffff44 inset,0 14px 30px #452C5244}
+.pot.fam *{color:#F4F3F6}.pot.fam .big{color:#D9E785!important}.pot.fam .figs div{background:#ffffff14;border-color:#ffffff22}.pot.fam .btn{background:#ffffff1f!important;border:1px solid #ffffff33!important;color:#F4F3F6;box-shadow:none}
+.pot.fam .tag{background:#ffffff26!important;color:#F4F3F6!important;border:1px solid #ffffff33}.pot.fam .sub{color:#F4F3F6}.pot.fam .ln,.pot.fam .ln2,.pot.fam button:not(.btn){background:#ffffff1f!important;border:1px solid #ffffff33!important;color:#F4F3F6!important;box-shadow:none!important}
+.pot.card .big{color:var(--g)}
+.tabs button[aria-current=page]{color:var(--ink)}.tabs button[aria-current=page] svg{color:#97AA3E}
+.nav button[aria-current=page]{background:light-dark(#ECE9F4,#221D29);color:var(--ink)}
+.mbar,.tabs,.side{background:light-dark(linear-gradient(180deg,#FFFFFFEE,#F1EFF5EE),linear-gradient(180deg,#1A1620EE,#0E0C11EE))}
+
+/* categories */
+.it.cat .nm{display:flex;flex-direction:row;align-items:center;gap:8px;min-width:0}.it.cat .cn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;flex:none}
+.cadd{width:28px;height:28px;flex:none;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--g);font-size:17px;line-height:1;display:grid;place-items:center;padding:0;align-self:center}
+.cadd:hover{background:var(--gbg)}
+.it.s .nm,.it.s .am{font-size:14px}.it.s .am small{font-size:12px}.it.s input[type=checkbox]{transform:scale(.86)}
+.tseg{display:grid;grid-template-columns:1fr 1fr;background:var(--gbg);border-radius:12px;padding:4px;gap:4px}
+.tseg button{border:0;background:transparent;border-radius:9px;padding:10px;font:inherit;font-size:15px;font-weight:600;color:var(--mut);min-height:42px}
+.tseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}.tseg button:disabled{opacity:.45}
+.flab{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.igrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ib{height:44px;border-radius:12px;border:2px solid transparent;display:grid;place-items:center;padding:0}
+.ib.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.itf{display:grid;gap:14px}#catf[hidden],#itf[hidden],#paf[hidden]{display:none!important}
 </style>
 <div id="dlg"></div>
 
@@ -466,6 +507,8 @@ const nextM=m=>{let [y,mo]=m.split('-').map(Number);mo++;if(mo>12){mo=1;y++}retu
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const num=v=>{if(v===''||v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?Math.round(n*100)/100:NaN};
 const KIND={none:'Not savings',savings:'Savings (not split yet)',joint:'Joint savings → Family savings',personal:'Personal savings (only you)'};
+const CICON={home:['#E8604C','#FDE7E3','<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>','Home'],cart:['#F28C28','#FEEBD8','<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 12h11L21 8H7"/>','Shopping'],car:['#1F7AC4','#DDEEFB','<path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>','Car'],piggy:['#E0559B','#FCE3EF','<ellipse cx="12" cy="13" rx="7" ry="5.5"/><path d="M9 8l-1-3 3 2"/><path d="M19 12h2"/><path d="M9 18v2M15 18v2"/><circle cx="15" cy="12" r=".6" fill="currentColor"/>','Savings'],heart:['#D93A4F','#FBE1E4','<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>','Family'],child:['#2A9D8F','#DDF3F0','<circle cx="12" cy="6" r="2.5"/><path d="M8 21v-6l-2-3 4-2h4l4 2-2 3v6"/>','Children'],bolt:['#C99700','#FFF4CC','<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>','Bills'],phone:['#3F7FD9','#E1ECFB','<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>','Phone'],health:['#2E9E5B','#DFF4E6','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>','Health'],gift:['#F06A3A','#FDE5DB','<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-3-5 0h5c2-4 6-3 5 0"/>','Gifts'],plane:['#1AA0C8','#DDF4FA','<path d="M3 13l18-8-6 16-3-6z"/><path d="M12 15l3-4"/>','Travel'],book:['#C77A2E','#F8EBDC','<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>','Education']};
+const cicon=(k,sz)=>{const i=CICON[k];if(!i)return '';return '<span class="ci" style="color:'+i[0]+';background:'+i[1]+'" aria-hidden="true"><svg width="'+(sz||15)+'" height="'+(sz||15)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+i[2]+'</svg></span>'};
 const TAG={joint:'<span class="tag tj">Family savings</span>',personal:'<span class="tag tp">Only you</span>',savings:'<span class="tag ts">Savings</span>'};
 const TRASH='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
@@ -499,14 +542,14 @@ function expenseRows(d){const out=[];(d?.items||[]).forEach(it=>{const subs=it.s
 function sanitize(doc){const d=clone(doc);d.items=(d.items||[]).filter(it=>it.kind!=='personal').map(it=>{const subs=it.subs||[];if(subs.length){const hid=subs.filter(x=>x.kind==='personal').reduce((a,x)=>a+(+x.amount||0),0);it.subs=subs.filter(x=>x.kind!=='personal');if(hid)it.amount=Math.round(((+it.amount||0)-hid)*100)/100;if(!it.subs.length)delete it.subs}return it});return d}
 function each(doc,fn){(doc?.items||[]).forEach(it=>{fn(it,null);(it.subs||[]).forEach(s=>fn(s,it))})}
 function sums(doc){
-let total=0,paid=0,sav=0,joint=0,jointPaid=0,pers=0,persPaid=0,uns=0;
+let total=0,paid=0,sav=0,joint=0,jointPaid=0,pers=0,persPaid=0,uns=0;const av=x=>x.actual!=null?+x.actual:+x.amount||0;
 (doc?.items||[]).forEach(it=>{total+=+it.amount||0;if(it.paid)paid+=+it.amount||0;
  const subs=it.subs||[];let inner=0;
- subs.forEach(s=>{if(s.kind==='joint'){joint+=+s.amount||0;if(s.paid||it.paid)jointPaid+=+s.amount||0;inner+=+s.amount||0}
-  else if(s.kind==='personal'){pers+=+s.amount||0;if(s.paid||it.paid)persPaid+=+s.amount||0;inner+=+s.amount||0}
+ subs.forEach(s=>{if(s.kind==='joint'){joint+=+s.amount||0;if(s.paid||it.paid)jointPaid+=av(s);inner+=+s.amount||0}
+  else if(s.kind==='personal'){pers+=+s.amount||0;if(s.paid||it.paid)persPaid+=av(s);inner+=+s.amount||0}
   else if(s.kind==='savings'){uns+=+s.amount||0;inner+=+s.amount||0}});
- if(it.kind==='joint'){joint+=+it.amount||0;if(it.paid)jointPaid+=+it.amount||0}
- else if(it.kind==='personal'){pers+=+it.amount||0;if(it.paid)persPaid+=+it.amount||0}
+ if(!subs.length&&it.kind==='joint'){joint+=+it.amount||0;if(it.paid)jointPaid+=av(it)}
+ else if(!subs.length&&it.kind==='personal'){pers+=+it.amount||0;if(it.paid)persPaid+=av(it)}
  else if(it.kind==='savings'){uns+=Math.max(0,(+it.amount||0)-inner)}});
 sav=joint+pers+uns;
 const r=x=>Math.round(x*100)/100;
@@ -519,7 +562,8 @@ S.contribs={...S.contribs,[S.uid]:{months}};save('contribs/'+S.uid,{months});
 }
 function saveMeta(meta){S.meta=meta;save(P()+'/meta',meta);save('shared/meta',{budgets:meta.budgets||[]})}
 /* a main item with sub-items: amount = sum of sub-items, ticked only when every sub-item is ticked */
-function normalize(doc){(doc?.items||[]).forEach(it=>{const subs=it.subs||[];if(!subs.length)return;
+const isCat=it=>!!(it&&(it.group||(it.subs||[]).length));
+function normalize(doc){(doc?.items||[]).forEach(it=>{const subs=it.subs||[];if(subs.length)it.group=true;if(!subs.length){if(it.group){it.amount=0;it.actual=null}return}
  it.amount=Math.round(subs.reduce((a,x)=>a+(+x.amount||0),0)*100)/100;
  it.actual=subs.some(x=>x.actual!=null)?Math.round(subs.reduce((a,x)=>a+(x.actual!=null?+x.actual:+x.amount||0),0)*100)/100:null;
  const all=subs.every(x=>x.paid);if(all&&!it.paid)it.paidAt=subs.map(x=>x.paidAt||'').sort().pop()||new Date().toISOString();if(!all)delete it.paidAt;it.paid=all});return doc}
@@ -573,8 +617,7 @@ const items=d.items||[];
 if(!items.length)h+='<div class="empty">'+(R?'No items yet.':'No items yet. Tap “Add item”.')+'</div>';
 items.forEach(it=>{
  const subs=it.subs||[];const subSum=subs.reduce((a,x)=>a+(+x.amount||0),0);
- const note=subs.length?(subs.length+' sub-item'+(subs.length>1?'s':'')+' · total of sub-items'):'';
- h+=row(it,null,note,subs.length>0,R,items);
+ h+=row(it,null,'',isCat(it),R,items);
  subs.forEach(sb=>h+=row(sb,it,'',false,R,subs));
 });
 h+='<div class="tot"><span>Total</span><span class="num">'+esc(eur(s.total))+'</span></div></div>';
@@ -591,6 +634,11 @@ if(S.reorder&&!R){const i=sib.indexOf(it);const lbl='<span style="'+(isP?'font-w
  '<button class="ico mv" data-mv="'+esc(it.id)+'" data-dir="-1" aria-label="Move '+esc(it.name)+' up"'+(i===0?' disabled':'')+'>'+UP+'</button>'+
  '<button class="ico mv" data-mv="'+esc(it.id)+'" data-dir="1" aria-label="Move '+esc(it.name)+' down"'+(i===sib.length-1?' disabled':'')+'>'+DN+'</button></div>'}
 const meta=note?esc(note):'';
+if(isP){const lab='<span class="cn">'+esc(it.name)+'</span>'+cicon(it.icon);
+ return '<div class="it p cat'+(it.paid?' done':'')+'"><input type="checkbox" aria-label="'+esc(it.name)+' paid" data-pay="'+esc(it.id)+'"'+(it.paid?' checked':'')+(R?' disabled':'')+'>'+
+ (R?'<div class="nm">'+lab+'</div>':'<button class="nm" data-ed="'+esc(it.id)+'" aria-label="Edit '+esc(it.name)+'">'+lab+'</button>')+
+ '<div class="am">'+esc(eur(it.amount))+(it.actual!=null?'<small>Actual '+esc(eur(it.actual))+'</small>':'')+(overBy(it)?'<small class="ovr">'+esc(eur(overBy(it)))+' over</small>':'')+'</div>'+
+ (R?'<span style="width:12px"></span>':'<button class="cadd" data-addto="'+esc(it.id)+'" aria-label="Add to '+esc(it.name)+'">+</button><button class="ico" data-del="'+esc(it.id)+'" aria-label="Delete '+esc(it.name)+'">'+TRASH+'</button>')+'</div>'}
 const label='<span style="'+(isP?'font-weight:600':'')+'">'+esc(it.name)+(it.recurring?' <i class="rec" title="Recurring every month" aria-label="Recurring">'+REP+'</i>':'')+'</span>'+((tag||meta)?'<small>'+tag+(tag&&meta?' ':'')+meta+'</small>':'');
 return '<div class="it'+(parent?' s':'')+(isP?' p':'')+(it.paid?' done':'')+'"><input type="checkbox" aria-label="'+esc(it.name)+' paid" data-pay="'+esc(it.id)+'"'+(it.paid?' checked':'')+(R?' disabled':'')+'>'+
 (R?'<div class="nm">'+label+'</div>':'<button class="nm" data-ed="'+esc(it.id)+'" aria-label="Edit '+esc(it.name)+'">'+label+'</button>')+
@@ -696,7 +744,7 @@ h+='</tbody></table></div>';
 return h;
 }
 
-const PIE=[['#1A5575','#fff'],['#82C0CD','#0E2238'],['#4D7FAE','#fff'],['#C0394F','#fff'],['#2A9D8F','#fff'],['#8E9BB0','#0E2238'],['#5B5F97','#fff'],['#C5D3E2','#0E2238']];
+const PIE=[['#452C52','#fff'],['#C3D56B','#060507'],['#776EB5','#fff'],['#C2364F','#fff'],['#97AA3E','#060507'],['#A39DAE','#060507'],['#2A1A33','#fff'],['#D9D4E8','#060507']];
 /* savings actually put away in a month (ticked as paid) */
 function savPaid(d){let t=0;(d?.items||[]).forEach(it=>{const subs=it.subs||[];const v=x=>x.actual!=null?+x.actual:+x.amount||0;
  if(subs.length)subs.forEach(x=>{if((isSav(x)||isSav(it))&&(x.paid||it.paid))t+=v(x)});else if(isSav(it)&&it.paid)t+=v(it)});return t}
@@ -767,6 +815,7 @@ document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const nd=clone(
 document.querySelectorAll('[data-gadd]').forEach(b=>b.onclick=()=>goalDlg(b.dataset.gadd));document.querySelectorAll('[data-gedit]').forEach(b=>b.onclick=()=>{const [w,id]=b.dataset.gedit.split('|');goalDlg(w,id)});on('fwd',()=>withdrawDlg('family'));on('fhist',()=>historyDlg('family'));on('pwd',()=>withdrawDlg('personal'));on('phist',()=>historyDlg('personal'));
 document.querySelectorAll('[data-pay]').forEach(c=>c.onchange=()=>{const d=clone(curDoc());const f=find(d,c.dataset.pay);if(f){const now=new Date().toISOString();const set=x=>{x.paid=c.checked;if(c.checked)x.paidAt=x.paidAt&&x.paid?x.paidAt:now;else delete x.paidAt};set(f.it);if(!f.parent)(f.it.subs||[]).forEach(x=>{if(x.paid!==c.checked||!c.checked)set(x)});saveMonth(d)}});
 document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>itemDlg(b.dataset.ed));
+document.querySelectorAll('[data-addto]').forEach(b=>b.onclick=()=>itemDlg(null,b.dataset.addto));
 document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delDlg(b.dataset.del));
 }
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -786,27 +835,47 @@ dlg('<h2 id="dt">'+esc(MN[+S.month.split('-')[1]-1])+' salary</h2><p>Enter the s
 const v=$('#v'),t=sums(d).total,up=()=>{const n=num(v.value);$('#lf').textContent=(n==null||isNaN(n))?'—':eur(Math.round((n-t)*100)/100)};v.oninput=up;up();
 $('#f').onsubmit=e=>{e.preventDefault();const n=num(v.value);if(isNaN(n)||(n!=null&&n<0)){$('#e').textContent='Enter a valid amount.';return}const nd=clone(d);nd.salary=n;saveMonth(nd);close()}})}
 
-function itemDlg(id){const d=curDoc();const f=id?find(d,id):null;const it=f?.it;const isParent=!!(it&&!f.parent&&(it.subs||[]).length);
-const parents=(d.items||[]).filter(x=>x.id!==id);
-dlg('<h2 id="dt">'+(it?'Edit item':'Add budget item')+'</h2><form id="f" style="display:grid;gap:14px">'+
-'<div class="fld"><label for="n">Name</label><input id="n" maxlength="60" value="'+esc(it?.name||'')+'" autocomplete="off"></div>'+
-(isParent?'<div class="card" style="padding:12px 14px;background:var(--bg);font-size:14px;display:grid;gap:4px"><div class="lh"><span class="sub">Planned (total of sub-items)</span><b>'+esc(eur(it.amount))+'</b></div>'+(it.actual!=null?'<div class="lh"><span class="sub">Actual (total of sub-items)</span><b>'+esc(eur(it.actual))+'</b></div>':'')+'<span class="sub" style="font-size:13px">Change the amounts on the sub-items.</span></div>':
-'<div class="fld"><label for="a">Planned amount (€)</label><input id="a" inputmode="decimal" placeholder="0.00" value="'+(it?.amount??'')+'"></div>'+
-'<div class="fld"><label for="ac">Actual spent (€, optional)</label><input id="ac" inputmode="decimal" placeholder="Leave empty if same" value="'+(it?.actual??'')+'"></div>')+
-
+function itemDlg(id,toCat){const d=curDoc();const f=id?find(d,id):null;const it=f?.it;
+const top=!f||!f.parent;const into=toCat?(d.items||[]).find(x=>x.id===toCat):null;
+const hasSubs=!!(it&&(it.subs||[]).length);
+let mode=it&&isCat(it)?'cat':'item';const canSwitch=!into&&top&&!hasSubs;
+const cats=(d.items||[]).filter(x=>isCat(x)&&x.id!==id);
+let icon=it?.icon||'home';
+const title=into?'Add to '+esc(into.name):it?(isCat(it)?'Edit category':'Edit item'):'Add item';
+dlg('<h2 id="dt">'+title+'</h2><form id="f" style="display:grid;gap:14px">'+
+(canSwitch||(hasSubs&&top)?'<div class="tseg" role="radiogroup" aria-label="Type"><button type="button" role="radio" data-ty="item"'+(hasSubs?' disabled':'')+'>Item</button><button type="button" role="radio" data-ty="cat">Category</button></div>':'')+
+'<div class="fld"><label for="n">Name</label><input id="n" maxlength="60" value="'+esc(it?.name||'')+'" autocomplete="off"'+(into?' placeholder="e.g. Groceries"':'')+'></div>'+
+'<div id="catf"><div class="fld"><span class="flab">Icon</span><div class="igrid" role="radiogroup" aria-label="Icon">'+Object.entries(CICON).map(([k,v])=>'<button type="button" role="radio" class="ib" data-ic="'+k+'" aria-label="'+v[3]+'" style="color:'+v[0]+';background:'+v[1]+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v[2]+'</svg></button>').join('')+'</div></div></div>'+
+'<div id="itf" class="itf">'+
+'<div class="fld"><label for="a">Planned (€)</label><input id="a" inputmode="decimal" placeholder="0.00" value="'+(it&&!isCat(it)?(it.amount??''):'')+'"></div>'+
+'<div class="fld"><label for="ac">Actual spent (€, optional)</label><input id="ac" inputmode="decimal" placeholder="Leave empty if same" value="'+(it&&!isCat(it)?(it.actual??''):'')+'"></div>'+
 '<label class="chk"><input type="checkbox" id="rc"'+(it?.recurring?' checked':'')+'> Recurring every month</label>'+
-'<div class="fld"><label for="k">Savings type</label><select id="k">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'"'+((it?.kind||'none')===k?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></div>'+
-(isParent?'':'<div class="fld"><label for="pa">Sub-item of</label><select id="pa"><option value="">None (main item)</option>'+parents.map(p=>'<option value="'+esc(p.id)+'"'+(f?.parent?.id===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></div>')+
-'<div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">'+(it?'Save':'Add item')+'</button></div></form>',()=>{
-$('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim(),a=isParent?it.amount:num($('#a').value),ac=isParent?it.actual:num($('#ac').value);
-if(!name){$('#e').textContent='Give the item a name.';return}if(a==null||isNaN(a)||a<0){$('#e').textContent='Enter a valid planned amount.';return}if(isNaN(ac)){$('#e').textContent='Enter a valid actual amount, or leave it empty.';return}
-const nd=clone(d);nd.items=nd.items||[];const pa=isParent?'':$('#pa').value;
-let obj;if(id){const ff=find(nd,id);obj=ff.it;if(ff.parent)ff.parent.subs=ff.parent.subs.filter(x=>x.id!==id);else if(!isParent)nd.items=nd.items.filter(x=>x.id!==id)}
-else obj={id:uid_(),paid:false};
-obj.name=name;obj.amount=a;obj.actual=ac;obj.kind=$('#k').value;if($('#rc').checked)obj.recurring=true;else delete obj.recurring;
-if(isParent){}else if(pa){delete obj.subs;const p=nd.items.find(x=>x.id===pa);p.subs=p.subs||[];const at=f&&f.parent?.id===pa?f.parent.subs.findIndex(x=>x.id===id):-1;at>=0?p.subs.splice(at,0,obj):p.subs.push(obj)}
-else{const at=f&&!f.parent?d.items.findIndex(x=>x.id===id):-1;at>=0?nd.items.splice(at,0,obj):nd.items.push(obj)}
-saveMonth(nd);close()}})}
+'<div class="fld"><label for="k">Savings type</label><select id="k">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'"'+((it&&!isCat(it)?it.kind||'none':'none')===k?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></div>'+
+(into?'':'<div class="fld" id="paf"><label for="pa">In category</label><select id="pa"><option value="">None</option>'+cats.map(p=>'<option value="'+esc(p.id)+'"'+(f?.parent?.id===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select></div>')+
+'</div><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">'+(it?'Save':'Add')+'</button></div></form>',()=>{
+const paint=()=>{document.querySelectorAll('[data-ty]').forEach(b=>{b.classList.toggle('on',b.dataset.ty===mode);b.setAttribute('aria-checked',b.dataset.ty===mode)});
+ $('#catf').hidden=mode!=='cat';$('#itf').hidden=mode==='cat';if(mode==='item'&&$('#paf'))$('#paf').hidden=!cats.length;
+ document.querySelectorAll('[data-ic]').forEach(b=>{b.classList.toggle('on',b.dataset.ic===icon);b.setAttribute('aria-checked',b.dataset.ic===icon)})};
+document.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{if(b.disabled)return;mode=b.dataset.ty;paint()});
+document.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{icon=b.dataset.ic;paint()});paint();
+$('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name){$('#e').textContent='Give it a name.';return}
+ const nd=clone(d);nd.items=nd.items||[];
+ if(mode==='cat'){
+  const doCat=withSub=>{let obj;if(id){obj=find(nd,id).it}else{obj={id:uid_(),paid:false,kind:'none'};nd.items.push(obj)}
+   if(withSub){obj.subs=[{id:uid_(),name:obj.name,amount:+obj.amount||0,actual:obj.actual??null,paid:!!obj.paid,kind:obj.kind||'none',...(obj.paidAt?{paidAt:obj.paidAt}:{}),...(obj.recurring?{recurring:true}:{})}];obj.kind='none';delete obj.recurring}
+   obj.name=name;obj.group=true;obj.icon=icon;obj.subs=obj.subs||[];saveMonth(nd);close()};
+  if(it&&!isCat(it)&&((+it.amount||0)>0||it.actual!=null)){
+   dlg('<h2 id="dt">Change “'+esc(it.name)+'” to a category?</h2><p>Its '+esc(eur(it.amount))+' planned'+(it.actual!=null?' and '+esc(eur(it.actual))+' actual':'')+' move into a sub-item called “'+esc(it.name)+'”.</p><div class="acts"><button class="btn" data-x>Cancel</button><button class="btn pri" id="yes">Change</button></div>',()=>{$('#yes').onclick=()=>doCat(true)});return}
+  doCat(false);return}
+ const a=num($('#a').value),ac=num($('#ac').value);
+ if(a==null||isNaN(a)||a<0){$('#e').textContent='Enter a valid planned amount.';return}if(isNaN(ac)){$('#e').textContent='Enter a valid actual amount, or leave it empty.';return}
+ const pa=into?into.id:($('#pa')?$('#pa').value:'');
+ let obj;if(id){const ff=find(nd,id);obj=ff.it;if(ff.parent)ff.parent.subs=ff.parent.subs.filter(x=>x.id!==id);else nd.items=nd.items.filter(x=>x.id!==id)}
+ else obj={id:uid_(),paid:false};
+ obj.name=name;obj.amount=a;obj.actual=ac;obj.kind=$('#k').value;delete obj.group;delete obj.icon;delete obj.subs;if($('#rc').checked)obj.recurring=true;else delete obj.recurring;
+ if(pa){const p=nd.items.find(x=>x.id===pa);p.subs=p.subs||[];p.group=true;const at=f&&f.parent?.id===pa?f.parent.subs.findIndex(x=>x.id===id):-1;at>=0?p.subs.splice(at,0,obj):p.subs.push(obj)}
+ else{const at=f&&!f.parent?d.items.findIndex(x=>x.id===id):-1;at>=0?nd.items.splice(at,0,obj):nd.items.push(obj)}
+ saveMonth(nd);close()}})}
 
 function delDlg(id){const d=curDoc();const f=find(d,id);if(!f)return;const it=f.it,n=(it.subs||[]).length;
 dlg('<div style="width:44px;height:44px;border-radius:50%;background:var(--rbg);color:var(--red);display:grid;place-items:center">'+TRASH+'</div><h2 id="dt">Are you sure?</h2><p>Delete <b style="color:var(--ink)">'+esc(it.name)+' ('+esc(eur(it.amount))+')</b> from '+esc(mLabel(S.month))+'?'+(n?' Its '+n+' sub-item'+(n>1?'s':'')+' will be deleted too.':'')+' Your total will update.</p><div class="acts"><button class="btn" data-x>Cancel</button><button class="btn del" id="yes">Delete</button></div>',()=>{
@@ -909,7 +978,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- auth ---------- */
 function authView(){const up=S.authMode==='up';
-return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><img class="logo" src="/logo-mark.png" alt="" width="34" height="34">DuoPurse</div>'+themeBtn()+'</div>'+
+return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><img class="logo" src="/logo-mark.png?v=4" alt="" width="34" height="34">DuoPurse</div>'+themeBtn()+'</div>'+
 '<h1 style="margin:0;font-size:28px">'+(up?'Create your account':'Sign in')+'</h1>'+
 (S.authMsg?'<div class="card" style="padding:12px 14px;background:var(--gbg);color:var(--g);border:0;font-size:15px">'+esc(S.authMsg)+'</div>':'')+
 '<form id="af" style="display:grid;gap:14px">'+(up?'<div class="fld"><label for="an">Your name</label><input id="an" autocomplete="name" maxlength="40"></div>':'')+
