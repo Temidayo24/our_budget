@@ -94,6 +94,12 @@ button{cursor:pointer}
 .cadr{justify-content:flex-end;min-height:44px!important;padding-right:14px}.cad2{border:0;background:none;color:var(--brand);font-weight:700;font-size:14px;min-height:40px;padding:0 6px;border-radius:8px}html[data-theme] .cad2{color:light-dark(var(--brand),var(--lime))}
 .cx{flex:none;width:28px;height:28px;margin-left:-8px;margin-right:-4px;border:0;background:none;display:grid;place-items:center;color:var(--mut);border-radius:8px;padding:0}.cx svg{transition:transform .15s}.cx[aria-expanded="true"] svg{transform:rotate(180deg)}
 @media (max-width:520px){.ibig{font-size:32px}.i3 b{font-size:16px}.i3 span{font-size:11.5px}.i3>div{padding:0 7px}.stats2 .card{padding:11px 8px;gap:6px}.stt .lbl{font-size:11.5px}.stt b{font-size:16px}.sti{width:22px;height:22px}.sti svg{width:18px;height:18px}.alt b{font-size:14.5px}}
+.dth{display:flex;align-items:center;justify-content:space-between;gap:10px}.dth h2{margin:0}.dtadd{border:1px solid var(--line);background:var(--gbg);color:var(--ink);font-weight:700;font-size:14px;min-height:40px;padding:0 14px;border-radius:12px;white-space:nowrap}
+.rbv{grid-template-columns:minmax(0,max-content) minmax(24px,1fr) auto auto!important}.rbv .ltx{max-width:128px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ryt{grid-template-columns:1fr 1fr!important;gap:8px!important}.ryt>div{grid-template-columns:auto 1fr;grid-template-rows:auto auto;justify-items:start!important;text-align:left!important;align-items:center;column-gap:10px!important;padding:12px!important;font-size:13px!important}.ryt>div .ryi{grid-row:1/3}.ryt>div b{font-size:17px!important}.ryt .rrate{grid-column:1/-1;grid-template-columns:1fr auto;grid-template-rows:auto}.ryt .rrate b{font-size:22px!important}
+.fxkin{margin:2px 2px 12px;padding:4px 2px 12px;border-bottom:1px solid var(--line)}
+.rcalin{position:static!important;box-shadow:none!important;border:0!important;padding:0!important;background:none!important}.rcalin~.fxdim,#fxdim:has(+.rcalin){display:none!important}
+.rwho .fxw{position:relative}.rwho .fxm{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:200px;margin-top:0;box-shadow:0 14px 36px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -827,7 +833,7 @@ if(!items.length)h+='<div class="empty">'+(R?'No items yet.':'No items yet. Tap 
 items.forEach(it=>{
  const subs=it.subs||[];const subSum=subs.reduce((a,x)=>a+(+x.amount||0),0);
  h+=row(it,null,'',isCat(it),R,items);
- if(S.reorder||!isCat(it)||S.open[it.id]){subs.forEach(sb=>h+=row(sb,it,'',false,R,subs));if(isCat(it)&&!R&&!S.reorder)h+='<div class="it s cadr"><button type="button" class="cad2" data-addto="'+esc(it.id)+'">+ Add item</button></div>'}
+ if(S.reorder||!isCat(it)||S.open[it.id]){subs.forEach(sb=>h+=row(sb,it,'',false,R,subs));}
 });
 h+='<div class="tot"><span>Total</span><span class="num">'+esc(eur(s.total))+'</span></div></div>';
 return h;
@@ -1053,7 +1059,7 @@ const repBadge=d=>d>0.004?'<span class="rbg over">Over +'+esc(eur(d))+'</span>':
 const repCatIcon=(c)=>c.other?'<span class="rcic oth">'+RI.dots+'</span>':c.icon&&CICON[c.icon]?'<span class="rcic" style="color:'+CICON[c.icon][0]+';background:'+CICON[c.icon][1]+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CICON[c.icon][2]+'</svg></span>':'';
 function repBars(vals,labels,cur,attr){const mx=Math.max(1,...vals);const step=[50,100,200,250,500,1000,2000,2500,5000,10000].find(s=>mx/s<=5)||Math.ceil(mx/5);const top=Math.ceil(mx/step)*step;const ticks=[];for(let v=top;v>=0;v-=step)ticks.push(v);
  return '<div class="rbars"><div class="rax">'+ticks.map(t=>'<span>'+esc(t.toLocaleString('en-GB'))+'</span>').join('')+'</div><div class="rcols">'+vals.map((v,i)=>{const lb=labels[i];const on=lb.key===cur;return '<button type="button" class="rcol'+(on?' on':'')+'" '+(attr?attr+'="'+esc(lb.key)+'"':'disabled')+' aria-label="'+esc(lb.full+': '+eur(r2(v)))+'"><span class="rbw"><i style="height:'+(v/top*100).toFixed(1)+'%"></i></span><span class="rbl">'+esc(lb.s)+'</span></button>'}).join('')+'</div></div>'}
-function repDonut(cats,tot){const R=46,C=2*Math.PI*R;let off=0;const top=cats.length>5?cats.slice(0,4):cats.slice(0,5);const rest=cats.length>5?cats.slice(4):[];const segs=top.map((c,i)=>({...c,c:PIE[i][0]})).concat(rest.length?[{name:'Other',other:true,amt:r2(rest.reduce((a,c)=>a+c.amt,0)),c:'#A39DAE'}]:[]);
+function repDonut(cats,tot){const R=46,C=2*Math.PI*R;let off=0;const PX=['#5B8FB9','#E0A458','#4E9F84','#B565A7','#7A7F2B','#D97B66'];const segs=cats.map((c,i)=>({...c,c:i<PIE.length?PIE[i][0]:PX[(i-PIE.length)%PX.length]}));
  const svg='<svg viewBox="0 0 120 120" class="rdn" role="img" aria-label="'+esc(segs.map(s=>s.name+' '+Math.round(s.amt/tot*100)+'%').join(', '))+'"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="var(--gbg)" stroke-width="16"/>'+segs.map(s=>{const l=s.amt/tot*C;const el='<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+s.c+'" stroke-width="16" stroke-dasharray="'+Math.max(0,l-1.2).toFixed(2)+' '+(C-Math.max(0,l-1.2)).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 60 60)"/>';off+=l;return el}).join('')+'<text x="60" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">'+esc(eur(Math.round(tot)))+'</text><text x="60" y="74" text-anchor="middle" font-size="8.5" fill="var(--mut)">Total spent</text></svg>';
  const pf=v=>{const p=tot?v/tot*100:0;return (p>=9.95?Math.round(p):p.toFixed(1))+'%'};
  return '<div class="rdw">'+svg+'<div class="rdl">'+segs.map(s=>'<div class="rdr"><i style="background:'+s.c+'"></i><span class="ltx">'+esc(s.name)+'</span><span class="rdp">'+pf(s.amt)+'</span><b>'+esc(eur(s.amt))+'</b></div>').join('')+'</div></div>'}
@@ -1100,8 +1106,8 @@ function reportsView(){
  h+='<section class="rsum"><span class="rsw">'+RI.wal+'</span><div class="rsm"><span>'+esc(repPerShort())+'</span><b>'+esc(eur(tot))+'</b></div><div class="rsc"><span>'+RI.chk+rows.length+' item'+(rows.length===1?'':'s')+'</span><span>'+RI.lay+nCat+' categor'+(nCat===1?'y':'ies')+'</span></div></section>';
  if(cats.length)h+='<section class="card rsec">'+repHead('Spending by category','', 'cat')+repDonut(cats,tot)+'</section>';
  else h+='<div class="card empty">Nothing paid in this period.</div>';
- if(bva&&bva.bl.length){h+='<section class="card rsec">'+repHead('Budgeted vs actual',S.repMode==='month'?'('+esc(rMS(S.repYear))+')':'('+esc(S.repYear)+')','bva');const mx=Math.max(1,...bva.bl.slice(0,4).map(x=>Math.max(x.a,x.b)));
-  h+=bva.bl.slice(0,4).map(x=>{const d=r2(x.a-x.b);return '<div class="rbv"><span class="ltx">'+esc(x.name)+'</span><span class="rbb"><i class="bb" style="width:'+(x.b/mx*100).toFixed(1)+'%"></i><i class="ba'+(d>0.004?' bx':'')+'" style="width:'+(x.a/mx*100).toFixed(1)+'%"></i></span><span class="rba">'+esc(eur(x.b))+' / '+esc(eur(x.a))+'</span>'+repBadge(d)+'</div>'}).join('')+'</section>'}
+ if(bva&&bva.bl.length){h+='<section class="card rsec">'+repHead('Budgeted vs actual',S.repMode==='month'?'('+esc(rMS(S.repYear))+')':'('+esc(S.repYear)+')','bva');const mx=Math.max(1,...bva.bl.map(x=>Math.max(x.a,x.b)));
+  h+=bva.bl.map(x=>{const d=r2(x.a-x.b);return '<div class="rbv"><span class="ltx">'+esc(x.name)+'</span><span class="rbb"><i class="bb" style="width:'+(x.b/mx*100).toFixed(1)+'%"></i><i class="ba'+(d>0.004?' bx':'')+'" style="width:'+(x.a/mx*100).toFixed(1)+'%"></i></span><span class="rba">'+esc(eur(x.b))+' / '+esc(eur(x.a))+'</span>'+repBadge(d)+'</div>'}).join('')+'</section>'}
  {const y=yearData(sel,yr);h+='<section class="card rsec">'+repHead(esc(yr)+' at a glance','','year')+repYearTiles(y)+(y.salM?'':'<p class="rss" style="margin:8px 0 0">Enter salaries in Budget to see income and savings rate.</p>')+'</section>'}
  {const mt={};D.all.forEach(r=>{mt[r.month]=(mt[r.month]||0)+r.amt});const ms=Object.keys(mt).sort().slice(-12);
   if(ms.length){const cur=S.repMode==='month'?S.repYear:ms[ms.length-1];const ci=ms.indexOf(cur);let badge='';
@@ -1110,8 +1116,8 @@ function reportsView(){
  {const ins=repInsights(D,cats,bva);if(ins.length)h+='<section class="card rsec"><div class="rch"><h2 class="rkh">'+RI.bulb+'Key insights</h2>'+(ins.length>3?'<button type="button" class="rsee" data-rsub="insights">See all '+RI.next+'</button>':'')+'</div>'+ins.slice(0,3).map(insRow).join('')+'</section>'}
  h+='<div class="racts"><button type="button" class="btn rbtn" data-rexp>'+RI.exp+'Export report</button><button type="button" class="btn rbtn" data-rshare>'+RI.shr+'Share report</button></div>';
  return h}
-function repCalDlg(){dlg('<h2 id="dt">Custom dates</h2><label class="fxk"><input type="checkbox" id="fxr"'+(S.repD1&&S.repD2&&S.repD1!==S.repD2?' checked':'')+'><span><b>Date range</b><small>Select a start and end date</small></span></label><div class="fxdim" id="fxdim" hidden></div><div class="fxcal rcalin" id="fxcal" hidden></div>',()=>{
- const open=()=>fxCalendar({a:S.repD1||'',b:S.repD2||'',range:$('#fxr').checked},(x,z)=>{S.repD1=x;S.repD2=z;S.repMode='dates';S.repSub=null;close();render()});$('#fxr').onchange=open;open()})}
+function repCalDlg(){dlg('<h2 id="dt">Custom dates</h2><div class="fxdim" id="fxdim" hidden></div><div class="fxcal rcalin" id="fxcal" hidden></div>',()=>{
+ const open=()=>fxCalendar({a:S.repD1||'',b:S.repD2||'',range:!!(S.repD1&&S.repD2&&S.repD1!==S.repD2)},(x,z)=>{S.repD1=x;S.repD2=z;S.repMode='dates';S.repSub=null;close();render()});open()})}
 document.addEventListener('click',e=>{if(e.target.closest('.rcalin #fxcc'))close()});
 /* export and share */
 let pdfP=null;const loadPDF=()=>pdfP||(pdfP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='/jspdf.umd.min.js';sc.onload=()=>res(window.jspdf);sc.onerror=()=>{pdfP=null;rej(new Error('pdf'))};document.head.appendChild(sc)}));
@@ -1189,7 +1195,7 @@ const cats=(d.items||[]).filter(x=>isCat(x)&&x.id!==id);
 const tpls=(()=>{const have=new Set(cats.map(c=>c.name.trim().toLowerCase()));const out=[];monthsOf(S.bid).filter(m=>m!==S.month).sort().reverse().forEach(m=>{const md=S.months[mkey(S.bid,m)];(md?.items||[]).forEach(x=>{const k=String(x.name).trim().toLowerCase();if(isCat(x)&&!have.has(k)){have.add(k);out.push({name:x.name.trim(),icon:x.icon||'',budget:hasBud(x)?+x.budget:null})}})});return out.sort((a,b)=>a.name.localeCompare(b.name))})();
 let icon=it?.icon||'home',nicon='home';
 const title=into?'Add to '+esc(into.name):it?(isCat(it)?'Edit category':'Edit item'):'Add item';
-dlg('<h2 id="dt">'+title+'</h2><form id="f" style="display:grid;gap:14px">'+
+dlg((it&&!into&&isCat(it)?'<div class="dth"><h2 id="dt">'+title+'</h2><button type="button" class="dtadd" data-dtadd="'+esc(it.id)+'">+ Add item</button></div>':'<h2 id="dt">'+title+'</h2>')+'<form id="f" style="display:grid;gap:14px">'+
 (canSwitch||(hasSubs&&top)?'<div class="tseg" role="radiogroup" aria-label="Type"><button type="button" role="radio" data-ty="item"'+(hasSubs?' disabled':'')+'>Item</button><button type="button" role="radio" data-ty="cat">Category</button></div>':'')+
 '<div class="fld"><label for="n">Name</label><input id="n" maxlength="60" value="'+esc(it?.name||'')+'" autocomplete="off"'+(into?' placeholder="e.g. Groceries"':'')+'></div>'+
 '<div id="catf" class="itf"><div class="fld"><label for="cb">Budget (€, optional)</label><input id="cb" inputmode="decimal" placeholder="Total of its items" value="'+(it&&hasBud(it)?it.budget:'')+'"></div><div class="fld"><span class="flab">Icon</span><div class="igrid" role="radiogroup" aria-label="Icon">'+Object.entries(CICON).map(([k,v])=>'<button type="button" role="radio" class="ib" data-ic="'+k+'" aria-label="'+v[3]+'" style="color:'+v[0]+';background:'+v[1]+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v[2]+'</svg></button>').join('')+'</div></div></div>'+
@@ -1273,15 +1279,16 @@ function fxCalendar(st,onApply){const host=$('#fxcal');let view=(st.a||isoDay(ne
   for(let dd=1;dd<=n;dd++){const k=view+'-'+String(dd).padStart(2,'0');let c='';if(lo&&k===lo&&k===hi)c=' one';else if(k===lo)c=' s';else if(k===hi)c=' e';else if(lo&&hi&&k>lo&&k<hi)c=' in';
    cells.push('<button type="button" class="fxdy'+c+'" data-day="'+k+'" aria-label="'+dd+' '+MN[m-1]+' '+y+'">'+dd+'</button>')}
   while(cells.length%7)cells.push('<span class="fxdy x"></span>');
-  host.innerHTML='<div class="fxcl"><div class="fxch"><button type="button" class="fxnav" data-cn="-1" aria-label="Previous month">‹</button><button type="button" class="fxct" data-cm aria-label="Choose all of '+MN[m-1]+' '+y+'">'+MN[m-1]+' '+y+'</button><button type="button" class="fxnav" data-cn="1" aria-label="Next month">›</button></div><div class="fxwk">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="fxgd">'+cells.join('')+'</div><div class="fxca"><button type="button" class="btn" id="fxcc">Cancel</button><button type="button" class="btn pri" id="fxcok">Apply</button></div></div>';
+  host.innerHTML='<div class="fxcl"><label class="fxk fxkin"><input type="checkbox" id="fxri"'+(st.range?' checked':'')+'><span><b>Date range</b><small>Select a start and end date</small></span></label><div class="fxch"><button type="button" class="fxnav" data-cn="-1" aria-label="Previous month">‹</button><button type="button" class="fxct" data-cm aria-label="Choose all of '+MN[m-1]+' '+y+'">'+MN[m-1]+' '+y+'</button><button type="button" class="fxnav" data-cn="1" aria-label="Next month">›</button></div><div class="fxwk">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="fxgd">'+cells.join('')+'</div><div class="fxca"><button type="button" class="btn" id="fxcc">Cancel</button><button type="button" class="btn pri" id="fxcok">Apply</button></div></div>';
   host.querySelectorAll('[data-cn]').forEach(x=>x.onclick=()=>{let yy=y,mm=m+(+x.dataset.cn);if(mm<1){mm=12;yy--}if(mm>12){mm=1;yy++}view=yy+'-'+String(mm).padStart(2,'0');draw()});
   host.querySelector('[data-cm]').onclick=()=>{a=view+'-01';b=view+'-'+String(n).padStart(2,'0');picking=0;draw()};
   host.querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>{const k=x.dataset.day;if(!st.range){a=b=k}else if(!picking||!a){a=k;b='';picking=1}else{b=k;picking=0}draw()});
+  $('#fxri').onchange=()=>{st.range=$('#fxri').checked;if(!st.range&&b)b=a;picking=0;if(st.onRange)st.onRange(st.range);draw()};
   $('#fxcc').onclick=closeCal;$('#fxcok').onclick=()=>{if(!a)return closeCal();let x=a,z=b||a;if(z<x)[x,z]=[z,x];closeCal();onApply(x,z)}};
  const closeCal=()=>{host.hidden=true;$('#fxdim').hidden=true;host.innerHTML=''};
  host.hidden=false;$('#fxdim').hidden=false;$('#fxdim').onclick=closeCal;draw()}
 function fxSheet(title,body){return '<div class="fxh"><button type="button" class="fxx" data-x aria-label="Close">'+FX_X+'</button><h2 id="dt">'+title+'</h2><span class="fxx" aria-hidden="true"></span></div><form id="f" class="fxf">'+body+'</form><div class="fxdim" id="fxdim" hidden></div><div class="fxcal" id="fxcal" hidden></div>'}
-const fxDates=(a,b,range)=>'<div id="fxdw"><div class="fxw"><button type="button" class="fxd" id="fxdb">'+FX_CAL+'<span class="fxv">'+esc(a?dLabel(a,b).replace(/^Paid (on |in )?/,''):'Select dates')+'</span>'+FX_DN+'</button></div><label class="fxk"><input type="checkbox" id="fxr"'+(range?' checked':'')+'><span><b>Date range</b><small>Select a start and end date</small></span></label></div>';
+const fxDates=(a,b,range)=>'<div id="fxdw"><div class="fxw"><button type="button" class="fxd" id="fxdb">'+FX_CAL+'<span class="fxv">'+esc(a?dLabel(a,b).replace(/^Paid (on |in )?/,''):'Select dates')+'</span>'+FX_DN+'</button></div></div>';
 
 function expFilterDlg(){const {owners,rows}=expAllRows();const months=[...new Set(rows.map(r=>r.month))].sort().reverse();const cm={};rows.forEach(r=>{const k=r.cat.toLowerCase();if(!cm[k])cm[k]=r.cat});const cats=Object.values(cm).sort((a,b)=>a.localeCompare(b));
  let who=S.expWho,per=S.expFrom?'dates':'salary',sm=S.expMonth||months[0]||'',cat=S.expCat||'',da=S.expFrom||'',db=S.expTo||'',rng=!!(S.expFrom&&S.expTo&&S.expTo!==S.expFrom);
@@ -1296,8 +1303,8 @@ function expFilterDlg(){const {owners,rows}=expAllRows();const months=[...new Se
   document.querySelectorAll('[data-fper]').forEach(x=>x.onclick=()=>{per=x.dataset.fper;sync()});
   document.querySelectorAll('[data-fw]').forEach(x=>x.onclick=()=>{who=x.dataset.fw;document.querySelectorAll('[data-fw]').forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-checked',y===x)})});
   fxDropWire('fxs',v=>sm=v);fxDropWire('fxk',v=>cat=v);
-  $('#fxr').onchange=()=>{rng=$('#fxr').checked};
-  $('#fxdb').onclick=()=>fxCalendar({a:da,b:db,range:rng},(x,z)=>{da=x;db=z;$('#fxdb .fxv').textContent=dLabel(x,z).replace(/^Paid (on |in )?/,'')});
+  
+  $('#fxdb').onclick=()=>fxCalendar({a:da,b:db,range:rng,onRange:v=>rng=v},(x,z)=>{da=x;db=z;$('#fxdb .fxv').textContent=dLabel(x,z).replace(/^Paid (on |in )?/,'')});
   $('#fclr').onclick=()=>{S.expWho='all';S.expCat='';S.expFrom='';S.expTo='';S.expMonth=null;render();close()};
   $('#f').onsubmit=e=>{e.preventDefault();S.expWho=who;S.expCat=cat;
    if(per==='salary'){if(!sm){$('#e').textContent='Choose a salary month.';return}S.expMonth=sm;S.expFrom='';S.expTo=''}else{if(!da){$('#e').textContent='Choose a date.';return}S.expFrom=da;S.expTo=db||da}
@@ -1316,8 +1323,8 @@ function filterDlg(){const owners=repOwners();let mode=S.repMode,who=S.repWho,pv
   const sync=()=>{$('#fxsw').hidden=mode==='dates';$('#fxdw').hidden=mode!=='dates';document.querySelectorAll('[data-fper]').forEach(x=>{const on=x.dataset.fper===mode;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});fill()};sync();
   document.querySelectorAll('[data-fper]').forEach(x=>x.onclick=()=>{if(mode!=='dates'&&x.dataset.fper!=='dates'&&x.dataset.fper!==mode)pv='';mode=x.dataset.fper;sync()});
   document.querySelectorAll('[data-fw]').forEach(x=>x.onclick=()=>{who=x.dataset.fw;document.querySelectorAll('[data-fw]').forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-checked',y===x)});fill()});
-  $('#fxr').onchange=()=>{rng=$('#fxr').checked};
-  $('#fxdb').onclick=()=>fxCalendar({a:da,b:db,range:rng},(x,z)=>{da=x;db=z;$('#fxdb .fxv').textContent=dLabel(x,z).replace(/^Paid (on |in )?/,'')});
+  
+  $('#fxdb').onclick=()=>fxCalendar({a:da,b:db,range:rng,onRange:v=>rng=v},(x,z)=>{da=x;db=z;$('#fxdb .fxv').textContent=dLabel(x,z).replace(/^Paid (on |in )?/,'')});
   $('#f').onsubmit=e=>{e.preventDefault();if(mode==='dates'){if(!da){$('#e').textContent='Choose a date.';return}S.repD1=da;S.repD2=db||da}else if(pv)S.repYear=pv;S.repMode=mode;S.repWho=who;render();close()}})}
 
 
@@ -1543,5 +1550,5 @@ render();
 sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPassword,0);setTimeout(()=>startFor(session),0)});}
 }
 </script>
-</body>
+<script>document.addEventListener("click",e=>{const b=e.target.closest("[data-dtadd]");if(!b)return;const id=b.dataset.dtadd;close();setTimeout(()=>itemDlg(null,id),0)})</script></body>
 </html>
