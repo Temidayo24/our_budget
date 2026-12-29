@@ -597,6 +597,7 @@ html[data-skin=cyber] .bv-p{background:#00F0FF}html[data-skin=cyber] .bv-a{backg
 .lsp{color:var(--g);font-weight:700;padding-top:8px}.lsp span:first-child{text-transform:uppercase;letter-spacing:.04em;font-size:12px}.lss{padding-left:12px}
 .bv-p2>span:first-child{font-weight:700;color:var(--g)!important;text-transform:uppercase;letter-spacing:.04em;font-size:12px}.bv-ps{padding-left:12px}
 .mpdel{width:100%;margin-top:12px;color:var(--red)!important;display:flex;align-items:center;justify-content:center;gap:6px}
+.ltag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:8px;background:var(--svbg);color:var(--sv);margin-left:6px;vertical-align:1px}
 </style>
 <div id="dlg"></div>
 
@@ -769,7 +770,14 @@ function monthNav(kind,ms,cur,extra){if(!ms.length)return extra?'<div class="mna
  return '<div class="mnav" role="group" aria-label="Month"><button class="icb mv" data-mn="'+kind+'" data-dir="-1" aria-label="Previous month"'+(i<=0?' disabled':'')+'><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>'+
  '<button class="mpick" data-mp="'+kind+'" aria-label="Choose month, now '+esc(cur?mLabel(cur):'')+'">'+esc(cur?MN[+cur.slice(5)-1].slice(0,3)+' '+cur.slice(0,4):'Month')+' <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
  '<button class="icb mv" data-mn="'+kind+'" data-dir="1" aria-label="Next month"'+(i<0||i>=ms.length-1?' disabled':'')+'><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'+extra+'</div>'}
-function monthsFor(kind){return kind==='b'?monthsOf(S.bid):[...new Set(expAllRows().rows.map(r=>r.month))].sort()}
+/* pay periods: each budget month runs from the 25th to the 24th of the next month */
+const PCUT=25;
+const periodOf=iso=>{const d=new Date(iso);if(isNaN(d))return null;let y=d.getFullYear(),m=d.getMonth()+1;if(d.getDate()<PCUT){m--;if(!m){m=12;y--}}return y+'-'+String(m).padStart(2,'0')};
+const rowP=r=>(r.at&&periodOf(r.at))||r.month;
+const pRange=m=>{if(!m)return '';const y=+m.slice(0,4),mo=+m.slice(5);const n=mo===12?1:mo+1,ny=mo===12?y+1:y;const yy=v=>'’'+String(v).slice(2);return PCUT+' '+MN[mo-1].slice(0,3)+' '+yy(y)+' – '+(PCUT-1)+' '+MN[n-1].slice(0,3)+' '+yy(ny)};
+const pStart=m=>pRange(m).split(' – ')[0],pEnd=m=>pRange(m).split(' – ')[1];
+const lateTag=r=>r.at&&rowP(r)!==r.month?' <span class="ltag">'+esc(MN[+r.month.slice(5)-1].slice(0,3))+' budget</span>':'';
+function monthsFor(kind){return kind==='b'?monthsOf(S.bid):[...new Set(expAllRows().rows.map(rowP))].sort()}
 function setMonth(kind,m){if(kind==='b'){S.month=m;S.reorder=false}else S.expMonth=m;render()}
 function monthPicker(kind){const ms=monthsFor(kind);const cur=kind==='b'?S.month:S.expMonth;const have=new Set(ms);
  const years=[...new Set(ms.map(m=>m.slice(0,4)))].sort().reverse();
@@ -783,19 +791,19 @@ owners.forEach(o=>{const meta=metaOf(o)||{};const bn=id=>((meta.budgets||[]).fin
 const expRanged=()=>!!(S.expQ||S.expFrom||S.expTo);
 function expFiltered(rows){const q=(S.expQ||'').trim().toLowerCase();
  return rows.filter(r=>(S.expWho==='all'||r.o===S.expWho)&&(!S.expCat||r.cat.toLowerCase()===S.expCat.toLowerCase())
-  &&(expRanged()?((!S.expFrom||r.month>=S.expFrom)&&(!S.expTo||r.month<=S.expTo)):r.month===S.expMonth)
+  &&(expRanged()?((!S.expFrom||rowP(r)>=S.expFrom)&&(!S.expTo||rowP(r)<=S.expTo)):rowP(r)===S.expMonth)
   &&(!q||(r.name+' '+r.budget).toLowerCase().includes(q)))}
 function expResults(rows){const list=expFiltered(rows).sort((a,b)=>b.month.localeCompare(a.month)||(a.o===b.o?0:a.o===S.uid?-1:1)||String(b.at||'').localeCompare(String(a.at||'')));
 const tot=Math.round(list.reduce((a,r)=>a+r.amt,0)*100)/100,plan=Math.round(list.reduce((a,r)=>a+r.planned,0)*100)/100;
 const per={};list.forEach(r=>per[r.o]=(per[r.o]||0)+r.amt);
-const title=expRanged()?(S.expFrom||S.expTo?(S.expFrom?mShort(S.expFrom):'Start')+' – '+(S.expTo?mShort(S.expTo):'now'):'All months'):'Paid in '+mLabel(S.expMonth);
+const title=expRanged()?(S.expFrom||S.expTo?(S.expFrom?pStart(S.expFrom):'Start')+' – '+(S.expTo?pEnd(S.expTo):'now'):'All months'):pRange(S.expMonth);
 const owners=repOwners();let h='<section class="inc exp" aria-label="Total spent"><div class="row"><span style="opacity:.85;font-size:14px">'+esc(title)+(owners.length>1?' · '+esc(S.expWho==='all'?'Both of us':nameOf(S.expWho)):'')+(S.expCat?' · '+esc(S.expCat):'')+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div><div class="big num">'+esc(eur(tot))+'</div>';
 if(S.expWho==='all'&&Object.keys(per).length>1)h+='<div class="line"></div>'+Object.keys(per).map(o=>'<div class="row" style="font-size:14px"><span style="opacity:.85">'+esc(nameOf(o))+'</span><b>'+esc(eur(Math.round(per[o]*100)/100))+'</b></div>').join('');
 h+='</section><div class="card exlist" style="overflow:hidden">';
 const fmtD=x=>{if(!x)return '';const d=new Date(x);return d.getDate()+' '+MN[d.getMonth()].slice(0,3)};
-const one=r=>'<div class="it"><div class="nm" style="padding:8px 0"><span>'+esc(r.name)+'</span><small>'+[esc(nameOf(r.o)),r.budget?esc(r.budget):'',expRanged()?esc(mShort(r.month)):'',r.at?'paid '+esc(fmtD(r.at)):''].filter(Boolean).join(' · ')+(TAG[r.kind]?' '+TAG[r.kind]:'')+'</small></div><div class="am" style="padding-right:12px">'+esc(eur(r.amt))+(Math.abs(r.amt-r.planned)>=0.005?'<small>Planned '+esc(eur(r.planned))+'</small>':'')+'</div></div>';
+const one=r=>'<div class="it"><div class="nm" style="padding:8px 0"><span>'+esc(r.name)+lateTag(r)+'</span><small>'+[esc(nameOf(r.o)),r.budget?esc(r.budget):'',expRanged()?esc(mShort(r.month)):'',r.at?'paid '+esc(fmtD(r.at)):''].filter(Boolean).join(' · ')+(TAG[r.kind]?' '+TAG[r.kind]:'')+'</small></div><div class="am" style="padding-right:12px">'+esc(eur(r.amt))+(Math.abs(r.amt-r.planned)>=0.005?'<small>Planned '+esc(eur(r.planned))+'</small>':'')+'</div></div>';
 const blocks=[],gi={};list.forEach(r=>{if(!r.grp){blocks.push(r);return}const k=r.cat.toLowerCase();if(gi[k]==null){gi[k]=blocks.length;blocks.push({g:true,cat:r.cat,icon:r.icon,rows:[]})}const bk=blocks[gi[k]];if(!bk.icon&&r.icon)bk.icon=r.icon;bk.rows.push(r)});
-const sub=r=>'<div class="it xs"><div class="nm"><span>'+esc(r.sub)+'</span><small>'+[r.budget?esc(r.budget):'',expRanged()?esc(mShort(r.month)):'',r.at?'paid '+esc(fmtD(r.at)):''].filter(Boolean).join(' · ')+(TAG[r.kind]?' '+TAG[r.kind]:'')+'</small></div><div class="am" style="padding-right:12px">'+esc(eur(r.amt))+(Math.abs(r.amt-r.planned)>=0.005?'<small>Planned '+esc(eur(r.planned))+'</small>':'')+'</div></div>';
+const sub=r=>'<div class="it xs"><div class="nm"><span>'+esc(r.sub)+lateTag(r)+'</span><small>'+[r.budget?esc(r.budget):'',expRanged()?esc(mShort(r.month)):'',r.at?'paid '+esc(fmtD(r.at)):''].filter(Boolean).join(' · ')+(TAG[r.kind]?' '+TAG[r.kind]:'')+'</small></div><div class="am" style="padding-right:12px">'+esc(eur(r.amt))+(Math.abs(r.amt-r.planned)>=0.005?'<small>Planned '+esc(eur(r.planned))+'</small>':'')+'</div></div>';
 let gn=0;h+=list.length?blocks.map(b=>{if(!b.g)return one(b);const id='xg'+(gn++),t=Math.round(b.rows.reduce((a,r)=>a+r.amt,0)*100)/100;
  const os=[...new Set(b.rows.map(r=>r.o))].sort((p,q)=>(p===S.uid?-1:q===S.uid?1:0));
  const inner=os.length>1?os.map(o=>{const rs=b.rows.filter(r=>r.o===o);const st=Math.round(rs.reduce((a,r)=>a+r.amt,0)*100)/100;return '<div class="xp"><span>'+esc(whoLbl(o))+'</span><b>'+esc(eur(st))+'</b></div>'+rs.map(sub).join('')}).join(''):b.rows.map(sub).join('');
@@ -805,13 +813,13 @@ return h}
 function expensesView(){
 const {owners,rows}=expAllRows();
 const months=[...new Set(rows.map(r=>r.month))].sort();
-if(!months.includes(S.expMonth)){const t=today();S.expMonth=months.includes(t)?t:months[months.length-1]||null}
+if(!months.includes(S.expMonth)){const t=periodOf(new Date().toISOString());S.expMonth=months.includes(t)?t:months[months.length-1]||null}
 if(S.expWho!=='all'&&!owners.includes(S.expWho))S.expWho='all';
 const active=!!(S.expCat||S.expFrom||S.expTo||S.expWho!=='all');
 let h='<div class="top"><div class="lh"><h1>Expenses</h1>'+(months.length?'<button class="icb big'+(active?' on':'')+'" id="efil" aria-label="Filter expenses" title="Filter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg></button>':'')+'</div>';
 if(!months.length)return h+'</div><div class="card empty">Nothing paid yet. Tick items as paid in the Budget section and they appear here. Savings are not counted as expenses.</div>';
 h+='<div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="eq" type="search" placeholder="Search expenses" aria-label="Search expenses" value="'+esc(S.expQ||'')+'" autocomplete="off"></div>';
-if(active)h+='<div class="chips">'+(S.expWho!=='all'?'<button class="chip sm on" data-clr="who" aria-label="Show both of us">'+esc(nameOf(S.expWho))+' ×</button>':'')+(S.expCat?'<button class="chip sm on" data-clr="cat" aria-label="Remove item filter '+esc(S.expCat)+'">'+esc(S.expCat)+' ×</button>':'')+(S.expFrom||S.expTo?'<button class="chip sm on" data-clr="range" aria-label="Remove date range">'+esc((S.expFrom?mShort(S.expFrom):'Start')+' – '+(S.expTo?mShort(S.expTo):'now'))+' ×</button>':'')+'</div>';
+if(active)h+='<div class="chips">'+(S.expWho!=='all'?'<button class="chip sm on" data-clr="who" aria-label="Show both of us">'+esc(nameOf(S.expWho))+' ×</button>':'')+(S.expCat?'<button class="chip sm on" data-clr="cat" aria-label="Remove item filter '+esc(S.expCat)+'">'+esc(S.expCat)+' ×</button>':'')+(S.expFrom||S.expTo?'<button class="chip sm on" data-clr="range" aria-label="Remove date range">'+esc((S.expFrom?pStart(S.expFrom):'Start')+' – '+(S.expTo?pEnd(S.expTo):'now'))+' ×</button>':'')+'</div>';
 
 h+='</div>';
 h+='<div id="exres" style="display:flex;flex-direction:column;gap:20px">'+expResults(rows)+'</div>';
@@ -1050,8 +1058,8 @@ let per=(S.expFrom||S.expTo)?'range':'month';const mlist=months.slice().reverse(
 dlg('<h2 id="dt">Filter expenses</h2><form id="f" style="display:grid;gap:16px">'+
 (owners.length>1?'<fieldset class="fs"><legend>Whose</legend>'+radios('fw',[['all','Both of us']].concat(owners.map(o=>[o,nameOf(o)])),S.expWho)+'</fieldset>':'')+
 '<fieldset class="fs"><legend>Period</legend>'+radios('fper',[['month','One month'],['range','Date range']],per)+
- '<div class="fld" id="pm1" style="margin-top:4px"><label for="fmo" class="sr">Month</label><select id="fmo" aria-label="Month">'+mlist.map(m=>opt(m,mLabel(m),S.expMonth)).join('')+'</select></div>'+
- '<div id="pm2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:4px"><div class="fld"><label for="ff" style="font-weight:500">From</label><select id="ff">'+opt('','Any',S.expFrom||'')+months.map(m=>opt(m,mLabel(m),S.expFrom||'')).join('')+'</select></div><div class="fld"><label for="ft" style="font-weight:500">To</label><select id="ft">'+opt('','Any',S.expTo||'')+months.map(m=>opt(m,mLabel(m),S.expTo||'')).join('')+'</select></div></div></fieldset>'+
+ '<div class="fld" id="pm1" style="margin-top:4px"><label for="fmo" class="sr">Month</label><select id="fmo" aria-label="Month">'+mlist.map(m=>opt(m,pRange(m),S.expMonth)).join('')+'</select></div>'+
+ '<div id="pm2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:4px"><div class="fld"><label for="ff" style="font-weight:500">From</label><select id="ff">'+opt('','Any',S.expFrom||'')+months.map(m=>opt(m,pStart(m),S.expFrom||'')).join('')+'</select></div><div class="fld"><label for="ft" style="font-weight:500">To</label><select id="ft">'+opt('','Any',S.expTo||'')+months.map(m=>opt(m,pEnd(m),S.expTo||'')).join('')+'</select></div></div></fieldset>'+
 '<div class="fld"><label for="fc">Main item</label><select id="fc">'+opt('','All items',S.expCat||'')+cats.map(c=>opt(c,c,S.expCat||'')).join('')+'</select></div>'+
 '<div class="err" id="e"></div><div class="acts"><button type="button" class="btn" id="fclr">Reset</button><button class="btn pri">Apply</button></div></form>',()=>{
  const sync=()=>{$('#pm1').style.display=per==='month'?'':'none';$('#pm2').style.display=per==='range'?'grid':'none'};sync();
