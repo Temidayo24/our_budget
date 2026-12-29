@@ -69,8 +69,57 @@ function pick(c, i) {
   return pool[(week + i * 5) % pool.length];
 }
 
+// ---- recurring items: remind the day before and on the day
+const ord = n => n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th');
+const mDiff = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5) - +a.slice(5));
+const tmr = new Date(Date.UTC(Y, M - 1, D + 1)); const TY = tmr.getUTCFullYear(), TM = tmr.getUTCMonth() + 1, TD = tmr.getUTCDate();
+const dim = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+const dueOn = (it, y, m) => Math.min(+it.due, dim(y, m));
+function dueItems(allDocs, uid, y, m, d) {
+  const k = key(y, m), out = [];
+  const mine = allDocs.filter(x => x.user_id === uid);
+  const budgets = [...new Set(mine.map(x => x.doc_id.replace(/^m_(.*)_\d{4}-\d{2}$/, '$1')))];
+  for (const b of budgets) {
+    const ms = mine.filter(x => x.doc_id.startsWith('m_' + b + '_')).sort((p, q) => p.doc_id.localeCompare(q.doc_id));
+    const exact = ms.find(x => x.doc_id === 'm_' + b + '_' + k);
+    const src = exact || ms.filter(x => x.doc_id.slice(-7) < k).pop(); if (!src) continue;
+    const look = it => {
+      if (!it.recurring || !it.due) return;
+      if (it.rMonths && it.rStart && mDiff(it.rStart, k) + 1 > +it.rMonths) return;
+      if (dueOn(it, y, m) !== d) return;
+      if (exact && it.paid) return;
+      out.push(it.name + ' (' + eur(+it.amount || 0) + ')');
+    };
+    (src.data.items || []).forEach(it => { if ((it.subs || []).length) { if (!(exact && it.paid)) it.subs.forEach(look) } else look(it) });
+  }
+  return out;
+}
+const joinNames = a => a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+if (MODE === 'payday') {
+  const must0 = r => { if (r.error) throw r.error; return r.data; };
+  const subs0 = must0(await sb.from('push_subs').select('endpoint,user_id,subscription'));
+  const all = must0(await sb.from('user_docs').select('user_id,doc_id,data')).filter(x => /^m_.+_\d{4}-\d{2}$/.test(x.doc_id));
+  let n = 0;
+  for (const uid of [...new Set(subs0.map(s => s.user_id))]) {
+    const today = dueItems(all, uid, Y, M, D), soon = dueItems(all, uid, TY, TM, TD);
+    const msgs = [];
+    if (today.length) msgs.push({ t: 'Due today', b: joinNames(today) + (today.length > 1 ? ' are due today. Tick them once they’re paid.' : ' is due today. Tick it once it’s paid.'), tag: 'duopurse-due-today' });
+    if (soon.length) msgs.push({ t: 'Due tomorrow', b: joinNames(soon) + (soon.length > 1 ? ' are' : ' is') + ' due tomorrow.', tag: 'duopurse-due-tomorrow' });
+    for (const msg of msgs) {
+      console.log('due reminder:', msg.b); n++;
+      if (DRY) continue;
+      for (const s of subs0.filter(s => s.user_id === uid)) {
+        try { await webpush.sendNotification(s.subscription, JSON.stringify({ title: msg.t, body: msg.b, url: '/', tag: msg.tag })); }
+        catch (e) { if (e.statusCode === 404 || e.statusCode === 410) await sb.from('push_subs').delete().eq('endpoint', s.endpoint); else console.error('send failed', e.statusCode, e.body || e.message); }
+      }
+    }
+  }
+  console.log(`Recurring reminders: ${n}.`);
+}
+
 if (MODE === 'payday' && !isPayday && process.env.FORCE !== '1') {
-  // not payday: still touch the database so Supabase sees activity, then stop
+  // not payday: the reads above keep Supabase active; stop here
   const r = await sb.from('family_settings').select('id').limit(1); if (r.error) throw r.error;
   console.log(`Not payday today (payday this month is the ${payday(Y, M)}th). Supabase checked.`); process.exit(0);
 }
@@ -103,7 +152,7 @@ for (const [i, uid] of users.entries()) {
   console.log(`user ${i + 1}: "${msg.t}" — ${msg.b}`);
   if (DRY) continue;
   for (const s of subs.filter(s => s.user_id === uid)) {
-    try { await webpush.sendNotification(s.subscription, JSON.stringify({ title: msg.t, body: msg.b, url: '/' })); sent.ok++; }
+    try { await webpush.sendNotification(s.subscription, JSON.stringify({ title: msg.t, body: msg.b, url: '/', tag: MODE === 'payday' ? 'duopurse-payday' : 'duopurse-weekly' })); sent.ok++; }
     catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410) { await sb.from('push_subs').delete().eq('endpoint', s.endpoint); sent.gone++; }
       else { sent.failed++; console.error('send failed', e.statusCode, e.body || e.message); }

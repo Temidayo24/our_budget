@@ -10,7 +10,7 @@ self.addEventListener('push', e => {
     body: d.body || 'Time for a quick look at your budget.',
     icon: '/icon-192.png',
     badge: '/icon-192.png',
-    tag: 'duopurse-weekly',
+    tag: d.tag || 'duopurse-weekly',
     data: { url: d.url || '/' }
   }));
 });
