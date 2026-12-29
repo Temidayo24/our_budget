@@ -899,7 +899,7 @@ function expFiltered(rows){const q=(S.expQ||'').trim().toLowerCase();
 function expResults(rows){const list=expFiltered(rows).sort((a,b)=>b.month.localeCompare(a.month)||(a.o===b.o?0:a.o===S.uid?-1:1)||String(b.at||'').localeCompare(String(a.at||'')));
 const tot=Math.round(list.reduce((a,r)=>a+r.amt,0)*100)/100,plan=Math.round(list.reduce((a,r)=>a+r.planned,0)*100)/100;
 const per={};list.forEach(r=>per[r.o]=(per[r.o]||0)+r.amt);
-const title=S.expFrom?dLabel(S.expFrom,S.expTo):S.expQ?'All months':pRange(S.expMonth);
+const title=S.expFrom?dLabel(S.expFrom,S.expTo):S.expQ?'Spent, all months':'Spent from '+pRange(S.expMonth);
 const owners=repOwners();let h='<section class="inc exp" aria-label="Total spent"><div class="row"><span style="opacity:.85;font-size:14px">'+esc(title)+(owners.length>1?' · '+esc(S.expWho==='all'?'Both of us':nameOf(S.expWho)):'')+(S.expCat?' · '+esc(S.expCat):'')+'</span><span style="font-size:13px;opacity:.85">'+list.length+' item'+(list.length===1?'':'s')+'</span></div>'+'<div class="big num">'+esc(eur(tot))+'</div>';
 if(S.expWho==='all'&&Object.keys(per).length>1)h+='<div class="line"></div>'+Object.keys(per).map(o=>'<div class="row" style="font-size:14px"><span style="opacity:.85">'+esc(nameOf(o))+'</span><b>'+esc(eur(Math.round(per[o]*100)/100))+'</b></div>').join('');
 h+='</section><div class="card exlist" style="overflow:hidden">';
@@ -1106,7 +1106,7 @@ function reportsView(){
  h+='<div class="rctl">'+(owners.length>1?'<div class="rwho">'+fxDrop('rwho',RI.ppl,wl,[['all','All']].concat(owners.map(o=>[o,o===S.uid?'You':nameOf(o)])),S.repWho)+'</div>':'')+
   '<div class="rper metal-c">'+(S.repMode==='dates'?'<button type="button" class="rpd" data-rdates>'+RI.cal+'<span>'+esc(repPerTitle())+'</span></button>':'<button type="button" class="rst" data-rstep="-1" aria-label="Previous"'+(pi<=0?' disabled':'')+'>'+RI.prev+'</button><span class="rpl">'+RI.cal+'<span>'+esc(repPerTitle())+'</span></span><button type="button" class="rst" data-rstep="1" aria-label="Next"'+(pi<0||pi>=periods.length-1?' disabled':'')+'>'+RI.next+'</button>')+'</div></div>';
  const nCat=cats.filter(c=>c.isCat).length;
- h+='<section class="rsum"><span class="rsw">'+RI.wal+'</span><div class="rsm"><span>'+esc(repPerShort())+'</span><b>'+esc(eur(tot))+'</b></div><div class="rsc"><span>'+RI.chk+rows.length+' item'+(rows.length===1?'':'s')+'</span><span>'+RI.lay+nCat+' categor'+(nCat===1?'y':'ies')+'</span></div></section>';
+ h+='<section class="rsum"><span class="rsw">'+RI.wal+'</span><div class="rsm"><span>'+esc((S.repMode==='dates'?'Spent ':'Spent from ')+repPerShort())+'</span><b>'+esc(eur(tot))+'</b></div><div class="rsc"><span>'+RI.chk+rows.length+' item'+(rows.length===1?'':'s')+'</span><span>'+RI.lay+nCat+' categor'+(nCat===1?'y':'ies')+'</span></div></section>';
  if(cats.length)h+='<section class="card rsec">'+repHead('Spending by category','', 'cat')+repDonut(cats,tot)+'</section>';
  else h+='<div class="card empty">Nothing paid in this period.</div>';
  if(bva&&bva.bl.length){h+='<section class="card rsec">'+repHead('Budgeted vs actual',S.repMode==='month'?'('+esc(rMS(S.repYear))+')':'('+esc(S.repYear)+')','bva');const mx=Math.max(1,...bva.bl.map(x=>Math.max(x.a,x.b)));
@@ -1309,7 +1309,7 @@ function expFilterDlg(){const {owners,rows}=expAllRows();const months=[...new Se
   fxDropWire('fxs',v=>sm=v);fxDropWire('fxk',v=>cat=v);
   
   $('#fxdb').onclick=()=>fxCalendar({a:da,b:db,range:rng,onRange:v=>rng=v},(x,z)=>{da=x;db=z;$('#fxdb .fxv').textContent=dLabel(x,z).replace(/^Paid (on |in )?/,'')});
-  $('#fclr').onclick=()=>{S.expWho='all';S.expCat='';S.expFrom='';S.expTo='';S.expMonth=null;render();close()};
+  $('#fclr').onclick=()=>{S.expWho=S.uid;S.expCat='';S.expFrom='';S.expTo='';S.expMonth=null;render();close()};
   $('#f').onsubmit=e=>{e.preventDefault();S.expWho=who;S.expCat=cat;
    if(per==='salary'){if(!sm){$('#e').textContent='Choose a salary month.';return}S.expMonth=sm;S.expFrom='';S.expTo=''}else{if(!da){$('#e').textContent='Choose a date.';return}S.expFrom=da;S.expTo=db||da}
    render();close()}})}
@@ -1446,7 +1446,7 @@ let chan=null,startedFor=null;
 async function startFor(session){
 if(!session){S.uid=null;S.needAuth=true;S.loaded=false;S.meta=null;S.months={};S.contribs={};S.members={};S.shared={};S.owner=null;startedFor=null;if(chan){sb.removeChannel(chan);chan=null}render();return}
 if(startedFor===session.user.id)return;startedFor=session.user.id;
-S.needAuth=false;S.uid=session.user.id;S.loaded=false;S.fatal=null;render();
+S.needAuth=false;S.uid=session.user.id;S.expWho=S.uid;S.repWho=S.uid;S.loaded=false;S.fatal=null;render();
 const u=session.user;const nm=(u.user_metadata&&u.user_metadata.name)||u.email.split('@')[0];
 const pr=await sb.from('profiles').upsert({id:u.id,display_name:nm},{onConflict:'id',ignoreDuplicates:true});
 if(pr.error&&pr.error.code!=='42501'){startedFor=null;S.fatal='Couldn’t reach the server. Check your connection, then reopen the app. You are still signed in.';render();return}
