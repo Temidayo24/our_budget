@@ -983,6 +983,12 @@ function nameOf(id){return id===S.uid?'You':(S.names[id]||'Your partner')}
 async function loadNames(){const {data}=await sb.from('profiles').select('id,display_name');(data||[]).forEach(p=>{S.names[p.id]=p.display_name||'';S.members[p.id]=1});render()}
 
 /* ---------- render ---------- */
+const LB=(w,h,x)=>'<i class="ldb" style="width:'+w+';height:'+h+'px'+(x||'')+'"></i>';
+const LROWS=n=>'<div class="ldl">'+Array.from({length:n},(_,i)=>'<div><span style="display:grid;gap:6px;flex:1">'+LB([130,90,150,110,80][i%5]+'px',14)+LB('70px',11)+'</span><span style="display:grid;gap:6px;justify-items:end">'+LB('56px',14)+LB('48px',11)+'</span></div>').join('')+'</div>';
+const SKELV={
+ expenses:'<div class="ldw" aria-busy="true" aria-label="Loading expenses">'+LB('150px',28)+'<div class="ldb" style="height:132px;border-radius:16px!important"></div><div class="ldr">'+LB('auto',48,';flex:1;border-radius:12px!important')+LB('48px',48,';border-radius:12px!important')+'</div>'+LB('110px',16)+LROWS(2)+LB('100px',16)+LROWS(3)+'</div>',
+ savings:'<div class="ldw" aria-busy="true" aria-label="Loading savings">'+LB('130px',28)+'<div style="display:grid;gap:0">'+LB('auto',56,';border-radius:16px 16px 0 0!important')+'<div class="ldb" style="height:200px;border-radius:16px!important;margin-top:-8px"></div></div>'+LB('170px',14,';margin:0 auto')+LB('200px',20)+LROWS(3)+'</div>',
+ reports:'<div class="ldw" aria-busy="true" aria-label="Loading reports"><div class="ldr"><span style="display:flex;gap:10px;align-items:center">'+LB('100px',28)+LB('80px',34,';border-radius:99px!important')+'</span>'+LB('34px',34,';border-radius:10px!important')+'</div><div class="ldb" style="height:280px;border-radius:16px!important"></div><div class="ldb" style="height:210px;border-radius:16px!important"></div><div class="ldb" style="height:210px;border-radius:16px!important"></div></div>'};
 const SKEL='<div class="ldw" aria-busy="true" aria-label="Loading your budget"><div class="bwrap ldp"><div class="ldr"><i class="ldb" style="width:120px;height:16px"></i><i class="ldb" style="width:44px;height:16px"></i></div><div class="ldb ldc"></div><div class="ldd"><i class="ldb"></i><i class="ldb"></i><i class="ldb"></i></div></div><div class="lds"><i class="ldb"></i><i class="ldb"></i><i class="ldb"></i></div><div class="ldr"><i class="ldb" style="width:110px;height:18px"></i><i class="ldb" style="width:96px;height:40px"></i></div><div class="ldl"><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:130px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:90px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:150px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:110px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:80px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div></div></div>';
 const SMASK='€ ****';const mk=t=>S.hideSal?SMASK:t;const sv=v=>S.hideSal?SMASK:esc(eur(v));
 function render(){if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('hideSal')==='1'}catch(e){S.hideSal=false}}PIE=PIE_SK[document.documentElement.dataset.skin||'arcade']||PIE_DUO;
@@ -993,7 +999,7 @@ if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo')
 const m=$('#main');m.classList.remove('bswp');
 if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
 if(S.needAuth){m.innerHTML=authView();bindAuth();return}
-if(!S.loaded){m.innerHTML=SKEL;return}
+if(!S.loaded){m.innerHTML=SKELV[S.view]||SKEL;return}
 if(!S.meta){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center"><h1 style="margin:0;font-size:28px;color:var(--ink)">Welcome</h1><p style="margin:0">Your budgets are private to you. Family savings are shared with your household.</p><button class="btn pri" id="start">Create my first budget</button></div>';$('#start').onclick=()=>newBudget(true);return}
 m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():S.view==='expenses'?expensesView():S.view==='reports'?reportsView():savingsView());
 if(S.fail)$('#dfail').onclick=()=>{S.fail=null;render()};
@@ -1097,7 +1103,7 @@ owners.forEach(o=>{const meta=metaOf(o)||{};const bn=id=>((meta.budgets||[]).fin
  Object.values(docsOf(o)).forEach(d=>expenseRows(d).forEach(r=>rows.push({o,month:d.month,name:r.name,budget:bn(d.budgetId),amt:r.amt,planned:r.planned,at:r.at,kind:r.kind,cat:r.cat,grp:r.grp,sub:r.sub,icon:r.icon})))});return {owners,rows}}
 const expRanged=()=>!!(S.expQ||S.expFrom||S.expTo);
 function expFiltered(rows){const q=(S.expQ||'').trim().toLowerCase();
- return rows.filter(r=>(S.expWho==='all'||r.o===S.expWho)&&(!S.expCat||S.expCat.toLowerCase().split('\u0001').includes(r.cat.toLowerCase()))
+ return rows.filter(r=>Math.abs(r.amt)>=0.005&&(S.expWho==='all'||r.o===S.expWho)&&(!S.expCat||S.expCat.toLowerCase().split('\u0001').includes(r.cat.toLowerCase()))
   &&(S.expFrom?inDates(r,S.expFrom,S.expTo):S.expQ?true:rowP(r)===S.expMonth)
   &&(!q||(r.name+' '+r.budget).toLowerCase().includes(q)))}
 function expResults(rows){const list=expFiltered(rows).sort((a,b)=>b.month.localeCompare(a.month)||(a.o===b.o?0:a.o===S.uid?-1:1)||String(b.at||'').localeCompare(String(a.at||'')));
@@ -1130,7 +1136,7 @@ h+='</div>';
 const me=S.expWho===S.uid,mo=!S.expFrom&&!S.expQ;
 const list=expFiltered(rows);const spent=Math.round(list.reduce((a,r)=>a+r.amt,0)*100)/100;
 let sal=0,salN=0,savRows=[];if(me&&mo&&!S.expCat){Object.values(S.months).filter(d=>d.month===S.expMonth).forEach(d=>{if(d.salary!=null){sal+=+d.salary;salN++}const bn=((S.meta.budgets||[]).find(b=>b.id===d.budgetId)||{}).name||'';
- (d.items||[]).forEach(it=>{const subs=it.subs||[];const v=x=>x.actual!=null?+x.actual:+x.amount||0;const push=(x,cat)=>savRows.push({sav:true,name:x.name,cat,amt:v(x),at:x.paidAt||it.paidAt,budget:bn,o:S.uid,month:d.month});
+ (d.items||[]).forEach(it=>{const subs=it.subs||[];const v=x=>x.actual!=null?+x.actual:+x.amount||0;const push=(x,cat)=>Math.abs(v(x))>=0.005&&savRows.push({sav:true,name:x.name,cat,amt:v(x),at:x.paidAt||it.paidAt,budget:bn,o:S.uid,month:d.month});
   if(subs.length)subs.forEach(x=>{if((isSav(x)||isSav(it))&&(x.paid||it.paid))push(x,it.name)});else if(isSav(it)&&it.paid)push(it,'')})})}
 const savT=Math.round(savRows.reduce((a,r)=>a+r.amt,0)*100)/100;const left=Math.round((sal-spent-savT)*100)/100;
 const ttl=S.expFrom?dLabel(S.expFrom,S.expTo):S.expQ?'All months':salShort(S.expMonth);
