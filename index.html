@@ -205,6 +205,30 @@ html[data-skin=arcade][data-theme=light] .tabs [aria-current=page],html[data-ski
 /* budget panel: one colour behind name, cards and dots */
 html body .bwrap .inc.bcard,html body .bwrap .bcard,html body .bwrap .bnewc,html[data-skin] body .bwrap .inc{box-shadow:none!important;filter:none!important}
 html body .bwrap .bgrt,html body .bwrap .bcar,html body .bwrap .bdots{background:transparent!important}
+
+/* loading state */
+.ldw{display:grid;gap:14px}
+.ldb{display:block;border-radius:6px;background:light-dark(#E6E2EE,#2A2430);position:relative;overflow:hidden}
+.ldb:after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,light-dark(#ffffff99,#ffffff14),transparent);animation:ldm 1.2s ease-in-out infinite}
+@keyframes ldm{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.ldb:after{animation:none}}
+.ldp{padding:14px 16px 12px!important;display:grid;gap:10px}
+.ldr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ldc{height:196px;border-radius:10px!important}
+.ldd{display:flex;justify-content:center;gap:6px}.ldd .ldb{width:7px;height:7px;border-radius:99px!important}.ldd .ldb:first-child{width:22px}
+.lds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.lds .ldb{height:66px;border-radius:10px!important}
+.ldl{display:grid;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.ldl>div{display:flex;align-items:center;gap:12px;padding:16px 14px}.ldl>div+div{border-top:1px solid var(--line)}
+
+/* theme accent in Reports (matches the Budget screen) */
+html{--acc:#C3D56B;--accbg:linear-gradient(145deg,#E4F09A 0%,#B5C85A 45%,#D9E785 60%,#97AA3E 100%);--accink:#060507;--acct:#7E9A1F}
+html[data-skin=arcade]{--acc:#00E5FF;--accbg:linear-gradient(135deg,#00E5FF,#00FFA3);--accink:#0B0420;--acct:#0095B3}
+html[data-skin=pixel]{--acc:#7CFF4F;--accbg:#7CFF4F;--accink:#0E1A10;--acct:#2E9E12;--spc:#FFD93D}
+html[data-skin=dragon]{--acc:#E8B04A;--accbg:linear-gradient(145deg,#F6D27A,#E8B04A 45%,#B8862E);--accink:#1A1206;--acct:#B8862E;--spc:#F3E9D2}
+html[data-skin=cyber]{--acc:#00F0FF;--accbg:#00F0FF;--accink:#09090B;--acct:#0097A3}
+html body .ryc2 .ryt>div.rsvt:not(.rrate){background:var(--accbg)!important;border-color:transparent!important}
+html body .ryc2 .ryt>div.rsvt:not(.rrate) b,html body .ryc2 .ryt>div.rsvt:not(.rrate) span,html body .ryc2 .rsvt .ryi{color:var(--accink)!important}
+html body .rrate b{color:var(--acct)!important}
 </style>
 </head>
 <body>
@@ -288,7 +312,7 @@ main{padding:32px 40px 48px}
 <div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn tt" data-skinpick><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Theme</button><button class="btn tt" data-tt id="tts"></button><button class="btn tt" data-push id="pushs" hidden></button><button class="btn tt" data-exp id="exps" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export &amp; backup</button><button class="btn" id="so" data-so hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </aside>
 
-<main id="main"><div class="empty">Loading your budget…</div></main>
+<main id="main"><div class="ldw" aria-busy="true" aria-label="Loading your budget"><div class="bwrap ldp"><div class="ldr"><i class="ldb" style="width:120px;height:16px"></i><i class="ldb" style="width:44px;height:16px"></i></div><div class="ldb ldc"></div><div class="ldd"><i class="ldb"></i><i class="ldb"></i><i class="ldb"></i></div></div><div class="lds"><i class="ldb"></i><i class="ldb"></i><i class="ldb"></i></div><div class="ldr"><i class="ldb" style="width:110px;height:18px"></i><i class="ldb" style="width:96px;height:40px"></i></div><div class="ldl"><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:130px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:90px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:150px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:110px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:80px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div></div></div></main>
 </div>
 
 <nav class="tabs" aria-label="Sections">
@@ -892,6 +916,7 @@ function nameOf(id){return id===S.uid?'You':(S.names[id]||'Your partner')}
 async function loadNames(){const {data}=await sb.from('profiles').select('id,display_name');(data||[]).forEach(p=>{S.names[p.id]=p.display_name||'';S.members[p.id]=1});render()}
 
 /* ---------- render ---------- */
+const SKEL='<div class="ldw" aria-busy="true" aria-label="Loading your budget"><div class="bwrap ldp"><div class="ldr"><i class="ldb" style="width:120px;height:16px"></i><i class="ldb" style="width:44px;height:16px"></i></div><div class="ldb ldc"></div><div class="ldd"><i class="ldb"></i><i class="ldb"></i><i class="ldb"></i></div></div><div class="lds"><i class="ldb"></i><i class="ldb"></i><i class="ldb"></i></div><div class="ldr"><i class="ldb" style="width:110px;height:18px"></i><i class="ldb" style="width:96px;height:40px"></i></div><div class="ldl"><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:130px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:90px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:150px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:110px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:80px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div></div></div>';
 function render(){
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
 const others=Object.keys({...S.members,...S.contribs,...S.shared}).filter(i=>i!==S.uid);
@@ -900,7 +925,7 @@ if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo')
 const m=$('#main');
 if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
 if(S.needAuth){m.innerHTML=authView();bindAuth();return}
-if(!S.loaded){m.innerHTML='<div class="empty">Loading your budget…</div>';return}
+if(!S.loaded){m.innerHTML=SKEL;return}
 if(!S.meta){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center"><h1 style="margin:0;font-size:28px;color:var(--ink)">Welcome</h1><p style="margin:0">Your budgets are private to you. Family savings are shared with your household.</p><button class="btn pri" id="start">Create my first budget</button></div>';$('#start').onclick=()=>newBudget(true);return}
 m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():S.view==='expenses'?expensesView():S.view==='reports'?reportsView():savingsView());
 if(S.fail)$('#dfail').onclick=()=>{S.fail=null;render()};
@@ -1241,10 +1266,10 @@ function reportsView(){
  const perTag=S.repMode==='month'?rMS(S.repYear):S.repMode==='year'?S.repYear:repPerTitle();
  {const y=yearData(sel,yr);h+='<section class="card rsec ryc2">'+repHead(esc(yr)+' at a glance','','year')+repYearTiles(y)+(y.salM?'':'<p class="rss" style="margin:8px 0 0">Enter salaries in Budget to see income and savings rate.</p>')+'</section>'}
  if(bva&&bva.bl.length){const sp=bva.ta,bd=bva.tb,over=r2(sp-bd),R=46,C=2*Math.PI*R,pct=bd>0?Math.round(sp/bd*100):0;
-  const f=bd>0?Math.min(sp,bd)/bd:1;const segS=over>0.004?'var(--red)':'var(--brand)';
-  const svg='<svg viewBox="0 0 120 120" class="rdn" role="img" aria-label="Spent '+esc(eur(sp))+' of '+esc(eur(bd))+' budgeted"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#C3D56B" stroke-width="16"/><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+segS+'" stroke-width="16" stroke-dasharray="'+(f*C).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">'+pct+'%</text><text x="60" y="74" text-anchor="middle" font-size="8.5" fill="var(--mut)">of budget spent</text></svg>';
+  const f=bd>0?Math.min(sp,bd)/bd:1;const segS=over>0.004?'var(--red)':'var(--spc,var(--brand))';
+  const svg='<svg viewBox="0 0 120 120" class="rdn" role="img" aria-label="Spent '+esc(eur(sp))+' of '+esc(eur(bd))+' budgeted"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#C3D56B" style="stroke:var(--acc,#C3D56B)" stroke-width="16"/><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+segS+'" stroke-width="16" stroke-dasharray="'+(f*C).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">'+pct+'%</text><text x="60" y="74" text-anchor="middle" font-size="8.5" fill="var(--mut)">of budget spent</text></svg>';
   const row=(c,l,v,cls)=>'<div class="rdr"><i style="background:'+c+'"></i><span class="ltx">'+l+'</span><span></span><b'+(cls?' class="'+cls+'"':'')+'>'+esc(v)+'</b></div>';
-  h+='<section class="card rsec">'+repHead('Budgeted vs actual spent','('+esc(perTag)+')','bva')+'<div class="rdw">'+svg+'<div class="rdl">'+row('#C3D56B','Budgeted',eur(bd))+row(segS,'Actual spent',eur(sp))+(over>0.004?row('var(--red)','Over budget','+'+eur(over),'rneg'):'')+'</div></div></section>'}
+  h+='<section class="card rsec">'+repHead('Budgeted vs actual spent','('+esc(perTag)+')','bva')+'<div class="rdw">'+svg+'<div class="rdl">'+row('var(--acc,#C3D56B)','Budgeted',eur(bd))+row(segS,'Actual spent',eur(sp))+(over>0.004?row('var(--red)','Over budget','+'+eur(over),'rneg'):'')+'</div></div></section>'}
  if(cats.length)h+='<section class="card rsec">'+repHead('Spending by category','('+esc(perTag)+')','cat')+repDonut(cats,tot,true)+'</section>';
  else h+='<div class="card empty">Nothing paid in this period.</div>';
  {const mt={};D.all.forEach(r=>{mt[r.month]=(mt[r.month]||0)+r.amt});const ms=Object.keys(mt).sort().slice(-12);
