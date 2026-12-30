@@ -356,6 +356,7 @@ html body #aswap,html body #aforgot{border:0!important;background:none!important
 html:not([data-skin]) .qfab{background:linear-gradient(135deg,#FF2BD6,#7B2BFF)!important;color:#fff!important}
 .gby{font-size:12px!important}
 #main{padding-bottom:calc(68px + 90px + env(safe-area-inset-bottom))!important}
+.pfrm{border:0;padding:0;margin:0;display:grid;gap:10px}.pfrm legend{font-size:13px;font-weight:600;padding:0;margin-bottom:8px}.remsw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.remsw b{display:block;font-size:15px}.remsw small{color:var(--mut);font-size:13px}
 </style>
 </head>
 <body>
@@ -1885,9 +1886,22 @@ async function pushCheck(){
  else if(Notification.permission==='denied')S.push='denied';
  else{try{const sub=swReg&&await swReg.pushManager.getSubscription();S.push=sub?'on':'off'}catch(e){S.push='off'}}
  pushLabels()}
-function pushLabels(){const t={on:'Weekly reminders: On',off:'Weekly reminders: Off',denied:'Reminders blocked',install:'Weekly reminders',unsupported:'Reminders not supported',checking:'Weekly reminders',busy:'Please wait…'}[S.push]||'Weekly reminders';
+function pushLabels(){const t='Reminders';
  document.querySelectorAll('[data-push]').forEach(b=>{b.innerHTML=BELL+esc(t);b.setAttribute('aria-pressed',String(S.push==='on'))});const ps=$('#pushs');if(ps)ps.hidden=!S.uid;const ex=$('#exps');if(ex)ex.hidden=!S.uid}
 const b64u=str=>{const p='='.repeat((4-str.length%4)%4);const raw=atob((str+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)))};
+const PD=()=>{const p=(S.meta&&S.meta.payday)||{};return {day:+p.day||25,wk:p.wk!==false}};
+const REM=()=>(S.meta&&S.meta.reminders)||{};
+const ordn=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
+function remDlg(keep){const st={on:'On',off:'Off',denied:'Blocked in your phone’s settings',install:'Off',unsupported:'Not supported on this device',checking:'Checking…',busy:'Please wait…'}[S.push]||'Off';
+ const canT=!['denied','unsupported','checking','busy'].includes(S.push);const k=keep||{day:PD().day,wk:PD().wk,rem:{...REM()}};
+ dlg('<h2 id="dt">Reminders</h2><form id="f" style="display:grid;gap:16px"><div class="remsw"><div><b>Notifications on this phone</b><small>'+esc(st)+'</small></div>'+(canT?'<button type="button" class="btn sm'+(S.push==='on'?'':' pri')+'" id="rtog">'+(S.push==='on'?'Turn off':'Turn on')+'</button>':'')+'</div>'+
+ '<div class="fld"><label for="pfp">Payday</label><select id="pfp">'+Array.from({length:31},(_,i)=>i+1).map(d=>'<option value="'+d+'"'+(d===k.day?' selected':'')+'>'+ordn(d)+' of the month</option>').join('')+'</select></div>'+
+ '<label class="chk"><input type="checkbox" id="pfw"'+(k.wk?' checked':'')+'> If it falls on a weekend, use the Friday before</label>'+
+ '<fieldset class="pfrm"><legend>Which reminders</legend>'+[['payday','On payday'],['due','When an item is due'],['save','Savings not ticked, the day before payday'],['weekly','Weekly check-in on Sundays']].map(([x,l])=>'<label class="chk"><input type="checkbox" data-rem="'+x+'"'+(k.rem[x]!==false?' checked':'')+'> '+l+'</label>').join('')+'</fieldset>'+
+ '<div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save</button></div></form>',()=>{
+ const grab=()=>{const rm={};document.querySelectorAll('[data-rem]').forEach(x=>rm[x.dataset.rem]=x.checked);return {day:+$('#pfp').value,wk:$('#pfw').checked,rem:rm}};
+ const tg=$('#rtog');if(tg)tg.onclick=async()=>{const g=grab();await pushToggle();if(!$('#rtog')&&$('#dt')&&$('#dt').textContent!=='Reminders')return;remDlg(g)};
+ $('#f').onsubmit=e=>{e.preventDefault();const g=grab();const meta=clone(S.meta||{});meta.payday={day:g.day,wk:g.wk};meta.reminders=g.rem;saveMeta(meta);close()}})}
 async function pushToggle(){
  if(S.push==='install'){infoDlg('Add DuoPurse to your Home Screen first','On iPhone, reminders only work in the home-screen app. In Safari, tap Share → Add to Home Screen, open DuoPurse from the new icon, then turn reminders on from the menu.');return}
  if(S.push==='unsupported'){infoDlg('Reminders aren’t available here','This browser can’t show notifications from web apps. On Android use Chrome; on iPhone add DuoPurse to your Home Screen (iOS 16.4 or later).');return}
@@ -1900,11 +1914,11 @@ async function pushToggle(){
    const sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)});
    const r=await sb.from('push_subs').upsert({endpoint:sub.endpoint,user_id:S.uid,subscription:sub.toJSON(),updated_at:new Date().toISOString()});
    if(r.error){await sub.unsubscribe();throw r.error}
-   infoDlg('Reminders are on','You’ll get a short reminder from DuoPurse once a week.')}
+   infoDlg('Reminders are on','You’ll get the reminders you chose on this phone.')}
  }catch(e){console.error(e);S.fail='Couldn’t change reminders. Check your connection and try again.';render()}
  await pushCheck()}
 function infoDlg(t,p){dlg('<h2 id="dt">'+esc(t)+'</h2><p>'+esc(p)+'</p><div class="acts"><button class="btn pri" data-x>OK</button></div>')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-push]');if(b)pushToggle()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-push]');if(b){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');remDlg()}});
 
 /* ---------- export & backup ---------- */
 const stamp=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};

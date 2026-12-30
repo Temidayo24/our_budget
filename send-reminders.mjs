@@ -19,9 +19,9 @@ const thisM = key(Y, M), nextM = M === 12 ? key(Y + 1, 1) : key(Y, M + 1);
 const label = k => MN[+k.slice(5) - 1] + ' ' + k.slice(0, 4);
 const daysLeft = new Date(Date.UTC(Y, M, 0)).getUTCDate() - D;
 const week = Math.floor(Date.UTC(Y, M - 1, D) / 604800000);
-// payday: the 25th, or the business day before when the 25th is a Saturday or Sunday
-const payday = (y, m) => { const dow = new Date(Date.UTC(y, m - 1, 25)).getUTCDay(); return dow === 6 ? 24 : dow === 0 ? 23 : 25; };
-const isPayday = D === payday(Y, M);
+// payday: each person sets their own day in Profile (default the 25th, moved to the Friday before if it falls on a weekend)
+const dimOf = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+const paydayFor = (y, m, p) => { const day = Math.min(+(p && p.day) || 25, dimOf(y, m)); const wk = !p || p.wk !== false; if (!wk) return day; const dow = new Date(Date.UTC(y, m - 1, day)).getUTCDay(); return dow === 6 ? day - 1 : dow === 0 ? day - 2 : day; };
 const MODE = process.env.MODE === 'payday' || (process.env.MODE !== 'weekly' && process.env.SCHEDULE && !process.env.SCHEDULE.endsWith(' 0')) ? 'payday' : 'weekly';
 const eur = n => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 
@@ -96,14 +96,24 @@ function dueItems(allDocs, uid, y, m, d) {
 }
 const joinNames = a => a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 
+const META = {};
 if (MODE === 'payday') {
   const must0 = r => { if (r.error) throw r.error; return r.data; };
   const subs0 = must0(await sb.from('push_subs').select('endpoint,user_id,subscription'));
-  const all = must0(await sb.from('user_docs').select('user_id,doc_id,data')).filter(x => /^m_.+_\d{4}-\d{2}$/.test(x.doc_id));
+  const raw = must0(await sb.from('user_docs').select('user_id,doc_id,data'));
+  const all = raw.filter(x => /^m_.+_\d{4}-\d{2}$/.test(x.doc_id));
+  raw.filter(x => x.doc_id === 'meta').forEach(x => { META[x.user_id] = x.data || {} });
   let n = 0;
   for (const uid of [...new Set(subs0.map(s => s.user_id))]) {
-    const today = dueItems(all, uid, Y, M, D), soon = dueItems(all, uid, TY, TM, TD);
+    const rem = (META[uid] || {}).reminders || {};
+    const today = rem.due === false ? [] : dueItems(all, uid, Y, M, D), soon = rem.due === false ? [] : dueItems(all, uid, TY, TM, TD);
     const msgs = [];
+    // savings nudge: tomorrow is this person's payday and this month's savings aren't all ticked
+    if (rem.save !== false && TD === paydayFor(TY, TM, (META[uid] || {}).payday)) {
+      const isS = x => x && ['joint', 'personal', 'savings'].includes(x.kind);
+      const left = all.filter(x => x.user_id === uid && x.doc_id.endsWith('_' + thisM)).some(x => (x.data.items || []).some(it => { const sb2 = it.subs || []; return sb2.length ? sb2.some(y => (isS(y) || isS(it)) && !(y.paid || it.paid)) : isS(it) && !it.paid; }));
+      if (left) msgs.push({ t: 'Savings first', b: `Payday is tomorrow. ${MN[M - 1]}’s savings aren’t ticked yet. Don’t forget to put them away.`, tag: 'duopurse-savings' });
+    }
     if (today.length) msgs.push({ t: 'Due today', b: joinNames(today) + (today.length > 1 ? ' are due today. Tick them once they’re paid.' : ' is due today. Tick it once it’s paid.'), tag: 'duopurse-due-today' });
     if (soon.length) msgs.push({ t: 'Due tomorrow', b: joinNames(soon) + (soon.length > 1 ? ' are' : ' is') + ' due tomorrow.', tag: 'duopurse-due-tomorrow' });
     for (const msg of msgs) {
@@ -118,10 +128,12 @@ if (MODE === 'payday') {
   console.log(`Recurring reminders: ${n}.`);
 }
 
-if (MODE === 'payday' && !isPayday && process.env.FORCE !== '1') {
-  // not payday: the reads above keep Supabase active; stop here
+if (MODE === 'weekly') { const r0 = await sb.from('user_docs').select('user_id,data').eq('doc_id', 'meta'); if (r0.error) throw r0.error; (r0.data || []).forEach(x => { META[x.user_id] = x.data || {} }); }
+const wants = uid => { const m = META[uid] || {}, rem = m.reminders || {}; if (MODE === 'weekly') return rem.weekly !== false; if (rem.payday === false) return false; return process.env.FORCE === '1' || D === paydayFor(Y, M, m.payday); };
+if (MODE === 'payday' && process.env.FORCE !== '1' && !Object.keys(META).some(wants)) {
+  // nobody's payday today: the reads above keep Supabase active; stop here
   const r = await sb.from('family_settings').select('id').limit(1); if (r.error) throw r.error;
-  console.log(`Not payday today (payday this month is the ${payday(Y, M)}th). Supabase checked.`); process.exit(0);
+  console.log('Not anyone’s payday today. Supabase checked.'); process.exit(0);
 }
 
 // ---- load data (these reads also count as activity for Supabase)
@@ -134,7 +146,7 @@ const docs = must(await sb.from('user_docs').select('user_id,doc_id,data').or(`d
 const nameOf = id => ((profiles.find(p => p.id === id) || {}).display_name || '').split(' ')[0];
 const famPlanned = Math.round(contribs.reduce((a, r) => a + Object.values(r.months || {}).reduce((x, v) => x + (+v.planned || 0), 0), 0) * 100) / 100;
 
-const users = [...new Set(subs.map(s => s.user_id))];
+const users = [...new Set(subs.map(s => s.user_id))].filter(wants);
 const sent = { ok: 0, gone: 0, failed: 0 };
 for (const [i, uid] of users.entries()) {
   const mine = docs.filter(d => d.user_id === uid);
