@@ -288,6 +288,14 @@ html[data-skin=cyber] .inc .salx{background:transparent!important;color:#09090B!
 .bwrap .bgrt{height:45px!important}
 
 #main.bswp>:not(.bwrap):not(.ldsw){display:none!important}
+
+.bcai{background:transparent!important;border:0!important;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center;pointer-events:none}.bcai.dis{opacity:.3}
+
+/* personal savings card: same compact size as family */
+html body .svstack>.pot.card[data-svk=pers]{padding:15px 18px 9px!important;gap:8px!important}
+html body .svstack>.pot.card[data-svk=pers] .goals{gap:6px}
+html body .svstack>.pot.card[data-svk=pers] .goals .ln{min-height:30px!important;padding:0 10px!important}
+html body .svstack>.pot.card[data-svk=pers] .pxbtn{margin-top:0!important;padding:6px 0 4px!important}
 </style>
 </head>
 <body>
@@ -982,7 +990,7 @@ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b
 const others=Object.keys({...S.members,...S.contribs,...S.shared}).filter(i=>i!==S.uid);
 $('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(nameOf).join(', ')):'Just you so far. Your husband appears here once he signs up.');
 if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo');document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);$('#so').hidden=!S.uid;$('#hb').hidden=!S.uid;if(!S.uid){$('#mmenu').hidden=true}document.querySelectorAll('.mi[data-tt]').forEach(b=>b.innerHTML=themeLabel());pushLabels();document.querySelector('.tabs').style.display=S.uid?'':'none';$('#tts').innerHTML=themeLabel();
-const m=$('#main');
+const m=$('#main');m.classList.remove('bswp');
 if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
 if(S.needAuth){m.innerHTML=authView();bindAuth();return}
 if(!S.loaded){m.innerHTML=SKEL;return}
@@ -1007,8 +1015,8 @@ const bMs=b=>Object.values(docsOf(b.o)).filter(d=>d.budgetId===b.id).map(d=>d.mo
 const card=(b,k)=>{const act=!S.bnew&&b.o===own()&&b.id===S.bid;const ro2=b.o!==S.uid;const bms=act?ms:bMs(b);const m=act?S.month:(bms.includes(S.month)?S.month:(bms.includes(today())?today():bms[bms.length-1]||null));
  const d=m?Object.values(docsOf(b.o)).find(x=>x.budgetId===b.id&&x.month===m):null;const s2=sums(d||{items:[]}),sal=d?d.salary:null;const bal=sal==null?null:Math.round((sal-s2.total)*100)/100;const bi=bms.indexOf(m);
  let c='<section class="inc incb2 bcard'+(act?' on':'')+'" data-bk="'+k+'" aria-label="'+esc((ro2?nameOf(b.o)+'’s ':'')+b.name)+'">';
- c+='<div class="bct"><div class="bcm">'+(act?'<button class="bca" data-mn="b" data-dir="-1" aria-label="Previous month"'+(bi<=0?' disabled':'')+'>'+CL+'</button><button class="bcmn" data-mp="b">'+esc(m?MN[+m.slice(5)-1].slice(0,3)+" '"+m.slice(2,4):'–')+'</button><button class="bca" data-mn="b" data-dir="1" aria-label="Next month"'+(bi<0||bi>=bms.length-1?' disabled':'')+'>'+CR+'</button>':'<span class="bcmn">'+esc(m?MN[+m.slice(5)-1].slice(0,3)+" '"+m.slice(2,4):'–')+'</span>')+'</div>'+
-  (!ro2&&act?'<button class="bcadd" id="nm">+ Month</button>':'<span class="bcadd" style="visibility:hidden">+ Month</span>')+'</div>';
+ c+='<div class="bct"><div class="bcm">'+(act?'<button class="bca" data-mn="b" data-dir="-1" aria-label="Previous month"'+(bi<=0?' disabled':'')+'>'+CL+'</button><button class="bcmn" data-mp="b">'+esc(m?MN[+m.slice(5)-1].slice(0,3)+" '"+m.slice(2,4):'–')+'</button><button class="bca" data-mn="b" data-dir="1" aria-label="Next month"'+(bi<0||bi>=bms.length-1?' disabled':'')+'>'+CR+'</button>':'<span class="bca bcai'+(bi<=0?' dis':'')+'" aria-hidden="true">'+CL+'</span><span class="bcmn">'+esc(m?MN[+m.slice(5)-1].slice(0,3)+" '"+m.slice(2,4):'–')+'</span><span class="bca bcai'+(bi<0||bi>=bms.length-1?' dis':'')+'" aria-hidden="true">'+CR+'</span>')+'</div>'+
+  (!ro2&&act?'<button class="bcadd" id="nm">+ Month</button>':'<span class="bcadd" style="'+(ro2?'visibility:hidden':'')+'" aria-hidden="true">+ Month</span>')+'</div>';
  c+='<div class="bcs"><div class="il">Salary</div><div class="bcsal"><span class="ibig num">'+(sal==null?'<span class="ine">Not entered</span>':sv(sal))+'</span>'+(sal==null?'':'<button class="salx" data-salx aria-label="'+(S.hideSal?'Show':'Hide')+' salary" aria-pressed="'+(S.hideSal?'true':'false')+'">'+(S.hideSal?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>')+'</button>')+'</div></div><div class="iln"></div>';
  c+='<div class="i3"><div><span>Budgeted</span><b class="num">'+mk(esc(eur(s2.total)))+'</b></div><div><span>Spent</span><b class="num">'+mk(esc(eur(s2.paid)))+'</b></div><div><span>Balance</span><b class="num'+(bal!=null&&bal<0&&!S.hideSal?' ineg':'')+'">'+(bal==null?'–':mk((bal<0?'-':'')+esc(eur(Math.abs(bal)))))+'</b></div></div></section>';return c};
 const ai=S.bnew?all.length:Math.max(0,all.findIndex(b=>b.o===own()&&b.id===S.bid));
