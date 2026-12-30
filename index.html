@@ -350,6 +350,7 @@ html[data-skin=cyber] .chov{--chg:linear-gradient(170deg,#2A2A30,#141418 60%,#09
 .chov .chf input::placeholder{color:rgba(255,255,255,.75)}
 .chov .chs{width:52px;height:52px;background:#fff;color:#5B2BFF}
 .chov .cherr{color:#FFD1D9}
+html body #aswap,html body #aforgot{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px}
 </style>
 </head>
 <body>
@@ -1051,7 +1052,7 @@ function render(){if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
 const others=Object.keys({...S.members,...S.contribs,...S.shared}).filter(i=>i!==S.uid);
 $('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(nameOf).join(', ')):'Just you so far. Your husband appears here once he signs up.');
-if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo');document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);$('#so').hidden=!S.uid;$('#hb').hidden=!S.uid;if(!S.uid){$('#mmenu').hidden=true}document.querySelectorAll('.mi[data-tt]').forEach(b=>b.innerHTML=themeLabel());pushLabels();document.querySelector('.tabs').style.display=S.uid?'':'none';$('#tts').innerHTML=themeLabel();
+if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo');document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);$('#so').hidden=!S.uid;$('#hb').hidden=!S.uid;{const bl=$('#bell'),cb=$('#chatb');if(bl)bl.hidden=!S.uid;if(cb)cb.hidden=!S.uid}if(!S.uid){$('#mmenu').hidden=true}document.querySelectorAll('.mi[data-tt]').forEach(b=>b.innerHTML=themeLabel());pushLabels();document.querySelector('.tabs').style.display=S.uid?'':'none';$('#tts').innerHTML=themeLabel();
 const m=$('#main');m.classList.remove('bswp');
 if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
 if(S.needAuth){m.innerHTML=authView();bindAuth();return}
