@@ -175,6 +175,16 @@ input,select,textarea{font-size:16px!important}
 .card,.inc,.incb2,.bcard,.bnewc,.rcard,.rsum,.stats .card,.stats2 .card,.hxl,.exhd{border-radius:10px!important}.ryt>div,.rbt>div,.alert2,.rrate{border-radius:8px!important}
 body{font-weight:400}h1,h2,h3,b,.btn,.ibig,.big{letter-spacing:0!important}h2,h3,b{font-weight:600}.ibig,.big{font-weight:650!important}
 .bgrt{min-height:38px;height:38px}.bgrt .bgre{padding:0 2px!important;min-height:0!important;height:32px}.bgrt>span:first-child{font-size:16px!important;font-weight:500!important}.bct{min-height:32px}.bcm{min-height:32px}.bcard .bcmn{line-height:32px}
+.bwrap .bnewc,.bnewc{box-shadow:none!important}
+.svstack{position:relative;display:grid!important;padding-top:58px;gap:0!important}
+.svstack>.pot{grid-area:1/1;transition:transform .25s ease,opacity .25s ease}
+.svstack>.svf{position:relative!important;z-index:2!important}
+.svstack>.svb{grid-area:auto!important;position:absolute!important;left:0;right:0;top:0;z-index:1!important;cursor:pointer;max-height:120px;overflow:hidden;opacity:.95}
+.svstack>.svb *{pointer-events:none}
+.svstack>.svb:after{content:'';position:absolute;inset:0}
+.btn,.btn.sm,input,select,textarea,.srch,.fxd,.fxm,.rseg,.rseg button,.pot,.dl,.ov>.dl,.mmenu,.chip,.tag,.rfb,.metal-t,.ryt>div,.rbt>div,.bca,.bcadd,.bgre,.rbg,.rchg,.cad2,.dtadd,.fxp,.fxk,.fxcal,.fxcl,.mpd,.pact .btn,.icb,.ico,.addm,.addm2,.alert2,.rrate,.stats .card,.stats2 .card,.bnewc,.goal,.gcard,.hist,.hrow,.mt,.table,.cbt .chip,.vo-b,.mi,.tabs,.exw,.rsw,.bnp,.rcic,.cicon,.ci{border-radius:8px!important}
+.chip,.tag,.rbg,.rchg,.vo-b,.fxp{border-radius:6px!important}
+.svhint{text-align:center;font-size:12px;color:var(--mut);margin:8px 0 4px}
 </style>
 </head>
 <body>
@@ -1066,16 +1076,17 @@ Object.values(S.months).forEach(d=>{const s=sums(d);pPlan+=s.pers;pPaid+=s.persP
 pPlan=Math.round(pPlan*100)/100;pPaid=Math.round(pPaid*100)/100;
 const pg=S.meta.personalGoal;
 const pct=(a,g)=>g?Math.min(100,Math.round(a/g*100)):0;
-let h='<div class="top"><div><h1>Savings</h1></div></div><div class="sv">';
-h+='<section class="pot fam"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>Family savings</h2></div><span class="tag tj">Shared</span></div>';
+const fr=S.svFront||'fam';
+let h='<div class="top"><div><h1>Savings</h1></div></div><div class="sv svstack">';
+h+='<section class="pot fam '+(fr==='fam'?'svf':'svb')+'" data-svk="fam"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>Family savings</h2></div><span class="tag tj">Shared</span></div>';
 const fW=Math.round((S.spends||[]).reduce((a,x)=>a+(+x.amount||0),0)*100)/100,fAv=Math.round((fPaid-fW)*100)/100;
 h+=potFigures(fAv,fPaid,fW,fPlan)+'<div class="pact"><button class="btn sm" id="fwd">Withdraw</button><button class="btn sm ghost" id="fhist">History</button></div>';
 h+=goalsBlock('family',Math.max(0,fAv));
 h+='</section>';
-h+='<section class="pot card"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>Personal savings</h2></div><span class="tag tp">Only you</span></div>';
+h+='<section class="pot card '+(fr==='pers'?'svf':'svb')+'" data-svk="pers"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>Personal savings</h2></div><span class="tag tp">Only you</span></div>';
 const pW=Math.round(((S.meta.withdrawals)||[]).reduce((a,x)=>a+(+x.amount||0),0)*100)/100,pAv=Math.round((pPaid-pW)*100)/100;
 h+=potFigures(pAv,pPaid,pW,pPlan)+'<div class="pact"><button class="btn sm" id="pwd">Withdraw</button><button class="btn sm ghost" id="phist">History</button></div>';
-h+=goalsBlock('personal',Math.max(0,pAv))+'</section></div>';
+h+=goalsBlock('personal',Math.max(0,pAv))+'</section></div><div class="svhint">Tap the card behind to switch</div>';
 const ms=Object.keys(byM).sort();
 h+='<div class="lh"><h2>My savings by month</h2></div><div class="card" style="overflow-x:auto"><table class="mt"><thead><tr><th>Month</th><th>Total</th><th>Joint</th><th>Personal</th><th>Not split</th></tr></thead><tbody>';
 h+=ms.length?ms.map(m=>{const r=byM[m];const c=v=>v?esc(eur(Math.round(v*100)/100)):'—';return '<tr><td>'+esc(mShort(m))+'</td><td><b>'+c(r.sav)+'</b></td><td style="color:var(--b)">'+c(r.joint)+'</td><td style="color:var(--g)">'+c(r.pers)+'</td><td>'+c(r.uns)+'</td></tr>'}).join(''):'<tr><td colspan="5">No savings planned yet</td></tr>';
@@ -1266,7 +1277,7 @@ document.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{S.expMonth=b.da
 document.querySelectorAll('[data-ew]').forEach(b=>b.onclick=()=>{S.expWho=b.dataset.ew;render()});
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.month=b.dataset.m;render()});
 const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
-on('nb',()=>newBudget(false));on('nb2',()=>newBudget(false));document.querySelectorAll('[data-etab]').forEach(b=>b.onclick=()=>{S.expTab=b.dataset.etab;render()});on('bell',notifDlg);bellBadge();document.querySelectorAll('[data-obx]').forEach(b=>b.onclick=()=>{let a=[];try{a=JSON.parse(localStorage.getItem('obDis')||'[]')}catch(e){}a.push(b.dataset.obx);try{localStorage.setItem('obDis',JSON.stringify(a.slice(-50)))}catch(e){}render()});on('edc',editCard);{const car=$('#bcar');if(car){const ai=+car.dataset.ai,cs=car.querySelectorAll('.bcard');if(cs[ai])car.scrollLeft=cs[ai].offsetLeft-(car.clientWidth-cs[ai].offsetWidth)/2;let tm;car.onscroll=()=>{clearTimeout(tm);tm=setTimeout(()=>{const mid=car.scrollLeft+car.clientWidth/2;let best=0,bd=1e9;cs.forEach((c,k)=>{const dd=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(dd<bd){bd=dd;best=k}});if(best===ai)return;const bs=[...car.querySelectorAll('section.bcard')];if(best>=bs.length){S.bnew=true;render();return}S.bnew=false;const mine=(S.meta.budgets||[]).map(b=>({o:S.uid,id:b.id}));const th=[];Object.keys(S.shared).filter(o=>o!==S.uid).forEach(o=>((S.shared[o].meta||{}).budgets||[]).forEach(b=>th.push({o,id:b.id})));const b=mine.concat(th)[best];if(!b)return;S.reorder=false;S.owner=b.o;S.bid=b.id;render()},140)}}}on('rnb',renameBudget);
+on('nb',()=>newBudget(false));on('nb2',()=>newBudget(false));document.querySelectorAll('.svb[data-svk]').forEach(c=>c.onclick=e=>{e.preventDefault();e.stopPropagation();S.svFront=c.dataset.svk;render()});document.querySelectorAll('[data-etab]').forEach(b=>b.onclick=()=>{S.expTab=b.dataset.etab;render()});on('bell',notifDlg);bellBadge();document.querySelectorAll('[data-obx]').forEach(b=>b.onclick=()=>{let a=[];try{a=JSON.parse(localStorage.getItem('obDis')||'[]')}catch(e){}a.push(b.dataset.obx);try{localStorage.setItem('obDis',JSON.stringify(a.slice(-50)))}catch(e){}render()});on('edc',editCard);{const car=$('#bcar');if(car){const ai=+car.dataset.ai,cs=car.querySelectorAll('.bcard');if(cs[ai])car.scrollLeft=cs[ai].offsetLeft-(car.clientWidth-cs[ai].offsetWidth)/2;let tm;car.onscroll=()=>{clearTimeout(tm);tm=setTimeout(()=>{const mid=car.scrollLeft+car.clientWidth/2;let best=0,bd=1e9;cs.forEach((c,k)=>{const dd=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(dd<bd){bd=dd;best=k}});if(best===ai)return;const bs=[...car.querySelectorAll('section.bcard')];if(best>=bs.length){S.bnew=true;render();return}S.bnew=false;const mine=(S.meta.budgets||[]).map(b=>({o:S.uid,id:b.id}));const th=[];Object.keys(S.shared).filter(o=>o!==S.uid).forEach(o=>((S.shared[o].meta||{}).budgets||[]).forEach(b=>th.push({o,id:b.id})));const b=mine.concat(th)[best];if(!b)return;S.reorder=false;S.owner=b.o;S.bid=b.id;render()},140)}}}on('rnb',renameBudget);
 on('rfil',filterDlg);document.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{const id=b.dataset.cx;if(S.open[id])delete S.open[id];else S.open[id]=1;try{localStorage.setItem('openCats',JSON.stringify(S.open))}catch(e){}render()});fxDropWire('rwho',v=>{S.repWho=v;render()});on('efil',expFilterDlg);
 {const q=$('#eq');if(q)q.oninput=()=>{const had=expRanged();S.expQ=q.value;if(had!==expRanged()||(S.expTab||'hist')==='hist'){const pos=q.selectionStart;render();const q2=$('#eq');q2.focus();try{q2.setSelectionRange(pos,pos)}catch(e){}}else $('#exres').innerHTML=expResults(expAllRows().rows)}}
 document.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>{const c=b.dataset.clr;if(c==='cat')S.expCat='';else if(c==='who')S.expWho='all';else{S.expFrom='';S.expTo=''}render()});on('nm',newMonth);on('sal',salary);on('add',()=>itemDlg(null));on('reo',()=>{S.reorder=!S.reorder;render()});
