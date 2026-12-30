@@ -1008,8 +1008,8 @@ function expenseRows(d){const out=[];(d?.items||[]).forEach(it=>{const subs=it.s
 function sanitize(doc){const d=clone(doc);d.items=(d.items||[]).filter(it=>it.kind!=='personal').map(it=>{const subs=it.subs||[];if(subs.length){const hid=subs.filter(x=>x.kind==='personal').reduce((a,x)=>a+(+x.amount||0),0);it.subs=subs.filter(x=>x.kind!=='personal');if(hid)it.amount=Math.round(((+it.amount||0)-hid)*100)/100;if(!it.subs.length)delete it.subs}return it});return d}
 function each(doc,fn){(doc?.items||[]).forEach(it=>{fn(it,null);(it.subs||[]).forEach(s=>fn(s,it))})}
 function sums(doc){
-let total=0,paid=0,sav=0,joint=0,jointPaid=0,pers=0,persPaid=0,uns=0;const av=x=>x.actual!=null?+x.actual:+x.amount||0;
-(doc?.items||[]).forEach(it=>{total+=+it.amount||0;if(isCat(it)&&(it.subs||[]).length){if(it.paid&&!hasBud(it))paid+=+it.amount||0;else paid+=Math.min(+it.amount||0,(it.subs||[]).filter(x=>x.paid||it.paid).reduce((a,x)=>a+(+x.amount||0),0))}else if(it.paid)paid+=+it.amount||0;
+let total=0,paid=0,paidPlan=0,sav=0,joint=0,jointPaid=0,pers=0,persPaid=0,uns=0;const av=x=>x.actual!=null?+x.actual:+x.amount||0;
+(doc?.items||[]).forEach(it=>{total+=+it.amount||0;if(isCat(it)&&(it.subs||[]).length){if(it.paid&&!hasBud(it))paidPlan+=+it.amount||0;else paidPlan+=Math.min(+it.amount||0,(it.subs||[]).filter(x=>x.paid||it.paid).reduce((a,x)=>a+(+x.amount||0),0));paid+=(it.subs||[]).filter(x=>x.paid||it.paid).reduce((a,x)=>a+av(x),0)}else if(it.paid){paidPlan+=+it.amount||0;paid+=av(it)}
  const subs=it.subs||[];let inner=0;
  subs.forEach(s=>{if(s.kind==='joint'){joint+=+s.amount||0;if(s.paid||it.paid)jointPaid+=av(s);inner+=+s.amount||0}
   else if(s.kind==='personal'){pers+=+s.amount||0;if(s.paid||it.paid)persPaid+=av(s);inner+=+s.amount||0}
@@ -1019,7 +1019,7 @@ let total=0,paid=0,sav=0,joint=0,jointPaid=0,pers=0,persPaid=0,uns=0;const av=x=
  else if(it.kind==='savings'){uns+=Math.max(0,(+it.amount||0)-inner)}});
 sav=joint+pers+uns;
 const r=x=>Math.round(x*100)/100;
-return{total:r(total),paid:r(paid),sav:r(sav),joint:r(joint),jointPaid:r(jointPaid),pers:r(pers),persPaid:r(persPaid),uns:r(uns)};
+return{total:r(total),paid:r(paid),paidPlan:r(paidPlan),sav:r(sav),joint:r(joint),jointPaid:r(jointPaid),pers:r(pers),persPaid:r(persPaid),uns:r(uns)};
 }
 function pushContribs(){
 const months={};
@@ -1096,7 +1096,7 @@ h+='<div class="bdots" aria-hidden="true">'+all.concat([0]).map((_,k)=>'<i class
 if(S.bnew)return h+'<div class="card empty bnewe"><p>You can create a new budget for anything you want to plan separately, like a trip, a project or the house.</p><button class="btn pri" id="nb2">+ Create new budget</button></div>';
 if(!S.month)return h+'<div class="card empty">'+(R?'No months in this budget yet.':'Add a month to start this budget.')+'</div>';
 const d=curDoc(),s=sums(d),sal=d.salary;
-if(!R)h+='<div class="stats"><div class="card"><span class="lbl">Paid</span><b class="num">'+mk(esc(eur(s.paid)))+'</b></div><div class="card"><span class="lbl">Left to pay</span><b class="num" style="color:var(--red)">'+mk(esc(eur(Math.round((s.total-s.paid)*100)/100)))+'</b></div><div class="card sv-stat"><span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>Saved</span><b class="num" style="color:var(--g)">'+mk(esc(eur(s.sav)))+'</b></div></div>';
+if(!R)h+='<div class="stats"><div class="card"><span class="lbl">Paid</span><b class="num">'+mk(esc(eur(s.paid)))+'</b></div><div class="card"><span class="lbl">Left to pay</span><b class="num" style="color:var(--red)">'+mk(esc(eur(Math.max(0,Math.round((s.total-s.paidPlan)*100)/100))))+'</b></div><div class="card sv-stat"><span class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 3 4c0 5 3 8 9 8z"/><path d="M12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/></svg>Saved</span><b class="num" style="color:var(--g)">'+mk(esc(eur(Math.round(savPaid(d)*100)/100)))+'</b></div></div>';
 if(R)S.reorder=false;
 {const over=[];(d.items||[]).forEach(it=>{const subs=it.subs||[];if(subs.length){const g=overBy(it);if(g)over.push([it.name,g,true]);else subs.forEach(x=>{const o=overBy(x);if(o)over.push([it.name+' · '+x.name,o])})}else{const o=overBy(it);if(o)over.push([it.name,o])}});
  const sal=d.salary,tot=sums(d).total,salOver=sal!=null&&tot>sal?Math.round((tot-sal)*100)/100:0;
