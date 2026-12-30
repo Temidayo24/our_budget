@@ -15,13 +15,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var k=localStorage.getItem('skin');if(k&&k!=='duo')document.documentElement.dataset.skin=k}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F4F7FB,#0B1420);--card:light-dark(#FFFFFF,#13202F);--ink:light-dark(#0E2238,#E8EEF5);--mut:light-dark(#5B6B7E,#9AA9BB);--line:light-dark(#E3E9F1,#22324A);--soft:light-dark(#F3F7FB,#101B29);--g:light-dark(#1A5575,#8FCADA);--gbg:light-dark(#E8F2F8,#163049);--b:light-dark(#1A5575,#8FCADA);--bbg:light-dark(#E8F2F8,#163049);--red:light-dark(#B8364C,#F08C9C);--rbg:light-dark(#FCEFF2,#36192A);--sv:light-dark(#0F7A6B,#5FD0BE);--svbg:light-dark(#E5F5F2,#11332F);--brand:light-dark(#1A5575,#5FA9C2);--sage:var(--gbg);--lemon:var(--gbg);--cream:#FFFFFF;--onb:light-dark(#FFFFFF,#06121D);--terra:light-dark(#C0394F,#E07A8C);--glass:light-dark(rgba(255,255,255,.78),rgba(19,32,47,.72));--gline:light-dark(rgba(14,34,56,.07),rgba(255,255,255,.07));--sh:0 1px 2px rgba(14,34,56,.04),0 8px 24px rgba(14,34,56,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num{font-family:Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Figtree",system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
@@ -173,6 +173,8 @@ input,select,textarea{font-size:16px!important}
 .hxa{display:grid;gap:2px;text-align:right;flex:none}.hxa b{font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}.hxa small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}.hxs{color:light-dark(#6E8A17,#C3D56B)}.hxp{color:light-dark(#2E8B3E,#7FD18B)}
 #exres{display:flex;flex-direction:column;gap:14px}
 .card,.inc,.incb2,.bcard,.bnewc,.rcard,.rsum,.stats .card,.stats2 .card,.hxl,.exhd{border-radius:10px!important}.ryt>div,.rbt>div,.alert2,.rrate{border-radius:8px!important}
+body{font-weight:400}h1,h2,h3,b,.btn,.ibig,.big{letter-spacing:0!important}h2,h3,b{font-weight:600}.ibig,.big{font-weight:650!important}
+.bgrt{min-height:38px;height:38px}.bgrt .bgre{padding:0 2px!important;min-height:0!important;height:32px}.bgrt>span:first-child{font-size:16px!important;font-weight:500!important}.bct{min-height:32px}.bcm{min-height:32px}.bcard .bcmn{line-height:32px}
 </style>
 </head>
 <body>
@@ -198,7 +200,7 @@ main{padding:20px 16px 100px;max-width:980px;width:100%;margin:0 auto;display:fl
 .tabs{display:none}
 main{padding:32px 40px 48px}
 }
-.brand{display:flex;align-items:center;gap:10px;font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:700}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Figtree",system-ui,sans-serif;font-size:20px;font-weight:700}
 .logo{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none}.logo svg{width:100%;height:100%;display:block}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--mut)}
@@ -222,7 +224,7 @@ main{padding:32px 40px 48px}
 .empty{padding:28px 20px;text-align:center;color:var(--mut)}
 .vo{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border-radius:20px;background:var(--bbg);color:var(--b);font-size:14px;font-weight:600}
 .vo-b{display:inline-flex;align-items:center;gap:6px}.vo-b svg{width:16px;height:16px}
-.vo-i{width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font:700 13px/1 Inter,sans-serif;display:grid;place-items:center;position:relative}
+.vo-i{width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font:700 13px/1 "Figtree",sans-serif;display:grid;place-items:center;position:relative}
 .vo-i::after{content:'';position:absolute;inset:-8px}
 .vo-t{position:absolute;left:0;top:calc(100% + 8px);z-index:6;width:max-content;max-width:min(280px,80vw);padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .15s}
 .vo-i:hover+.vo-t,.vo-i:focus-visible+.vo-t,.vo.open .vo-t{opacity:1;visibility:visible}
@@ -458,9 +460,9 @@ main{gap:20px}
 <style>
 /* DuoPurse rebrand: cool-blue glass */
 html{background:var(--bg)}
-body,button,input,select,textarea{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body,button,input,select,textarea{font-family:"Figtree",system-ui,-apple-system,Segoe UI,sans-serif}
 body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;letter-spacing:-.005em}
-h1,h2,.num,.brand{font-family:Inter,system-ui,sans-serif}
+h1,h2,.num,.brand{font-family:"Figtree",system-ui,sans-serif}
 .num,.am,.big,.stats b,.figs b,.tot,.cr b,.lg b,.mt td{font-variant-numeric:tabular-nums}
 .top h1{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 @media(min-width:900px){.top h1{font-size:30px}}
