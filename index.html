@@ -103,6 +103,10 @@ button{cursor:pointer}
 .rdim{position:fixed!important;inset:0;z-index:300!important;background:rgba(6,5,7,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.rcalc{position:fixed!important;left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));z-index:301!important;max-height:calc(100vh - 32px);overflow:auto}
 .ov{align-items:center!important;padding:16px}.ov>.dl{border-radius:20px!important;max-height:calc(100dvh - 32px)!important;padding-bottom:20px!important}
 .fxdim{position:fixed!important;inset:0!important;z-index:300!important;background:rgba(6,5,7,.45)!important;border-radius:0!important}.fxcal{position:fixed!important;left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));z-index:301!important;max-height:calc(100dvh - 32px);overflow:auto}
+.rhd{display:flex;align-items:center;gap:10px;margin-bottom:16px}.rhd h1{margin:0}.rhd .rwp{flex:0 0 auto}.rhd .rfb{margin-left:auto}
+.rwp .fxd{min-height:40px!important;border-radius:999px!important;padding:0 14px!important;gap:8px!important;background:var(--gbg)!important}.rwp .fxd .fxv{font-weight:600}
+.rfb{width:46px;height:46px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--brand) 55%,transparent);background:var(--gbg);color:var(--brand);display:grid;place-items:center;flex:none}
+html .rfb{color:light-dark(var(--brand),#C9C3EE)}.rsub{margin:6px 0 14px!important}
 </style>
 </head>
 <body>
@@ -1100,11 +1104,8 @@ function reportsView(){
  if(S.repSub==='insights'){const ins=repInsights(D,cats,bva);return repSubHead('Key insights',subLine)+(ins.length?'<section class="card rsec">'+ins.map(insRow).join('')+'</section>':'<div class="card empty">No insights for this period yet.</div>')}
  S.repSub=null;
  /* main screen */
- let h='<div class="rtop"><h1>Reports</h1><p class="rss">Insights on your income, spending and budget.</p></div>';
- h+='<div class="rseg rmode" role="radiogroup" aria-label="Period">'+[['month','Salary month'],['year','Year'],['dates','Custom dates']].map(([k,l])=>'<button type="button" role="radio" aria-checked="'+(S.repMode===k)+'" class="'+(S.repMode===k?'on':'')+'" data-rmode="'+k+'">'+l+'</button>').join('')+'</div>';
- const pi=periods.indexOf(S.repYear);
- h+='<div class="rctl">'+(owners.length>1?'<div class="rwho">'+fxDrop('rwho',RI.ppl,wl,[['all','All']].concat(owners.map(o=>[o,o===S.uid?'You':nameOf(o)])),S.repWho)+'</div>':'')+
-  '<div class="rper metal-c">'+(S.repMode==='dates'?'<button type="button" class="rpd" data-rdates>'+RI.cal+'<span>'+esc(repPerTitle())+'</span></button>':'<button type="button" class="rst" data-rstep="-1" aria-label="Previous"'+(pi<=0?' disabled':'')+'>'+RI.prev+'</button><span class="rpl">'+RI.cal+'<span>'+esc(repPerTitle())+'</span></span><button type="button" class="rst" data-rstep="1" aria-label="Next"'+(pi<0||pi>=periods.length-1?' disabled':'')+'>'+RI.next+'</button>')+'</div></div>';
+  const FIL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="15" cy="6" r="2.2" fill="var(--card)"/><circle cx="9" cy="12" r="2.2" fill="var(--card)"/><circle cx="14" cy="18" r="2.2" fill="var(--card)"/></svg>';
+ let h='<div class="rhd"><h1>Reports</h1>'+(owners.length>1?'<div class="rwho rwp">'+fxDrop('rwho',RI.ppl,wl,[['all','All']].concat(owners.map(o=>[o,o===S.uid?'You':nameOf(o)])),S.repWho)+'</div>':'')+'<button type="button" class="rfb" id="rfil" aria-label="Filter period">'+FIL+'</button></div>';
  const nCat=cats.filter(c=>c.isCat).length;
  h+='<section class="rsum"><span class="rsw">'+RI.wal+'</span><div class="rsm"><span>'+esc((S.repMode==='dates'?'Spent ':'Spent from ')+repPerShort())+'</span><b>'+esc(eur(tot))+'</b></div><div class="rsc"><span>'+RI.chk+rows.length+' item'+(rows.length===1?'':'s')+'</span><span>'+RI.lay+nCat+' categor'+(nCat===1?'y':'ies')+'</span></div></section>';
  if(cats.length)h+='<section class="card rsec">'+repHead('Spending by category','', 'cat')+repDonut(cats,tot)+'</section>';
@@ -1318,7 +1319,6 @@ function filterDlg(){const owners=repOwners();let mode=S.repMode,who=S.repWho,pv
  const lbl=(md,p)=>md==='month'?MN[+p.slice(5)-1]+' '+p.slice(0,4):p;
  const list=md=>repPeriods(md,who).slice().reverse();
  dlg(fxSheet('Filter reports',
-  (owners.length>1?'<div class="fxl">Who</div>'+fxPills('fw',[['all','Both of us']].concat(owners.map(o=>[o,o===S.uid?'You':nameOf(o)])),who):'')+
   '<div class="fxl">Period</div>'+fxPills('fper',[['month','Salary month'],['year','Year'],['dates','Custom dates']],mode)+
   '<div id="fxsw"></div>'+fxDates(da,db,rng)+
   '<div class="err" id="e"></div><div class="fxac"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Apply</button></div>'),()=>{
@@ -1329,7 +1329,7 @@ function filterDlg(){const owners=repOwners();let mode=S.repMode,who=S.repWho,pv
   document.querySelectorAll('[data-fw]').forEach(x=>x.onclick=()=>{who=x.dataset.fw;document.querySelectorAll('[data-fw]').forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-checked',y===x)});fill()});
   
   $('#fxdb').onclick=()=>fxCalendar({a:da,b:db,range:rng,onRange:v=>rng=v},(x,z)=>{da=x;db=z;$('#fxdb .fxv').textContent=dLabel(x,z).replace(/^Paid (on |in )?/,'')});
-  $('#f').onsubmit=e=>{e.preventDefault();if(mode==='dates'){if(!da){$('#e').textContent='Choose a date.';return}S.repD1=da;S.repD2=db||da}else if(pv)S.repYear=pv;S.repMode=mode;S.repWho=who;render();close()}})}
+  $('#f').onsubmit=e=>{e.preventDefault();if(mode==='dates'){if(!da){$('#e').textContent='Choose a date.';return}S.repD1=da;S.repD2=db||da}else if(pv)S.repYear=pv;S.repMode=mode;S.repSub=null;render();close()}})}
 
 
 function renameBudget(){const meta=S.meta;const b=(meta.budgets||[]).find(x=>x.id===S.bid);if(!b)return;
