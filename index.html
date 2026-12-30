@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DuoPurse">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var k=localStorage.getItem('skin');if(k&&k!=='duo')document.documentElement.dataset.skin=k}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var k=localStorage.getItem('skin');if(k&&k!=='duo')document.documentElement.dataset.skin=k;if(k==='arcade'&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -188,6 +188,23 @@ body{font-weight:400}h1,h2,h3,b,.btn,.ibig,.big{letter-spacing:0!important}h2,h3
 .pxc .figs,.pxc .pact{display:none!important}
 .pxbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:10px 0 2px;border:0;background:none;color:var(--b,#776EB5);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .pxo .pxbtn svg{transform:rotate(180deg)}
+
+/* arcade — light mode */
+html[data-skin=arcade][data-theme=light]{color-scheme:light;--bg:#FBF6FF;--card:#FFFFFF;--ink:#1E0B3D;--mut:#6E5A8E;--line:#EBD9F7;--soft:#F6EEFD;--g:#0095B3;--gbg:#E2F8FC;--red:#E0206A;--sv:#0095B3;--brand:#D61AB4}
+html[data-skin=arcade][data-theme=light] body,html[data-skin=arcade][data-theme=light]{background:radial-gradient(120% 55% at 50% 0%,#FFE3F8,#FBF6FF 55%) fixed!important}
+html[data-skin=arcade][data-theme=light] .card,html[data-skin=arcade][data-theme=light] .icb,html[data-skin=arcade][data-theme=light] .chip:not(.on),html[data-skin=arcade][data-theme=light] .btn:not(.pri){background:#FFFFFF!important;border:1px solid #FF2BD655!important;box-shadow:0 2px 14px #FF2BD61F,inset 0 0 0 1px #00E5FF1A!important;color:var(--ink)}
+html[data-skin=arcade][data-theme=light] .inc{background:linear-gradient(135deg,#FF2BD6,#7B2BFF 55%,#00E5FF)!important;box-shadow:0 8px 24px #FF2BD640!important}
+html[data-skin=arcade][data-theme=light] .btn.pri,html[data-skin=arcade][data-theme=light] .sv-stat{background:linear-gradient(135deg,#00E5FF,#00FFA3)!important;color:#1E0B3D!important;border-color:#00D4EE!important;box-shadow:0 4px 14px #00E5FF55!important}
+html[data-skin=arcade][data-theme=light] .chip.on{background:#FF2BD6!important;color:#fff!important;box-shadow:0 2px 10px #FF2BD655}
+html[data-skin=arcade][data-theme=light] h1{text-shadow:0 0 10px #FF2BD640;color:#1E0B3D}
+html[data-skin=arcade][data-theme=light] .mbar,html[data-skin=arcade][data-theme=light] .tabs{background:#FFFFFFee!important;border-color:#EBD9F7!important}
+html[data-skin=arcade][data-theme=light] .bwrap{background:#F7E9FF!important}
+html[data-skin=arcade][data-theme=light] .card.ryc2,html[data-skin=arcade][data-theme=light] .pot.fam{background:linear-gradient(135deg,#FF2BD6,#7B2BFF 55%,#00E5FF)!important;border:0!important;box-shadow:0 8px 24px #FF2BD640!important;color:#fff}
+html[data-skin=arcade][data-theme=light] .tabs [aria-current=page],html[data-skin=arcade][data-theme=light] .tabs .on{color:#D61AB4!important}
+
+/* budget panel: one colour behind name, cards and dots */
+html body .bwrap .inc.bcard,html body .bwrap .bcard,html body .bwrap .bnewc,html[data-skin] body .bwrap .inc{box-shadow:none!important;filter:none!important}
+html body .bwrap .bgrt,html body .bwrap .bcar,html body .bwrap .bdots{background:transparent!important}
 </style>
 </head>
 <body>
@@ -879,7 +896,7 @@ function render(){
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
 const others=Object.keys({...S.members,...S.contribs,...S.shared}).filter(i=>i!==S.uid);
 $('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(nameOf).join(', ')):'Just you so far. Your husband appears here once he signs up.');
-if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo');document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=curSkin()!=='duo');$('#so').hidden=!S.uid;$('#hb').hidden=!S.uid;if(!S.uid){$('#mmenu').hidden=true}document.querySelectorAll('.mi[data-tt]').forEach(b=>b.innerHTML=themeLabel());pushLabels();document.querySelector('.tabs').style.display=S.uid?'':'none';$('#tts').innerHTML=themeLabel();
+if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo');document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=!['duo','arcade'].includes(curSkin()));$('#so').hidden=!S.uid;$('#hb').hidden=!S.uid;if(!S.uid){$('#mmenu').hidden=true}document.querySelectorAll('.mi[data-tt]').forEach(b=>b.innerHTML=themeLabel());pushLabels();document.querySelector('.tabs').style.display=S.uid?'':'none';$('#tts').innerHTML=themeLabel();
 const m=$('#main');
 if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
 if(S.needAuth){m.innerHTML=authView();bindAuth();return}
@@ -1552,7 +1569,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-so]'))sb.auth.s
 /* fun themes, saved per person */
 const SKINS=[['duo','DuoPurse',['#452C52','#776EB5','#C3D56B','#F4F3F6']],['arcade','Arcade',['#0B0420','#FF2BD6','#7B2BFF','#00E5FF']],['pixel','Pixel Quest',['#0E1A10','#1F4A26','#7CFF4F','#FFD93D']],['dragon','Dragon Gold',['#0D1424','#7A1F1F','#B33A2B','#E8B04A']],['cyber','Cyber',['#09090B','#2A2A30','#FCEE0A','#00F0FF']]];
 const curSkin=()=>document.documentElement.dataset.skin||'duo';
-function applySkin(k){k=SKINS.some(x=>x[0]===k)?k:'duo';if(k==='duo')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;try{localStorage.setItem('skin',k)}catch(_){}document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=k!=='duo')}
+function applySkin(k){k=SKINS.some(x=>x[0]===k)?k:'duo';if(k==='duo')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;try{localStorage.setItem('skin',k)}catch(_){}document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=!['duo','arcade'].includes(k));if(k==='arcade'&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
 function skinDlg(){const cur=curSkin();
  dlg('<h2 id="dt">Theme</h2><div class="skl" role="radiogroup" aria-label="Theme">'+SKINS.map(([k,n,c])=>'<button type="button" role="radio" class="sko'+(k===cur?' on':'')+'" aria-checked="'+(k===cur)+'" data-sk="'+k+'"><span class="skw">'+c.map(x=>'<i style="background:'+x+'"></i>').join('')+'</span><span>'+n+'</span></button>').join('')+'</div><div class="acts"><button class="btn" data-x>Done</button></div>',()=>{
  document.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;applySkin(k);document.querySelectorAll('[data-sk]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});if(S.uid&&S.meta){const meta=clone(S.meta);meta.skin=k;saveMeta(meta)}})})}
