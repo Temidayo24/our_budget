@@ -1093,6 +1093,14 @@ nav.tabs,.qfab{transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s e
 .ovout.full>.dl{animation:fullout .28s ease-in forwards!important}
 .chov{animation:ovfade .3s ease-out}.chout{animation:ovout .28s ease-in forwards!important;pointer-events:none}
 nav.tabs.tbhide{opacity:0}
+.gpk.family .gpki,.gpk.family .gpka{color:var(--brand)!important}
+.gpk.family .gpkd{background:color-mix(in srgb,var(--brand) 45%,transparent)!important}
+.gpk.personal .gpki,.gpk.personal .gpka{color:var(--sv)!important}
+.gpk.personal .gpkd{background:var(--sage2)!important}
+.gpk.family.on{border-color:var(--brand)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 10%,var(--card)),var(--card))!important}
+.gpk.family.on .gpkc{background:var(--brand)!important}
+.gpk.personal.on{border-color:var(--sv)!important;background:linear-gradient(160deg,var(--sagebg),var(--card))!important}
+.gpk.personal.on .gpkc{background:var(--sv)!important}
 </style>
 <div id="dlg"></div>
 
@@ -1418,12 +1426,12 @@ const pg=S.meta.personalGoal;
 const pct=(a,g)=>g?Math.min(100,Math.round(a/g*100)):0;
 const fr=S.svFront||'fam';
 let h='<div class="top"><div><h1>Savings</h1></div></div><div class="sv svstack">';
-h+='<section class="pot fam '+(fr==='fam'?'svf':'svb')+(S.fxOpen?' pxo':' pxc')+'" data-svk="fam"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="5.5"/><path d="M9 8l-1-3 3 2"/><path d="M19 12h2"/><path d="M9 18v2M15 18v2"/></svg>Family savings</h2></div><span class="tag tj">Shared</span></div>';
+h+='<section class="pot fam '+(fr==='fam'?'svf':'svb')+(S.fxOpen?' pxo':' pxc')+'" data-svk="fam"><div class="lh"><div><h2 class="svh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 15c2.8 0 5 1.6 5.6 4.5"/></svg>Family savings</h2></div><span class="tag tj">Shared</span></div>';
 const fW=Math.round((S.spends||[]).reduce((a,x)=>a+(+x.amount||0),0)*100)/100,fAv=Math.round((fPaid-fW)*100)/100;
 h+=potFigures(fAv,fPaid,fW,fPlan)+'<div class="pact"><button class="btn sm" id="fwd">Withdraw</button><button class="btn sm ghost" id="fhist">History</button></div>';
 h+=targetBlock('family',Math.max(0,fAv));
 h+='<button class="pxbtn" id="fdet" aria-expanded="'+(S.fxOpen?'true':'false')+'">'+(S.fxOpen?'Hide details':'See details')+'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></section>';
-h+='<section class="pot card '+(fr==='pers'?'svf':'svb')+(S.pxOpen?' pxo':' pxc')+'" data-svk="pers"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="5.5"/><path d="M9 8l-1-3 3 2"/><path d="M19 12h2"/><path d="M9 18v2M15 18v2"/></svg>Personal savings</h2></div><span class="tag tp">Only you</span></div>';
+h+='<section class="pot card '+(fr==='pers'?'svf':'svb')+(S.pxOpen?' pxo':' pxc')+'" data-svk="pers"><div class="lh"><div><h2 class="svh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6.5 7.5-6.5s6.7 2.5 7.5 6.5"/></svg>Personal savings</h2></div><span class="tag tp">Only you</span></div>';
 const pW=Math.round(((S.meta.withdrawals)||[]).reduce((a,x)=>a+(+x.amount||0),0)*100)/100,pAv=Math.round((pPaid-pW)*100)/100;
 h+=potFigures(pAv,pPaid,pW,pPlan)+'<div class="pact"><button class="btn sm" id="pwd">Withdraw</button><button class="btn sm ghost" id="phist">History</button></div>';
 h+=targetBlock('personal',Math.max(0,pAv))+'<button class="pxbtn" id="pdet" aria-expanded="'+(S.pxOpen?'true':'false')+'">'+(S.pxOpen?'Hide details':'See details')+'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></section></div><div class="svhint">Tap the card behind to switch</div>';
