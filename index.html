@@ -1077,13 +1077,10 @@ html[data-skin=cyber] .bv-p{background:#00F0FF}html[data-skin=cyber] .bv-a{backg
 .fxdy{height:40px;margin:2px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;display:grid;place-items:center;padding:0}.fxdy.x{color:var(--line)}
 .fxdy.in{background:color-mix(in srgb,#776EB5 30%,transparent)}.fxdy.s,.fxdy.e,.fxdy.one{background:#776EB5;color:#fff;font-weight:700}.fxdy.s{border-radius:10px 0 0 10px}.fxdy.e{border-radius:0 10px 10px 0}.fxdy.one{border-radius:10px}
 .fxca{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.ov.sheet>.dl{padding-bottom:calc(20px + max(env(safe-area-inset-bottom),var(--kb,0px)))!important}
-.kbon .ov.sheet>.dl{max-height:calc(100% - 24px)!important}
-.ov.full>.dl .acts{bottom:var(--kb,0px)}
-.ov.full>.dl{padding-bottom:var(--kb,0px)!important}
-.kbon .ov.full>.dl .acts{padding-bottom:12px}
-.kbon .chbox .chf{padding-bottom:10px!important}
-html{background:var(--bg)}
+.ov::after{content:'';position:absolute;left:0;right:0;top:100%;height:100vh;background:inherit;pointer-events:none}
+.ov.sheet::after,.ov.full::after{background:var(--card)}
+.chov::after{content:'';position:absolute;left:0;right:0;top:100%;height:100vh;background:var(--chg);transform:scaleY(-1);pointer-events:none}
+.ov.full>.dl .acts{position:static!important;border-top:0!important;background:transparent!important;margin:auto 0 0!important;padding:16px 0 calc(16px + env(safe-area-inset-bottom))!important}
 </style>
 <div id="dlg"></div>
 
@@ -1633,8 +1630,7 @@ addEventListener('hashchange',()=>{if(/^#join=/.test(location.hash))return;if(lo
 let lastFocus=null;
 const DLG_FULL=/<h2 id="dt">(Add item|Edit item|Edit category|Add to |New goal|Edit goal|Create your budget|New budget|Notifications)/;
 function dlgMode(html){if(/id="yes"|class="btn del"/.test(html)&&html.length<2500)return 'small';if(DLG_FULL.test(html))return 'full';return 'sheet'}
-function kbH(){const vv=window.visualViewport;if(!vv)return 0;const k=Math.round(document.documentElement.clientHeight-vv.height-vv.offsetTop);const v=k>60?k:0;document.documentElement.style.setProperty('--kb',v+'px');document.documentElement.classList.toggle('kbon',v>0);return v}
-let dlgVV=null;function dlgFit(){const ov=$('#ov'),vv=window.visualViewport;if(!ov||!vv)return;const k=kbH();ov.style.top=vv.offsetTop+'px';ov.style.height=(vv.height+k)+'px';ov.style.bottom='auto';const a=document.activeElement;if(k&&a&&ov.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))setTimeout(()=>a.scrollIntoView({block:'nearest'}),60)}
+let dlgVV=null;function dlgFit(){const ov=$('#ov'),vv=window.visualViewport;if(!ov||!vv)return;ov.style.top=vv.offsetTop+'px';ov.style.height=vv.height+'px';ov.style.bottom='auto'}
 function dlg(html,onOpen,mode){lastFocus=document.activeElement;mode=mode||dlgMode(html);$('#dlg').innerHTML='<div class="ov '+mode+'" id="ov"><div class="dl" role="dialog" aria-modal="true" aria-labelledby="dt" tabindex="-1">'+(mode==='sheet'?'<i class="dgrab" aria-hidden="true"></i>':'')+html+'</div></div>';
  if(window.visualViewport&&!dlgVV){dlgVV=dlgFit;visualViewport.addEventListener('resize',dlgFit);visualViewport.addEventListener('scroll',dlgFit)}dlgFit();
 const ov=$('#ov');ov.onclick=e=>{if(e.target===ov)close()};ov.onkeydown=e=>{if(e.key==='Escape')close()};
@@ -1855,7 +1851,7 @@ function profileDlg(){let img=(S.av||{})[S.uid]||null;const nm=S.names[S.uid]||'
   S.names[S.uid]=n;S.av=S.av||{};if(img)S.av[S.uid]=img;else delete S.av[S.uid];render();close()}})}
 function chatOpen(){CHAT.open=true;const others=repOwners().filter(o=>o!==S.uid);const who=others.length===1?nameOf(others[0]):'Household';
  const w=document.createElement('div');w.id='chov';w.className='chov';w.innerHTML='<div class="chbox" role="dialog" aria-modal="true" aria-labelledby="cht"><div class="chh"><button type="button" class="chback" id="chx" aria-label="Close chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><h2 id="cht">'+esc(who)+'</h2>'+(others.length===1?avHtml(others[0],'avm'):'<span style="width:48px"></span>')+'</div><div class="chl" id="chl" aria-live="polite"></div>'+(CHAT.ok?'':'<div class="cherr">Run the chat database script in Supabase to start chatting.</div>')+'<form class="chf" id="chf"><textarea id="chi" rows="1" maxlength="1000" placeholder="Type a message…" autocomplete="off" enterkeyhint="enter" aria-label="Message"></textarea><button class="chs" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></form></div>';
- document.body.appendChild(w);document.body.classList.add('noscroll');chatPaint();chatSeen();const vv=window.visualViewport;const bx=w.querySelector('.chbox');let lastH=0;const fit=()=>{if(!vv)return;const k=kbH();bx.style.setProperty('height',(vv.height+k)+'px','important');bx.style.setProperty('padding-bottom',k?k+'px':'','important');bx.style.transform='translateY('+vv.offsetTop+'px)';if(Math.abs(vv.height-lastH)>40){lastH=vv.height;const l=$('#chl');if(l)l.scrollTop=l.scrollHeight}};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}CHAT.unfit=()=>{if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}};
+ document.body.appendChild(w);document.body.classList.add('noscroll');chatPaint();chatSeen();const vv=window.visualViewport;const bx=w.querySelector('.chbox');let lastH=0;const fit=()=>{if(!vv)return;bx.style.setProperty('height',vv.height+'px','important');bx.style.transform='translateY('+vv.offsetTop+'px)';if(Math.abs(vv.height-lastH)>40){lastH=vv.height;const l=$('#chl');if(l)l.scrollTop=l.scrollHeight}};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}CHAT.unfit=()=>{if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}};
  const close=()=>{CHAT.open=false;if(CHAT.unfit)CHAT.unfit();w.remove();document.body.classList.remove('noscroll');$('#chatb')&&$('#chatb').focus()};
  $('#chx').onclick=close;w.onclick=e=>{if(e.target===w)close()};w.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  $('#chf').onsubmit=async e=>{e.preventDefault();const i=$('#chi');const body=i.value.trim();if(!body)return;i.value='';i.style.height='';
