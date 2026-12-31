@@ -23,7 +23,10 @@ const week = Math.floor(Date.UTC(Y, M - 1, D) / 604800000);
 const dimOf = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 const paydayFor = (y, m, p) => { const day = Math.min(+(p && p.day) || 25, dimOf(y, m)); const wk = !p || p.wk !== false; if (!wk) return day; const dow = new Date(Date.UTC(y, m - 1, day)).getUTCDay(); return dow === 6 ? day - 1 : dow === 0 ? day - 2 : day; };
 const MODE = process.env.MODE === 'payday' || (process.env.MODE !== 'weekly' && process.env.SCHEDULE && !process.env.SCHEDULE.endsWith(' 0')) ? 'payday' : 'weekly';
-const eur = n => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+// amounts use each household's chosen currency (symbol only, no conversion)
+const LOC = { EUR: 'en-IE', GBP: 'en-GB', USD: 'en-US', NGN: 'en-NG', GHS: 'en-GH', KES: 'en-KE', ZAR: 'en-ZA', CAD: 'en-CA', AUD: 'en-AU', CHF: 'de-CH', INR: 'en-IN', BRL: 'pt-BR' };
+let CUR = 'EUR';
+const eur = n => new Intl.NumberFormat(LOC[CUR] || 'en-IE', { style: 'currency', currency: LOC[CUR] ? CUR : 'EUR', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 
 // ---- messages: general ones any week, data-aware ones when they fit
 const general = [
@@ -106,8 +109,11 @@ if (MODE === 'payday') {
   const raw = must0(await sb.from('user_docs').select('user_id,doc_id,data'));
   const all = raw.filter(x => /^m_.+_\d{4}-\d{2}$/.test(x.doc_id));
   raw.filter(x => x.doc_id === 'meta').forEach(x => { META[x.user_id] = x.data || {} });
+  const hu0 = await sb.from('household_users').select('user_id,household_id'); const fs0 = await sb.from('family_settings').select('*');
+  const curOf = uid => { const fs = fs0.data || []; if (hu0.error) return (fs.find(f => f.id === 1) || {}).currency || 'EUR'; const h = ((hu0.data || []).find(x => x.user_id === uid) || {}).household_id; return (fs.find(f => f.household_id === h) || {}).currency || 'EUR'; };
   let n = 0;
   for (const uid of [...new Set(subs0.map(s => s.user_id))]) {
+    CUR = curOf(uid);
     const rem = (META[uid] || {}).reminders || {};
     const today = rem.due === false ? [] : dueItems(all, uid, Y, M, D), soon = rem.due === false ? [] : dueItems(all, uid, TY, TM, TD);
     const msgs = [];
@@ -156,6 +162,7 @@ const famPlannedOf = uid => { const m = mates(uid); return Math.round(contribs.f
 const users = [...new Set(subs.map(s => s.user_id))].filter(wants).filter(uid => !hus || mates(uid).length === 2);
 const sent = { ok: 0, gone: 0, failed: 0 };
 for (const [i, uid] of users.entries()) {
+  CUR = famOf(uid).currency || 'EUR';
   const mine = docs.filter(d => d.user_id === uid);
   const cur = mine.filter(d => d.doc_id.endsWith('_' + thisM)).map(d => d.data);
   let unpaid = 0, items = 0, hasTithe = false, hasJoint = false;
