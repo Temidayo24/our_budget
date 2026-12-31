@@ -357,6 +357,24 @@ html:not([data-skin]) .qfab{background:linear-gradient(135deg,#FF2BD6,#7B2BFF)!i
 .gby{font-size:12px!important}
 #main{padding-bottom:calc(68px + 90px + env(safe-area-inset-bottom))!important}
 .pfrm{border:0;padding:0;margin:0;display:grid;gap:10px}.pfrm legend{font-size:13px;font-weight:600;padding:0;margin-bottom:8px}.remsw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.remsw b{display:block;font-size:15px}.remsw small{color:var(--mut);font-size:13px}
+
+.tgl{appearance:none;-webkit-appearance:none;flex:none;width:38px!important;height:22px!important;min-height:0!important;padding:0!important;border-radius:11px!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mut) 45%,transparent)!important;background:transparent!important;position:relative;cursor:pointer;margin:0;transition:background .2s,box-shadow .2s;border:0!important}
+.tgl::after{content:"";position:absolute;top:4px;left:4px;width:14px;height:14px;border-radius:50%;background:color-mix(in srgb,var(--mut) 70%,transparent);transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s}
+.tgl:checked{background:var(--acc)!important;box-shadow:none!important}.tgl:checked::after{transform:translateX(16px);background:#fff}
+html:not([data-skin]) .tgl:checked{background:linear-gradient(135deg,#FF2BD6,#7B2BFF)!important}
+.tgl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.remsw{cursor:pointer}.remrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;min-height:36px;cursor:pointer}
+
+.hhstrip{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px 14px;border:0;border-radius:10px;background:#E5484D;color:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.mi.mdel{color:#E5484D!important}
+html body .btn.hdel{background:#E5484D!important;color:#fff!important;border-color:#E5484D!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important}
+.qfab[hidden],.hb[hidden]{display:none!important}
+html body .btn.hlnk{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px;color:var(--g)}
+.dl .hpx{position:absolute;top:10px;right:10px}.dl{position:relative}
+
+.chov{bottom:auto!important;height:100%;height:100dvh;overscroll-behavior:none;touch-action:manipulation}
+.chov .chbox{height:100%!important}
+body.noscroll{position:fixed;left:0;right:0;overflow:hidden}
 </style>
 </head>
 <body>
@@ -431,7 +449,7 @@ main{padding:32px 40px 48px}
 <header class="mbar">
 <div class="brand"><img class="logo" src="/logo-mark.png?v=5" alt="" width="34" height="34">DuoPurse</div>
 <button type="button" class="hb chatb" id="chatb" aria-label="Chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span class="chd" id="chd" hidden></span></button><button type="button" class="hb bell" id="bell" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bdg" hidden></span></button><button type="button" class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div class="mmenu card" id="mmenu" hidden><button type="button" class="mi" data-prof><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button><button type="button" class="mi" data-skinpick><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Theme</button><button type="button" class="mi tt" data-tt></button><button type="button" class="mi" data-push></button><button type="button" class="mi" data-exp><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export &amp; backup</button><button type="button" class="mi" data-so><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
+<div class="mmenu card" id="mmenu" hidden><button type="button" class="mi" data-prof><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button><button type="button" class="mi" data-skinpick><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Theme</button><button type="button" class="mi tt" data-tt></button><button type="button" class="mi" data-push></button><button type="button" class="mi" data-exp><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export &amp; backup</button><button type="button" class="mi mdel" id="mclose" data-closehh hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>Close household</button><button type="button" class="mi" data-so><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </header>
 <div class="app">
 <aside class="side">
@@ -986,7 +1004,7 @@ function save(path,data){const p=(q[path]||Promise.resolve()).then(async()=>{let
  if(path.startsWith(P()+'/'))r=await sb.from('user_docs').upsert({user_id:S.uid,doc_id:path.slice(P().length+1),data,updated_at:now});
  else if(path.startsWith('shared/'))r=await sb.from('shared_docs').upsert({user_id:S.uid,doc_id:path.slice(7),data,updated_at:now});
  else if(path.startsWith('contribs/'))r=await sb.from('contribs').upsert({user_id:S.uid,months:data.months,updated_at:now});
- else if(path==='family/settings'){const up={goal:data.goal,goal_by:data.goalBy??null,goals:data.goals||[],updated_at:now};if('target' in data)up.target=data.target;r=await sb.from('family_settings').update(up).eq('id',1);if(r.error&&/target/.test(r.error.message||'')){delete up.target;r=await sb.from('family_settings').update(up).eq('id',1);S.fail='Run the Goals database script in Supabase to save the family target.';render()}if(r.error&&/goals/.test(r.error.message||'')){S.fail='Run the Phase 2 database script in Supabase to save several family goals.';render();r={error:null}}}
+ else if(path==='family/settings'){const up={goal:data.goal,goal_by:data.goalBy??null,goals:data.goals||[],updated_at:now};if('target' in data)up.target=data.target;r=await sb.from('family_settings').update(up).eq(S.hid?'household_id':'id',S.hid||1);if(r.error&&/target/.test(r.error.message||'')){delete up.target;r=await sb.from('family_settings').update(up).eq(S.hid?'household_id':'id',S.hid||1);S.fail='Run the Goals database script in Supabase to save the family target.';render()}if(r.error&&/goals/.test(r.error.message||'')){S.fail='Run the Phase 2 database script in Supabase to save several family goals.';render();r={error:null}}}
  if(r&&r.error)throw r.error}).catch(e=>{console.error(e);toastErr()});q[path]=p;return p}
 function toastErr(){S.fail='A change could not be saved. Check your connection and try again.';render()}
 
@@ -1059,14 +1077,16 @@ function render(){if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
 const others=Object.keys({...S.members,...S.contribs,...S.shared}).filter(i=>i!==S.uid);
 $('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(nameOf).join(', ')):'Just you so far. Your husband appears here once he signs up.');
-if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo');document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);$('#so').hidden=!S.uid;$('#hb').hidden=!S.uid;{const bl=$('#bell'),cb=$('#chatb'),qa=$('#qadd');if(bl)bl.hidden=!S.uid;if(cb)cb.hidden=!S.uid;if(qa)qa.hidden=!S.uid}if(!S.uid){$('#mmenu').hidden=true}document.querySelectorAll('.mi[data-tt]').forEach(b=>b.innerHTML=themeLabel());pushLabels();document.querySelector('.tabs').style.display=S.uid?'':'none';$('#tts').innerHTML=themeLabel();
+if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo');document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);$('#so').hidden=!S.uid;$('#hb').hidden=!S.uid;{const on=!!S.uid&&hhOk()&&!S.needAuth;const bl=$('#bell'),cb=$('#chatb'),qa=$('#qadd'),cl=$('#mclose');if(bl)bl.hidden=!on;if(cb)cb.hidden=!on;if(qa)qa.hidden=!on;if(cl)cl.hidden=!(S.hh&&S.hh.state==='active');const hbb=$('#hb');if(hbb&&S.uid&&!hhOk())hbb.hidden=true}if(!S.uid){$('#mmenu').hidden=true}document.querySelectorAll('.mi[data-tt]').forEach(b=>b.innerHTML=themeLabel());pushLabels();document.querySelector('.tabs').style.display=S.uid&&hhOk()?'':'none';$('#tts').innerHTML=themeLabel();
 const m=$('#main');m.classList.remove('bswp');
 if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
 if(S.needAuth){m.innerHTML=authView();bindAuth();return}
+if(S.hh&&!hhOk()){m.innerHTML=hhView();bindHH();return}
 if(!S.loaded){m.innerHTML='';return}
 if(!S.meta){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center"><h1 style="margin:0;font-size:28px;color:var(--ink)">Welcome</h1><p style="margin:0">Your budgets are private to you. Family savings are shared with your household.</p><button class="btn pri" id="start">Create my first budget</button></div>';$('#start').onclick=()=>newBudget(true);return}
 m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():S.view==='expenses'?expensesView():S.view==='reports'?reportsView():S.view==='goals'?goalsView():savingsView());
 if(S.fail)$('#dfail').onclick=()=>{S.fail=null;render()};
+if(S.hh&&S.hh.state==='closing'){m.insertAdjacentHTML('afterbegin','<button type="button" class="hhstrip" id="hhstrip">'+HWARN+'Household closing on '+esc(dLong(S.hh.closing_at))+'</button>');$('#hhstrip').onclick=closingPop}
 bind();
 }
 
@@ -1477,7 +1497,7 @@ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delDlg(b.datase
 const clone=o=>JSON.parse(JSON.stringify(o));
 function find(d,id){for(const it of d.items||[]){if(it.id===id)return{it,parent:null};for(const s of it.subs||[])if(s.id===id)return{it:s,parent:it}}return null}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;history.replaceState(null,'','#'+S.view);render();scrollTo(0,0)});
-addEventListener('hashchange',()=>{S.view=['#savings','#expenses','#reports'].includes(location.hash)?location.hash.slice(1):'budget';render()});
+addEventListener('hashchange',()=>{if(/^#join=/.test(location.hash))return;S.view=['#savings','#goals','#expenses','#reports'].includes(location.hash)?location.hash.slice(1):'budget';render()});
 
 /* ---------- dialogs ---------- */
 let lastFocus=null;
@@ -1673,9 +1693,9 @@ function profileDlg(){let img=(S.av||{})[S.uid]||null;const nm=S.names[S.uid]||'
   if(r.error){b.disabled=false;console.error(r.error);$('#e').textContent='Couldn’t save. Check your connection and try again.';return}
   S.names[S.uid]=n;S.av=S.av||{};if(img)S.av[S.uid]=img;else delete S.av[S.uid];render();close()}})}
 function chatOpen(){CHAT.open=true;const others=repOwners().filter(o=>o!==S.uid);const who=others.length===1?nameOf(others[0]):'Household';
- const w=document.createElement('div');w.id='chov';w.className='chov';w.innerHTML='<div class="chbox" role="dialog" aria-modal="true" aria-labelledby="cht"><div class="chh"><button type="button" class="chback" id="chx" aria-label="Close chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><h2 id="cht">'+esc(who)+'</h2>'+(others.length===1?avHtml(others[0],'avm'):'<span style="width:48px"></span>')+'</div><div class="chl" id="chl" aria-live="polite"></div>'+(CHAT.ok?'':'<div class="cherr">Run the chat database script in Supabase to start chatting.</div>')+'<form class="chf" id="chf"><input id="chi" maxlength="1000" placeholder="Type a message…" autocomplete="off" aria-label="Message"><button class="chs" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></form></div>';
- document.body.appendChild(w);document.body.classList.add('noscroll');chatPaint();chatSeen();
- const close=()=>{CHAT.open=false;w.remove();document.body.classList.remove('noscroll');$('#chatb')&&$('#chatb').focus()};
+ const w=document.createElement('div');w.id='chov';w.className='chov';w.innerHTML='<div class="chbox" role="dialog" aria-modal="true" aria-labelledby="cht"><div class="chh"><button type="button" class="chback" id="chx" aria-label="Close chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><h2 id="cht">'+esc(who)+'</h2>'+(others.length===1?avHtml(others[0],'avm'):'<span style="width:48px"></span>')+'</div><div class="chl" id="chl" aria-live="polite"></div>'+(CHAT.ok?'':'<div class="cherr">Run the chat database script in Supabase to start chatting.</div>')+'<form class="chf" id="chf"><input id="chi" maxlength="1000" placeholder="Type a message…" autocomplete="off" enterkeyhint="send" aria-label="Message"><button class="chs" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></form></div>';
+ document.body.appendChild(w);document.body.classList.add('noscroll');chatPaint();chatSeen();const vv=window.visualViewport;const fit=()=>{if(!vv)return;w.style.height=vv.height+'px';w.style.top=vv.offsetTop+'px';const l=$('#chl');if(l)l.scrollTop=l.scrollHeight};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}CHAT.unfit=()=>{if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}};
+ const close=()=>{CHAT.open=false;if(CHAT.unfit)CHAT.unfit();w.remove();document.body.classList.remove('noscroll');$('#chatb')&&$('#chatb').focus()};
  $('#chx').onclick=close;w.onclick=e=>{if(e.target===w)close()};w.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  $('#chf').onsubmit=async e=>{e.preventDefault();const i=$('#chi');const body=i.value.trim();if(!body)return;i.value='';
   const m={id:(crypto.randomUUID?crypto.randomUUID():uid_()),user_id:S.uid,body,created_at:new Date().toISOString(),pending:true};CHAT.list.push(m);chatPaint();
@@ -1798,30 +1818,33 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- auth ---------- */
-function authView(){const up=S.authMode==='up';
+function authView(){const up=S.authMode==='up',jn=S.authMode==='join'&&S.joinInfo&&S.joinInfo.ok;const ji=S.joinInfo||{};
 return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="brand"><img class="logo" src="/logo-mark.png?v=5" alt="" width="34" height="34">DuoPurse</div>'+themeBtn()+'</div>'+
-'<h1 style="margin:0;font-size:28px">'+(up?'Create your account':'Sign in')+'</h1>'+
+'<h1 style="margin:0;font-size:28px">'+(jn?'Join '+esc(ji.inviter)+' on DuoPurse':up?'Create your account':'Sign in')+'</h1>'+
+(jn?'<p class="sub" style="margin:0">'+esc(ji.inviter)+' invited you to share a household budget.</p>':'')+
 (S.authMsg?'<div class="card" style="padding:12px 14px;background:var(--gbg);color:var(--g);border:0;font-size:15px">'+esc(S.authMsg)+'</div>':'')+
-'<form id="af" style="display:grid;gap:14px">'+(up?'<div class="fld"><label for="an">Your name</label><input id="an" autocomplete="name" maxlength="40"></div>':'')+
-'<div class="fld"><label for="ae">Email</label><input id="ae" type="email" autocomplete="email"></div>'+
-'<div class="fld"><label for="ap">Password</label>'+pwField('ap',up?'new-password':'current-password')+'</div>'+
-'<div class="err" id="aerr"></div><button class="btn pri">'+(up?'Create account':'Sign in')+'</button></form>'+
-'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">'+(up?'I already have an account':'Create an account')+'</button>'+(up?'':'<button class="btn" id="aforgot" style="border:0;background:none;color:var(--mut);padding:0">Forgot password?</button>')+'</div>'+
-'<p class="sub" style="margin:0">Only the household’s two email addresses can use this app.</p></div>'}
+'<form id="af" style="display:grid;gap:14px">'+(up||jn?'<div class="fld"><label for="an">Your name</label><input id="an" autocomplete="name" maxlength="40"></div>':'')+
+'<div class="fld"><label for="ae">'+(up||jn?'Your email':'Email')+'</label><input id="ae" type="email" autocomplete="email"'+(jn?' value="'+esc(ji.email)+'" readonly':'')+'></div>'+
+'<div class="fld"><label for="ap">Password</label>'+pwField('ap',up||jn?'new-password':'current-password')+'</div>'+
+(up?'<div class="fld"><label for="apn">Your partner’s email</label><input id="apn" type="email" autocomplete="off"></div>':'')+
+'<div class="err" id="aerr"></div><button class="btn pri">'+(jn?'Join household':up?'Create account':'Sign in')+'</button></form>'+
+'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">'+(up||jn?'I already have an account':'Create an account')+'</button>'+(up||jn?'':'<button class="btn" id="aforgot" style="border:0;background:none;color:var(--mut);padding:0">Forgot password?</button>')+'</div>'+
+(up?'<p class="sub" style="margin:0">DuoPurse is for couples. Your partner joins with the email above.</p>':'')+'</div>'}
 function bindAuth(){
-$('#aswap').onclick=()=>{S.authMode=S.authMode==='up'?'in':'up';S.authMsg='';render()};
+$('#aswap').onclick=()=>{S.authMode=S.authMode==='in'?'up':'in';S.authMsg='';render()};
 const fg=$('#aforgot');if(fg)fg.onclick=async()=>{const em=$('#ae').value.trim();if(!em){$('#aerr').textContent='Type your email first, then tap “Forgot password?”.';return}
  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$('#aerr').textContent='';S.authMsg=error?'':'If that email belongs to an account, a reset link is on its way.';if(error)$('#aerr').textContent=error.message;else render()};
 $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim(),pw=$('#ap').value,er=$('#aerr');er.textContent='';
  if(!em||!pw){er.textContent='Enter your email and password.';return}
- if(S.authMode==='up'){const nm=$('#an').value.trim();if(!nm){er.textContent='Enter your name.';return}if(pw.length<8){er.textContent='Use at least 8 characters for your password.';return}
-  const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm},emailRedirectTo:location.origin+location.pathname}});
+ if(S.authMode==='up'||S.authMode==='join'){const nm=$('#an').value.trim();if(!nm){er.textContent='Enter your name.';return}if(pw.length<8){er.textContent='Use at least 8 characters for your password.';return}
+  const md={name:nm};if(S.authMode==='up'){const pe=$('#apn').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pe)){er.textContent='Enter your partner’s email.';return}if(pe===em.toLowerCase()){er.textContent='Your partner’s email must be different from yours.';return}md.partner_email=pe}
+  const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:md,emailRedirectTo:location.origin+location.pathname}});
   if(error){er.textContent=error.message;return}
   if(!data.session){S.authMode='in';S.authMsg='Check your email and tap the confirmation link, then sign in here.';render()}}
  else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)er.textContent=error.message==='Invalid login credentials'?'Wrong email or password.':error.message}}}
 function newPassword(){dlg('<h2 id="dt">Set a new password</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">New password</label>'+pwField('v','new-password')+'</div><div class="err" id="e"></div><div class="acts"><button class="btn pri">Save password</button></div></form>',()=>{
 $('#f').onsubmit=async e=>{e.preventDefault();const v=$('#v').value;if(v.length<8){$('#e').textContent='Use at least 8 characters.';return}const {error}=await sb.auth.updateUser({password:v});if(error){$('#e').textContent=error.message;return}close()}})}
-document.addEventListener('click',e=>{if(e.target.closest('[data-so]'))sb.auth.signOut();if(e.target.closest('[data-prof]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');profileDlg()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-so]'))sb.auth.signOut();if(e.target.closest('[data-closehh]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');closeHHDlg()}if(e.target.closest('[data-prof]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');profileDlg()}});
 /* fun themes, saved per person */
 const SKINS=[['duo','DuoPurse',['#FF2BD6','#7B2BFF','#00E5FF','#F7E9FF']],['pixel','Pixel Quest',['#0E1A10','#1F4A26','#7CFF4F','#FFD93D']],['dragon','Dragon Gold',['#0D1424','#7A1F1F','#B33A2B','#E8B04A']],['cyber','Cyber',['#09090B','#2A2A30','#FCEE0A','#00F0FF']]];
 const curSkin=()=>document.documentElement.dataset.skin||'duo';
@@ -1847,20 +1870,64 @@ const sh={};data.forEach(r=>{const x=sh[r.user_id]||(sh[r.user_id]={meta:null,mo
 async function syncShared(){const now=new Date().toISOString();const rows=Object.entries(S.months).map(([k,d])=>({user_id:S.uid,doc_id:k,data:sanitize(d),updated_at:now}));
 if(S.meta)rows.push({user_id:S.uid,doc_id:'meta',data:{budgets:S.meta.budgets||[]},updated_at:now});if(rows.length){const r=await sb.from('shared_docs').upsert(rows);if(r.error)console.error(r.error)}}
 async function loadSpends(){const r=await sb.from('family_spends').select('*');if(!r.error)S.spends=r.data||[];else{S.spends=[];console.warn('family_spends not set up yet')}}
-async function loadFamily(){let r=await sb.from('family_settings').select('goal,goal_by,goals,target').eq('id',1).maybeSingle();if(r.error)r=await sb.from('family_settings').select('goal,goal_by,goals').eq('id',1).maybeSingle();if(r.error)r=await sb.from('family_settings').select('goal,goal_by').eq('id',1).maybeSingle();if(r.error)r=await sb.from('family_settings').select('goal').eq('id',1).maybeSingle();const data=r.data;S.family={goal:data&&data.goal!=null?+data.goal:null,goalBy:(data&&data.goal_by)||null,goals:Array.isArray(data&&data.goals)?data.goals:null,target:data&&data.target!=null?+data.target:null}}
+async function loadFamily(){let r=await sb.from('family_settings').select('goal,goal_by,goals,target').eq(S.hid?'household_id':'id',S.hid||1).maybeSingle();if(r.error)r=await sb.from('family_settings').select('goal,goal_by,goals').eq(S.hid?'household_id':'id',S.hid||1).maybeSingle();if(r.error)r=await sb.from('family_settings').select('goal,goal_by').eq(S.hid?'household_id':'id',S.hid||1).maybeSingle();if(r.error)r=await sb.from('family_settings').select('goal').eq(S.hid?'household_id':'id',S.hid||1).maybeSingle();const data=r.data;S.family={goal:data&&data.goal!=null?+data.goal:null,goalBy:(data&&data.goal_by)||null,goals:Array.isArray(data&&data.goals)?data.goals:null,target:data&&data.target!=null?+data.target:null}}
+/* ---------- households ---------- */
+setTimeout(()=>{const m=location.hash.match(/^#join=([A-Za-z0-9]+)/);if(!m)return;const tok=m[1].toUpperCase();try{localStorage.setItem('joinTok',tok)}catch(e){}history.replaceState(null,'',location.pathname);S.authMode='join';
+ sb.rpc('invite_info',{tok}).then(r=>{const d=r.data||{};S.joinInfo=d;if(!d.ok){S.authMode='in';S.authMsg=d.reason==='expired'?'This invite link has expired. Ask your partner to make a new one.':d.reason==='used'?'This invite has already been used. Sign in instead.':d.reason==='full'?'That household already has two people.':'This invite link isn’t valid. Check the link with your partner.'}if(S.needAuth)render()})},0);
+const joinTok=()=>{try{return localStorage.getItem('joinTok')||''}catch(e){return ''}};
+const dropTok=()=>{try{localStorage.removeItem('joinTok')}catch(e){}};
+const dLong=x=>{const d=new Date(x);return d.getDate()+' '+MN[d.getMonth()].slice(0,3)+' '+d.getFullYear()};
+async function hhInit(u){S.hhErr='';let r=await sb.rpc('household_status');
+ if(r.error){if(r.error.code==='PGRST202'||/household_status/.test(r.error.message||'')){S.hh=null;S.hid=null;return 'old'}throw r.error}
+ let st=r.data||{};const tok=joinTok();
+ if((st.state==='none'||st.state==='waiting')&&(tok||st.invite_for_me)){const a=await sb.rpc('accept_invite',{tok:tok||null});dropTok();if(!a.error)st=a.data;else if(tok)S.hhErr=a.error.message}
+ if(st.state==='none'){const pe=(u.user_metadata||{}).partner_email;if(pe){const c=await sb.rpc('create_household',{partner_email:pe});if(!c.error)st=c.data;else S.hhErr=c.error.message}}
+ S.hh=st;S.hid=st.household_id||null;return st.state==='active'||st.state==='closing'?'ok':'wait'}
+const hhOk=()=>!S.hh||S.hh.state==='active'||S.hh.state==='closing';
+let hhPoll=null;
+function hhWatch(session){clearInterval(hhPoll);hhPoll=setInterval(async()=>{if(!S.uid||hhOk()){clearInterval(hhPoll);return}const r=await sb.rpc('household_status');if(r.error)return;const st=r.data||{};if(st.state==='active'||st.state==='closing'||st.invite_for_me!==(S.hh||{}).invite_for_me||st.token!==(S.hh||{}).token){if(st.state==='active'||st.state==='closing'){clearInterval(hhPoll);startedFor=null;startFor(session)}else{S.hh=st;render()}}},12000)}
+function hhView(){const h=S.hh||{};const card='<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="brand"><img class="logo" src="/logo-mark.png?v=5" alt="" width="34" height="34">DuoPurse</div>';
+ const err=S.hhErr?'<div class="err">'+esc(S.hhErr)+'</div>':'';const so='<button class="btn" data-so style="border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px;color:var(--mut)">Sign out</button>';
+ const inv=h.invite_for_me?'<div class="card" style="padding:16px;display:grid;gap:10px;background:var(--gbg);border:0"><b>You have an invite</b><span style="font-size:14px;color:var(--mut)">Your partner invited you to their household.</span><button class="btn pri" id="hjoin">Join their household</button></div>':'';
+ if(h.state==='none')return card+'<h1 style="margin:0;font-size:28px">Invite your partner</h1><p class="sub" style="margin:0">DuoPurse is for couples. Enter your partner’s email to make your household.</p>'+inv+'<form id="hf" style="display:grid;gap:14px"><div class="fld"><label for="hpe">Your partner’s email</label><input id="hpe" type="email" autocomplete="off"></div>'+err+'<button class="btn pri">Create household</button></form>'+so+'</div>';
+ const link=location.origin+'/#join='+h.token;
+ return card+'<h1 style="margin:0;font-size:28px">Waiting for your partner</h1><p class="sub" style="margin:0">Send this link to <b style="color:var(--ink)">'+esc(h.partner_email||'')+'</b>. Your budget opens once they join.</p>'+inv+
+  (h.expired?'<p class="err" style="margin:0">This link has expired. Make a new link to invite your partner.</p>':'<div class="fld"><label for="hl">Invite link</label><input id="hl" readonly value="'+esc(link)+'"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" class="btn pri" id="hshare">Share link</button><button type="button" class="btn" id="hcopy">Copy link</button></div><p class="sub" style="margin:0" id="hexp">Expires on '+esc(dLong(h.expires_at))+'</p>')+err+
+  '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><button class="btn hlnk" id="hchg" style="border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px;font-size:14px!important;color:var(--g)!important">Change partner’s email</button><button class="btn hlnk" id="hnew" style="border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px;font-size:14px!important;color:var(--mut)!important">Make a new link</button></div>'+so+'</div>'}
+function bindHH(){const h=S.hh||{};const link=location.origin+'/#join='+h.token;
+ const set=r=>{if(r.error){S.hhErr=r.error.message;render();return}S.hhErr='';if(r.data&&(r.data.state==='active'||r.data.state==='closing')){startedFor=null;sb.auth.getSession().then(x=>startFor(x.data.session));return}S.hh=r.data;render()};
+ const f=$('#hf');if(f)f.onsubmit=async e=>{e.preventDefault();const pe=$('#hpe').value.trim();set(await sb.rpc('create_household',{partner_email:pe}))};
+ const j=$('#hjoin');if(j)j.onclick=async()=>set(await sb.rpc('accept_invite',{tok:null}));
+ const sh=$('#hshare');if(sh)sh.onclick=async()=>{const txt='Join me on DuoPurse, our household budget: '+link;try{if(navigator.share){await navigator.share({title:'DuoPurse invite',text:txt,url:link});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(link);sh.textContent='Link copied'}catch(e){$('#hl').select()}};
+ const cp=$('#hcopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);cp.textContent='Copied'}catch(e){$('#hl').select()}};
+ const hn=$('#hnew');if(hn)hn.onclick=async()=>set(await sb.rpc('renew_invite',{partner_email:null}));
+ const hc=$('#hchg');if(hc)hc.onclick=()=>dlg('<h2 id="dt">Change partner’s email</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">Partner’s email</label><input id="v" type="email" value="'+esc(h.partner_email||'')+'"></div><p class="sub" style="margin:0">This makes a new link. The old link stops working.</p><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save</button></div></form>',()=>{
+  $('#f').onsubmit=async e=>{e.preventDefault();const r=await sb.rpc('renew_invite',{partner_email:$('#v').value.trim()});if(r.error){$('#e').textContent=r.error.message;return}close();set(r)}})}
+/* closing */
+function closeHHDlg(){const p=(S.hh||{}).partner_id;const pn=p&&S.names[p]?S.names[p]:'Your partner';
+ dlg('<h2 id="dt">Close household?</h2><p>'+esc(pn)+' will be told straight away. You both have 14 days to download your data. After that, all household data and both accounts are deleted for good.</p><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">Type CLOSE to confirm</label><input id="v" autocomplete="off" autocapitalize="characters"></div><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn hdel" style="background:#E5484D!important;color:#fff!important;border-color:#E5484D!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important">Accept</button></div></form>',()=>{
+ $('#f').onsubmit=async e=>{e.preventDefault();if($('#v').value.trim().toUpperCase()!=='CLOSE'){$('#e').textContent='Type CLOSE to confirm.';return}const r=await sb.rpc('start_closing');if(r.error){$('#e').textContent=r.error.message;return}S.hh=r.data;
+  try{await sb.from('messages').insert({user_id:S.uid,body:'I’ve started closing our household. It closes on '+dLong(S.hh.closing_at)+'. Download your data before then.'})}catch(_){}render();closingPop()}})}
+function closingPop(){const h=S.hh||{};if(h.state!=='closing')return;
+ dlg('<button type="button" class="hb hpx" data-x aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="dt" style="color:var(--red);padding-right:36px">Household closing on '+esc(dLong(h.closing_at))+'</h2><p>Download your data before then. Either of you can cancel.</p><div class="err" id="e"></div><div class="acts"><button class="btn pri" id="hdl">Download data</button><button class="btn" id="hcan">Cancel closing</button></div>',()=>{
+ $('#hdl').onclick=()=>exportDlg();
+ $('#hcan').onclick=async()=>{const r=await sb.rpc('cancel_closing');if(r.error){$('#e').textContent=r.error.message;return}S.hh=r.data;render();close()}})}
+const HWARN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
 let chan=null,startedFor=null;
 async function startFor(session){
-if(!session){try{Object.keys(localStorage).filter(k=>k.startsWith('dpc_')).forEach(k=>localStorage.removeItem(k))}catch(e){}S.uid=null;S.needAuth=true;S.loaded=false;S.meta=null;S.months={};S.contribs={};S.members={};S.shared={};S.owner=null;startedFor=null;if(chan){sb.removeChannel(chan);chan=null}render();return}
+if(!session){try{Object.keys(localStorage).filter(k=>k.startsWith('dpc_')).forEach(k=>localStorage.removeItem(k))}catch(e){}S.uid=null;S.hh=null;S.hid=null;clearInterval(hhPoll);S.needAuth=true;S.loaded=false;S.meta=null;S.months={};S.contribs={};S.members={};S.shared={};S.owner=null;startedFor=null;if(chan){sb.removeChannel(chan);chan=null}render();return}
 if(startedFor===session.user.id)return;startedFor=session.user.id;
 S.needAuth=false;S.uid=session.user.id;S.expWho=S.uid;S.repWho=S.uid;S.loaded=false;S.fatal=null;
 const CK='dpc_'+S.uid;try{localStorage.removeItem(CK)}catch(e){}
 render();
 const u=session.user;const nm=(u.user_metadata&&u.user_metadata.name)||u.email.split('@')[0];
-const allP=Promise.all([loadDocs(),loadContribs(),loadFamily(),loadNames(),loadShared(),loadSpends()]);allP.catch(()=>{});
 const pr=await sb.from('profiles').upsert({id:u.id,display_name:nm},{onConflict:'id',ignoreDuplicates:true});
 if(pr.error&&pr.error.code!=='42501'){startedFor=null;S.fatal='Couldn’t reach the server. Check your connection, then reopen the app. You are still signed in.';render();return}
+{let hs;try{hs=await hhInit(u)}catch(e){console.error(e);startedFor=null;S.fatal='Couldn’t reach the server. Check your connection, then reopen the app. You are still signed in.';render();return}
+ if(hs==='wait'){S.loaded=false;render();hhWatch(session);return}}
+const allP=Promise.all([loadDocs(),loadContribs(),loadFamily(),loadNames(),loadShared(),loadSpends()]);allP.catch(()=>{});
 if(pr.error){S.fatal='This email ('+u.email+') isn’t on the household list, so it can’t use this app. Ask the owner to add it in Supabase, or sign out and use another email.';$('#main').innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+'<button class="btn" data-so>Sign out</button></div>';return}
-try{await allP;S.loaded=true;setTimeout(syncShared,1500);pushInit();chatInit()}catch(e){console.error(e);S.fatal='Your budget could not be loaded. Check your connection and reopen the app.'}
+try{await allP;S.loaded=true;setTimeout(syncShared,1500);pushInit();chatInit();if(S.hh&&S.hh.state==='closing')setTimeout(closingPop,300)}catch(e){console.error(e);S.fatal='Your budget could not be loaded. Check your connection and reopen the app.'}
 render();
 let t={};const later=(k,f)=>{clearTimeout(t[k]);t[k]=setTimeout(async()=>{try{await f();0}catch(e){console.error(e)}render()},300)};
 chan=sb.channel('budget-'+u.id)
@@ -1869,6 +1936,7 @@ chan=sb.channel('budget-'+u.id)
  .on('postgres_changes',{event:'*',schema:'public',table:'family_settings'},()=>later('f',loadFamily))
  .on('postgres_changes',{event:'*',schema:'public',table:'family_spends'},()=>later('u',loadSpends))
  .on('postgres_changes',{event:'*',schema:'public',table:'shared_docs'},()=>later('s',async()=>{await loadShared();await loadNames()}))
+ .on('postgres_changes',{event:'*',schema:'public',table:'households'},()=>later('h',async()=>{if(!S.hh)return;const was=S.hh.state;const r=await sb.rpc('household_status');if(!r.error&&r.data){S.hh=r.data;if(r.data.state==='closing'&&was!=='closing')setTimeout(closingPop,200)}}))
  .subscribe();
 }
 
@@ -1894,13 +1962,13 @@ const REM=()=>(S.meta&&S.meta.reminders)||{};
 const ordn=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
 function remDlg(keep){const st={on:'On',off:'Off',denied:'Blocked in your phone’s settings',install:'Off',unsupported:'Not supported on this device',checking:'Checking…',busy:'Please wait…'}[S.push]||'Off';
  const canT=!['denied','unsupported','checking','busy'].includes(S.push);const k=keep||{day:PD().day,wk:PD().wk,rem:{...REM()}};
- dlg('<h2 id="dt">Reminders</h2><form id="f" style="display:grid;gap:16px"><div class="remsw"><div><b>Notifications on this phone</b><small>'+esc(st)+'</small></div>'+(canT?'<button type="button" class="btn sm'+(S.push==='on'?'':' pri')+'" id="rtog">'+(S.push==='on'?'Turn off':'Turn on')+'</button>':'')+'</div>'+
+ dlg('<h2 id="dt">Reminders</h2><form id="f" style="display:grid;gap:16px"><label class="remsw"><span><b>Notifications on this phone</b>'+(canT?'':'<small>'+esc(st)+'</small>')+'</span>'+(canT?'<input type="checkbox" role="switch" class="tgl" id="rtog"'+(S.push==='on'?' checked':'')+' aria-label="Notifications on this phone">':'')+'</label>'+
  '<div class="fld"><label for="pfp">Payday</label><select id="pfp">'+Array.from({length:31},(_,i)=>i+1).map(d=>'<option value="'+d+'"'+(d===k.day?' selected':'')+'>'+ordn(d)+' of the month</option>').join('')+'</select></div>'+
  '<label class="chk"><input type="checkbox" id="pfw"'+(k.wk?' checked':'')+'> If it falls on a weekend, use the Friday before</label>'+
- '<fieldset class="pfrm"><legend>Which reminders</legend>'+[['payday','On payday'],['due','When an item is due'],['save','Savings not ticked, the day before payday'],['weekly','Weekly check-in on Sundays']].map(([x,l])=>'<label class="chk"><input type="checkbox" data-rem="'+x+'"'+(k.rem[x]!==false?' checked':'')+'> '+l+'</label>').join('')+'</fieldset>'+
+ '<fieldset class="pfrm"><legend>Which reminders</legend>'+[['payday','On payday'],['due','When an item is due'],['save','Savings not ticked, the day before payday'],['weekly','Weekly check-in on Sundays']].map(([x,l])=>'<label class="remrow"><span>'+l+'</span><input type="checkbox" role="switch" class="tgl" data-rem="'+x+'"'+(k.rem[x]!==false?' checked':'')+'></label>').join('')+'</fieldset>'+
  '<div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save</button></div></form>',()=>{
  const grab=()=>{const rm={};document.querySelectorAll('[data-rem]').forEach(x=>rm[x.dataset.rem]=x.checked);return {day:+$('#pfp').value,wk:$('#pfw').checked,rem:rm}};
- const tg=$('#rtog');if(tg)tg.onclick=async()=>{const g=grab();await pushToggle();if(!$('#rtog')&&$('#dt')&&$('#dt').textContent!=='Reminders')return;remDlg(g)};
+ const tg=$('#rtog');if(tg)tg.onchange=async()=>{const g=grab();await pushToggle();if(!$('#rtog')&&$('#dt')&&$('#dt').textContent!=='Reminders')return;remDlg(g)};
  $('#f').onsubmit=e=>{e.preventDefault();const g=grab();const meta=clone(S.meta||{});meta.payday={day:g.day,wk:g.wk};meta.reminders=g.rem;saveMeta(meta);close()}})}
 async function pushToggle(){
  if(S.push==='install'){infoDlg('Add DuoPurse to your Home Screen first','On iPhone, reminders only work in the home-screen app. In Safari, tap Share → Add to Home Screen, open DuoPurse from the new icon, then turn reminders on from the menu.');return}

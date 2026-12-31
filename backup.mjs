@@ -4,7 +4,7 @@ import fs from 'fs';
 const { SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env;
 if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) throw new Error('Missing SUPABASE_URL or SUPABASE_SECRET_KEY secret');
 const sb = createClient(SUPABASE_URL, SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
-const tables = ['user_docs', 'shared_docs', 'contribs', 'family_settings', 'family_spends', 'profiles', 'household_members'];
+const tables = ['user_docs', 'shared_docs', 'contribs', 'family_settings', 'family_spends', 'profiles', 'household_members', 'households', 'household_users', 'invites', 'messages', 'push_subs'];
 const out = { app: 'DuoPurse', taken: new Date().toISOString(), tables: {} };
 for (const t of tables) {
   const r = await sb.from(t).select('*');

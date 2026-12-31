@@ -98,6 +98,9 @@ const joinNames = a => a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' and
 
 const META = {};
 if (MODE === 'payday') {
+  const pr = await sb.rpc('purge_closed_households');
+  if (pr.error) { if (!/purge_closed_households/.test(pr.error.message || '')) console.error('purge failed', pr.error.message); }
+  else if (pr.data) console.log(`Closed households deleted: ${pr.data}.`);
   const must0 = r => { if (r.error) throw r.error; return r.data; };
   const subs0 = must0(await sb.from('push_subs').select('endpoint,user_id,subscription'));
   const raw = must0(await sb.from('user_docs').select('user_id,doc_id,data'));
@@ -141,12 +144,16 @@ const must = r => { if (r.error) throw r.error; return r.data; };
 const subs = must(await sb.from('push_subs').select('endpoint,user_id,subscription'));
 const profiles = must(await sb.from('profiles').select('id,display_name'));
 const contribs = must(await sb.from('contribs').select('user_id,months'));
-const fam = must(await sb.from('family_settings').select('*').eq('id', 1).maybeSingle()) || {};
+const famAll = must(await sb.from('family_settings').select('*'));
+const huR = await sb.from('household_users').select('user_id,household_id'); const hus = huR.error ? null : huR.data;  // null = before households update
+const hhOf = uid => hus ? ((hus.find(x => x.user_id === uid) || {}).household_id || null) : 'one';
+const mates = uid => hus ? hus.filter(x => x.household_id === hhOf(uid)).map(x => x.user_id) : profiles.map(p => p.id);
+const famOf = uid => (hus ? famAll.find(f => f.household_id === hhOf(uid)) : famAll.find(f => f.id === 1)) || {};
 const docs = must(await sb.from('user_docs').select('user_id,doc_id,data').or(`doc_id.like.m_%_${thisM},doc_id.like.m_%_${nextM}`));
 const nameOf = id => ((profiles.find(p => p.id === id) || {}).display_name || '').split(' ')[0];
-const famPlanned = Math.round(contribs.reduce((a, r) => a + Object.values(r.months || {}).reduce((x, v) => x + (+v.planned || 0), 0), 0) * 100) / 100;
+const famPlannedOf = uid => { const m = mates(uid); return Math.round(contribs.filter(r => m.includes(r.user_id)).reduce((a, r) => a + Object.values(r.months || {}).reduce((x, v) => x + (+v.planned || 0), 0), 0) * 100) / 100; };
 
-const users = [...new Set(subs.map(s => s.user_id))].filter(wants);
+const users = [...new Set(subs.map(s => s.user_id))].filter(wants).filter(uid => !hus || mates(uid).length === 2);
 const sent = { ok: 0, gone: 0, failed: 0 };
 for (const [i, uid] of users.entries()) {
   const mine = docs.filter(d => d.user_id === uid);
@@ -155,10 +162,10 @@ for (const [i, uid] of users.entries()) {
   cur.forEach(d => (d.items || []).forEach(it => { items++; if (/tithe/i.test(it.name)) hasTithe = true; if (it.kind === 'joint' || (it.subs || []).some(x => x.kind === 'joint')) hasJoint = true; const subsI = it.subs || []; const paid = subsI.length ? subsI.every(x => x.paid) : it.paid; if (!paid) unpaid++; }));
   const c = {
     name: nameOf(uid) || 'friend',
-    partner: profiles.filter(p => p.id !== uid).map(p => (p.display_name || '').split(' ')[0]).filter(Boolean)[0] || '',
+    partner: profiles.filter(p => p.id !== uid && mates(uid).includes(p.id)).map(p => (p.display_name || '').split(' ')[0]).filter(Boolean)[0] || '',
     hasMonth: cur.length > 0, hasNext: mine.some(d => d.doc_id.endsWith('_' + nextM)),
     salaryMissing: cur.length > 0 && cur.every(d => d.salary == null),
-    unpaid, items, hasTithe, hasJoint, famPlanned, famGoal: fam.goal != null ? +fam.goal : null, famGoalBy: fam.goal_by || null,
+    unpaid, items, hasTithe, hasJoint, famPlanned: famPlannedOf(uid), famGoal: famOf(uid).goal != null ? +famOf(uid).goal : null, famGoalBy: famOf(uid).goal_by || null,
   };
   const msg = MODE === 'payday' ? pickPayday(c, i) : pick(c, i);
   console.log(`user ${i + 1}: "${msg.t}" — ${msg.b}`);
