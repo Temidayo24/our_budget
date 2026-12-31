@@ -403,6 +403,7 @@ html body header.mbar:not(#_) .hb{width:44px;height:44px;margin:0!important;bord
 html body header.mbar:not(#_) .hb svg{width:20px;height:20px}
 html body header.mbar:not(#_) #impb{margin-left:auto!important}
 html body header.mbar:not(#_) #impb[hidden]+.chatb{margin-left:auto!important}
+.bil{max-height:none}
 </style>
 </head>
 <body>
@@ -1106,7 +1107,9 @@ const SKELV={
 const SKEL='<div class="ldw" aria-busy="true" aria-label="Loading your budget"><div class="bwrap ldp"><div class="ldr"><i class="ldb" style="width:120px;height:16px"></i><i class="ldb" style="width:44px;height:16px"></i></div><div class="ldb ldc"></div><div class="ldd"><i class="ldb"></i><i class="ldb"></i><i class="ldb"></i></div></div><div class="lds"><i class="ldb"></i><i class="ldb"></i><i class="ldb"></i></div><div class="ldr"><i class="ldb" style="width:110px;height:18px"></i><i class="ldb" style="width:96px;height:40px"></i></div><div class="ldl"><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:130px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:90px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:150px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:110px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div><div><i class="ldb" style="width:22px;height:22px"></i><i class="ldb" style="flex:1;max-width:80px;height:14px"></i><i class="ldb" style="width:56px;height:14px;margin-left:auto"></i></div></div></div>';
 const mk=t=>S.hideSal?(csym()+' ****'):t;const sv=v=>S.hideSal?(csym()+' ****'):esc(eur(v));
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='bil')S._bilTop=e.target.scrollTop},true);
-function render(){{const t=S._bilTop||0;requestAnimationFrame(()=>{const k=S.view+'|'+S.owner+'|'+S.bid+'|'+S.month;if(S._bilK!==k){S._bilK=k;S._bilTop=0;return}const n=document.getElementById('bil');if(n&&t)n.scrollTop=t})}if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('hideSal')==='1'}catch(e){S.hideSal=false}}PIE=PIE_SK[document.documentElement.dataset.skin||'arcade']||PIE_DUO;
+function sizeBil(){const n=document.getElementById('bil');if(!n)return;const rows=[...n.children].filter(x=>x.classList.contains('it'));if(rows.length>15){const r=rows[15];n.style.maxHeight=(r.offsetTop-n.firstElementChild.offsetTop)+'px'}else n.style.maxHeight='none'}
+addEventListener('resize',()=>sizeBil());
+function render(){{const t=S._bilTop||0;requestAnimationFrame(()=>{sizeBil();const k=S.view+'|'+S.owner+'|'+S.bid+'|'+S.month;if(S._bilK!==k){S._bilK=k;S._bilTop=0;return}const n=document.getElementById('bil');if(n&&t)n.scrollTop=t})}if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('hideSal')==='1'}catch(e){S.hideSal=false}}PIE=PIE_SK[document.documentElement.dataset.skin||'arcade']||PIE_DUO;
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
 const others=Object.keys({...S.members,...S.contribs,...S.shared}).filter(i=>i!==S.uid);
 $('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(nameOf).join(', ')):'Just you so far. Your husband appears here once he signs up.');
@@ -1151,7 +1154,7 @@ h+='<div class="bdots" aria-hidden="true">'+all.concat([0]).map((_,k)=>'<i class
 if(S.bnew)return h+'<div class="card empty bnewe"><p>You can create a new budget for anything you want to plan separately, like a trip, a project or the house.</p><button class="btn pri" id="nb2">+ Create new budget</button></div>';
 if(!S.month)return h+'<div class="card empty">'+(R?'No months in this budget yet.':'Add a month to start this budget.')+'</div>';
 const d=curDoc(),s=sums(d),sal=d.salary;
-h+='<div class="stats"><div class="card"><span class="lbl">Paid</span><b class="num">'+mk(esc(eur(s.paid)))+'</b></div><div class="card"><span class="lbl">Left to pay</span><b class="num" style="color:var(--red)">'+mk(esc(eur(Math.max(0,Math.round((s.total-s.paidPlan)*100)/100))))+'</b></div><div class="card sv-stat"><span class="lbl">'+('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11.5C5 8.5 8.1 6.5 12 6.5c3.1 0 5.6 1.3 6.6 3.3H20v4h-1.6a6 6 0 0 1-1.9 2.3V19h-2.6v-1.6a9 9 0 0 1-3.8 0V19H7.5v-2.6A5.6 5.6 0 0 1 5 11.5z"/><path d="M10 9.3h3"/><path d="M5 11.2c-1.3 0-2-.7-2-1.7"/><circle cx="15.6" cy="11" r=".7" fill="currentColor" stroke="none"/></svg>')+'Saved</span><b class="num" style="color:var(--g)">'+mk(esc(eur(Math.round((R?savPaidSplit(d).joint:savPaid(d))*100)/100)))+'</b></div></div>';
+h+='<div class="stats"><div class="card"><span class="lbl">Paid</span><b class="num">'+mk(esc(eur(s.paid)))+'</b></div><div class="card"><span class="lbl">Left to pay</span><b class="num" style="color:var(--red)">'+mk(esc(eur(Math.max(0,Math.round((s.total-s.paidPlan)*100)/100))))+'</b></div><div class="card sv-stat"><span class="lbl">'+('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="5.5"/><path d="M9 8l-1-3 3 2"/><path d="M19 12h2"/><path d="M9 18v2M15 18v2"/></svg>')+'Saved</span><b class="num" style="color:var(--g)">'+mk(esc(eur(Math.round((R?savPaidSplit(d).joint:savPaid(d))*100)/100)))+'</b></div></div>';
 if(R)S.reorder=false;
 {const over=[];(d.items||[]).forEach(it=>{const subs=it.subs||[];if(subs.length){const g=overBy(it);if(g)over.push([it.name,g,true]);else subs.forEach(x=>{const o=overBy(x);if(o)over.push([it.name+' · '+x.name,o])})}else{const o=overBy(it);if(o)over.push([it.name,o])}});
  const sal=d.salary,tot=sums(d).total,salOver=sal!=null&&tot>sal?Math.round((tot-sal)*100)/100:0;
@@ -1313,12 +1316,12 @@ const pg=S.meta.personalGoal;
 const pct=(a,g)=>g?Math.min(100,Math.round(a/g*100)):0;
 const fr=S.svFront||'fam';
 let h='<div class="top"><div><h1>Savings</h1></div></div><div class="sv svstack">';
-h+='<section class="pot fam '+(fr==='fam'?'svf':'svb')+(S.fxOpen?' pxo':' pxc')+'" data-svk="fam"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11.5C5 8.5 8.1 6.5 12 6.5c3.1 0 5.6 1.3 6.6 3.3H20v4h-1.6a6 6 0 0 1-1.9 2.3V19h-2.6v-1.6a9 9 0 0 1-3.8 0V19H7.5v-2.6A5.6 5.6 0 0 1 5 11.5z"/><path d="M10 9.3h3"/><path d="M5 11.2c-1.3 0-2-.7-2-1.7"/><circle cx="15.6" cy="11" r=".7" fill="currentColor" stroke="none"/></svg>Family savings</h2></div><span class="tag tj">Shared</span></div>';
+h+='<section class="pot fam '+(fr==='fam'?'svf':'svb')+(S.fxOpen?' pxo':' pxc')+'" data-svk="fam"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="5.5"/><path d="M9 8l-1-3 3 2"/><path d="M19 12h2"/><path d="M9 18v2M15 18v2"/></svg>Family savings</h2></div><span class="tag tj">Shared</span></div>';
 const fW=Math.round((S.spends||[]).reduce((a,x)=>a+(+x.amount||0),0)*100)/100,fAv=Math.round((fPaid-fW)*100)/100;
 h+=potFigures(fAv,fPaid,fW,fPlan)+'<div class="pact"><button class="btn sm" id="fwd">Withdraw</button><button class="btn sm ghost" id="fhist">History</button></div>';
 h+=targetBlock('family',Math.max(0,fAv));
 h+='<button class="pxbtn" id="fdet" aria-expanded="'+(S.fxOpen?'true':'false')+'">'+(S.fxOpen?'Hide details':'See details')+'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></section>';
-h+='<section class="pot card '+(fr==='pers'?'svf':'svb')+(S.pxOpen?' pxo':' pxc')+'" data-svk="pers"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11.5C5 8.5 8.1 6.5 12 6.5c3.1 0 5.6 1.3 6.6 3.3H20v4h-1.6a6 6 0 0 1-1.9 2.3V19h-2.6v-1.6a9 9 0 0 1-3.8 0V19H7.5v-2.6A5.6 5.6 0 0 1 5 11.5z"/><path d="M10 9.3h3"/><path d="M5 11.2c-1.3 0-2-.7-2-1.7"/><circle cx="15.6" cy="11" r=".7" fill="currentColor" stroke="none"/></svg>Personal savings</h2></div><span class="tag tp">Only you</span></div>';
+h+='<section class="pot card '+(fr==='pers'?'svf':'svb')+(S.pxOpen?' pxo':' pxc')+'" data-svk="pers"><div class="lh"><div><h2 class="svh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="5.5"/><path d="M9 8l-1-3 3 2"/><path d="M19 12h2"/><path d="M9 18v2M15 18v2"/></svg>Personal savings</h2></div><span class="tag tp">Only you</span></div>';
 const pW=Math.round(((S.meta.withdrawals)||[]).reduce((a,x)=>a+(+x.amount||0),0)*100)/100,pAv=Math.round((pPaid-pW)*100)/100;
 h+=potFigures(pAv,pPaid,pW,pPlan)+'<div class="pact"><button class="btn sm" id="pwd">Withdraw</button><button class="btn sm ghost" id="phist">History</button></div>';
 h+=targetBlock('personal',Math.max(0,pAv))+'<button class="pxbtn" id="pdet" aria-expanded="'+(S.pxOpen?'true':'false')+'">'+(S.pxOpen?'Hide details':'See details')+'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></section></div><div class="svhint">Tap the card behind to switch</div>';
@@ -1995,33 +1998,43 @@ const b64u=str=>{const p='='.repeat((4-str.length%4)%4);const raw=atob((str+p).r
 const PD=()=>{const p=(S.meta&&S.meta.payday)||{};return {day:+p.day||25,wk:p.wk!==false}};
 const REM=()=>(S.meta&&S.meta.reminders)||{};
 const ordn=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
-/* DuoPurse statement reader: turns pdf.js text into transactions (Revolut, PT or EN) */
+/* DuoPurse statement reader: turns pdf.js text rows into transactions (Revolut: PT statement, EN statement, EN custom/consolidated statement) */
 function stmtParse(pages){
  const MON={jan:1,feb:2,fev:2,mar:3,apr:4,abr:4,may:5,mai:5,jun:6,jul:7,aug:8,ago:8,sep:9,set:9,oct:10,out:10,nov:11,dec:12,dez:12};
- const dt=s=>{let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
-  m=s.match(/^(\d{1,2}) ([A-Za-z]{3})[a-z]* (\d{4})$/);if(m&&MON[m[2].toLowerCase()])return m[3]+'-'+String(MON[m[2].toLowerCase()]).padStart(2,'0')+'-'+m[1].padStart(2,'0');return null};
- const money=s=>{s=s.replace(/[€\s\u00a0\u202f]/g,'');if(!/^-?[\d.,]+$/.test(s))return null;if(/,\d{2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');const n=parseFloat(s);return isFinite(n)?Math.round(Math.abs(n)*100)/100:null};
+ const p2=n=>String(n).padStart(2,'0');
+ const dt=s=>{s=(s||'').trim();let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return m[3]+'-'+p2(m[2])+'-'+p2(m[1]);
+  m=s.match(/^(\d{1,2}) ([A-Za-z]{3})[a-z]*\.? (\d{4})$/);if(m&&MON[m[2].toLowerCase()])return m[3]+'-'+p2(MON[m[2].toLowerCase()])+'-'+p2(m[1]);
+  m=s.match(/^([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4})$/);if(m&&MON[m[1].toLowerCase()])return m[3]+'-'+p2(MON[m[1].toLowerCase()])+'-'+p2(m[2]);return null};
+ const money=s=>{s=s.replace(/[€\s\u00a0\u202f]/g,'');const neg=/^[-−]/.test(s);s=s.replace(/^[-−+]/,'');if(!/^[\d.,]+$/.test(s))return null;if(/,\d{2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');const n=parseFloat(s);return isFinite(n)?{v:Math.round(n*100)/100,neg}:null};
  const isMoney=s=>/€/.test(s)&&money(s)!=null;
- let holder='',outX=null,inX=null,balX=null,descX=null,section='acct',cur=null;const tx=[];
+ let holder='',outX=null,inX=null,descX=null,catX=null,section='acct',cur=null,stop=false;const tx=[];
  const flush=()=>{if(cur&&cur.amt!=null)tx.push(cur);cur=null};
  pages.forEach((rows,pi)=>rows.forEach(r=>{
+  if(stop||!r.length)return;
   const txt=r.map(c=>c[1]).join(' ').trim();
-  if(pi===0&&!holder&&/^[A-ZÀ-Ý' -]{6,}$/.test(txt)&&!/REVOLUT|EXTRATO|IBAN/.test(txt))holder=txt;
-  const o=r.find(c=>/^(Dinheiro retirado|Money out)$/i.test(c[1])),n=r.find(c=>/^(Dinheiro recebido|Money in)$/i.test(c[1]));
-  if(o&&n){outX=o[0];inX=n[0];const d=r.find(c=>/^(Descrição|Description)$/i.test(c[1]));if(d)descX=d[0];return}
+  if(pi===0&&!holder&&/^[A-ZÀ-Ý' -]{6,}$/.test(txt)&&!/REVOLUT|EXTRATO|IBAN|STATEMENT/.test(txt))holder=txt;
+  if(/^(Savings Accounts Transaction|Investment Services Transaction|Transações de Contas Poupança)/i.test(txt)){flush();outX=inX=descX=catX=null;return}
+  const f=re=>r.find(c=>re.test(c[1].trim()));
+  const o=f(/^(Dinheiro retirado|Money out)$/i),n=f(/^(Dinheiro recebido|Money in)$/i),d=f(/^(Descrição|Description)$/i),k=f(/^(Categoria|Category)$/i);
+  if(o||n||d||k){if(o)outX=o[0];if(n)inX=n[0];if(n&&!o)outX=null;if(d)descX=d[0];if(k)catX=k[0];return}
   if(/^(Transações de Cofres|Transactions? (in|from) (Pockets|Vaults|Savings))/i.test(txt)){flush();section='vault';return}
   if(/^(Operações da conta|Account transactions)/i.test(txt)){flush();section='acct';return}
   if(/^(Resumo do saldo|Balance summary)/i.test(txt))return;
-  if(outX==null)return;
+  if(inX==null||descX==null)return;
+  const single=outX==null; // one signed "Money in/out" column
+  const right=Math.min(catX!=null?catX:1e9,single?inX:outX)-10;
   const d0=dt(r[0][1]);
   if(d0&&r[0][0]<descX-20){flush();
-   const ams=r.filter(c=>isMoney(c[1]));let amt=null,dir=null;
-   ams.forEach(c=>{const dO=Math.abs(c[0]-outX),dI=Math.abs(c[0]-inX);if(Math.min(dO,dI)<40&&amt==null){amt=money(c[1]);dir=dO<dI?'out':'in'}});
-   const desc=r.filter(c=>c[0]>=descX-4&&c[0]<outX-20&&!isMoney(c[1])).map(c=>c[1]).join(' ');
-   cur={date:d0,desc,amt,dir,section,to:'',from:'',ref:''};return}
+   let amt=null,dir=null;
+   if(single){const c=r.find(c=>isMoney(c[1])&&Math.abs(c[0]-inX)<30);if(c){const m=money(c[1]);amt=m.v;dir=m.neg?'out':'in'}}
+   else r.filter(c=>isMoney(c[1])).forEach(c=>{const dO=Math.abs(c[0]-outX),dI=Math.abs(c[0]-inX);if(Math.min(dO,dI)<40&&amt==null){amt=money(c[1]).v;dir=dO<dI?'out':'in'}});
+   const desc=r.filter(c=>c[0]>=descX-4&&c[0]<right&&!isMoney(c[1])).map(c=>c[1]).join(' ');
+   const cat=catX!=null?r.filter(c=>Math.abs(c[0]-catX)<20).map(c=>c[1]).join(' '):'';
+   cur={date:d0,desc,amt,dir,section,cat,to:'',from:'',ref:''};return}
   if(!cur)return;
-  if(r[0][0]<descX-20)return; // footer etc.
-  const t=r.filter(c=>c[0]<outX-20).map(c=>c[1]).join(' ');
+  if(r[0][0]<descX-20){flush();return}
+  if(r.some(c=>c[0]>=right))return; // page headers and other columns
+  const t=r.map(c=>c[1]).join(' ');
   let m;
   if((m=t.match(/^(Para|To):\s*(.*)$/i))){cur.to=m[2];cur.lk='to'}
   else if((m=t.match(/^(De|From):\s*(.*)$/i))){cur.from=m[2];cur.lk='from'}
@@ -2031,7 +2044,7 @@ function stmtParse(pages){
   else if(cur.lk==='to'||cur.lk==='from'||cur.lk==='ref')cur[cur.lk]+=' '+t;
  }));flush();
  tx.forEach(t=>{t.desc=t.desc.replace(/\s+/g,' ').trim();delete t.lk});
- return {holder,tx,bank:outX!=null?'revolut':null}}
+ return {holder,tx,bank:tx.length?'revolut':null}}
 
 /* ---------- import a bank statement: chat-style, current pay cycle only ---------- */
 let pdfjsP=null;const loadPdfjs=()=>pdfjsP||(pdfjsP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='/pdf.min.js';sc.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='/pdf.worker.min.js';res(window.pdfjsLib)}catch(e){rej(e)}};sc.onerror=()=>{pdfjsP=null;rej(new Error('pdfjs'))};document.head.appendChild(sc)}));
@@ -2046,21 +2059,21 @@ function payCycle(m){const a=payDate(m);const n=new Date(payDate(nextM(m))+'T12:
 const dLbl=d=>{const [y,m,x]=d.split('-');return +x+' '+MN[+m-1].slice(0,3)};
 const titleC=t=>t===t.toUpperCase()?t.toLowerCase().replace(/(^|[\s'-])\S/g,c=>c.toUpperCase()):t;
 function impName(t){let n=t.desc,m;
- if((m=n.match(/^Transferência imediata (?:SEPA\+ |intrabancária )?(?:para|de) (.+)$/i))||(m=n.match(/^Transfer (?:to|from) (.+)$/i)))n=m[1];
+ if((m=n.match(/^Transferência imediata (?:SEPA\+ |intrabancária )?(?:para|de) (.+)$/i))||(m=n.match(/^Transfer (?:to|from) (.+)$/i))||(m=n.match(/^(?:Intrabank |SEPA\+ )?instant transfer (?:to|from) (.+)$/i))||(m=n.match(/^Payment from (.+)$/i)))n=m[1];
  else if((m=n.match(/^Levantamento de numerário em (.+)$/i))||(m=n.match(/^Cash withdrawal at (.+)$/i)))n='Cash at '+m[1];
  return titleC(n.trim()).slice(0,60)}
 const impKey=n=>n.toLowerCase().replace(/[^a-zà-ÿ ]/g,' ').replace(/\s+/g,' ').trim();
 const impWords=t=>(t||'').toLowerCase().split(/[^a-zà-ÿ]+/).filter(w=>w.length>=3);
 function impPlan(st,doc){const [c0,c1]=payCycle(doc.month);const norm=x=>impKey(x||'');
  const holder=norm(st.holder);
- const isMe=t=>holder&&(norm(t.desc).includes(holder)||norm(t.from).includes(holder)||norm(t.to).includes(holder));
- const partnerOf=t=>/^(Transferência|Transfer)\b/i.test(t.desc);
+ const hw=holder.split(' ').filter(w=>w.length>1);const isMe=t=>{if(!hw.length)return false;const ws=norm(t.desc+' '+t.from+' '+t.to).split(' ');return ws.includes(hw[0])&&ws.includes(hw[hw.length-1])};
+ const partnerOf=t=>/^(Transferência|Transfer)\b|\binstant transfer (to|from)\b/i.test(t.desc);
  const out={cycle:[c0,c1],outside:0,own:0,matched:[],ask:[],inPartner:[],inOther:0};
  const skip=new Set((S.meta.impSkip||[]));const done=new Set();
  const leaves=[];(doc.items||[]).forEach(it=>{if(isCat(it))(it.subs||[]).forEach(x=>leaves.push(x));else leaves.push(it)});
  leaves.forEach(l=>(l.imp||[]).forEach(f=>done.add(f)));const used=new Set();
  let tx=st.tx.filter(t=>{if(t.date<c0||t.date>c1){out.outside++;return false}return true});
- tx=tx.filter(t=>{if(/subconta|^(to|from) (pocket|vault)/i.test(t.desc)||isMe(t)){out.own++;return false}return true});
+ tx=tx.filter(t=>{if(/subconta|^(to|from) (pocket|vault)|^to pocket\b|^pocket withdrawal\b|^(from|to) [A-Z]{3} boosted account|^(from|to) savings\b/i.test(t.desc)||isMe(t)){out.own++;return false}return true});
  // refunds cancel the matching charge
  tx.filter(t=>t.dir==='in'&&!partnerOf(t)).forEach(r=>{const c=tx.find(t=>t.dir==='out'&&!t.gone&&t.amt===r.amt&&impKey(t.desc)===impKey(r.desc));if(c){c.gone=true;r.gone=true}});
  tx=tx.filter(t=>!t.gone);
@@ -2081,18 +2094,18 @@ function impOpen(){const mine=(S.meta&&S.meta.budgets)||[];if(!mine.length)retur
  document.body.appendChild(w);document.body.classList.add('noscroll');
  const L=$('#iml'),A=$('#ima');const added=[];let nSkip=0;
  const say=(h,me)=>{const d=document.createElement('div');d.className='chm '+(me?'me':'them');d.innerHTML='<div class="chx">'+h+'</div>';L.appendChild(d);L.scrollTop=L.scrollHeight};
- const acts=(list)=>{A.innerHTML=list.map((x,i)=>'<button type="button" class="imb'+(x[2]?' '+x[2]:'')+'" data-i="'+i+'">'+esc(x[0])+'</button>').join('');A.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=list[+b.dataset.i];A.innerHTML='';if(x[3]!==false)say(esc(x[0]),true);x[1]()});L.scrollTop=L.scrollHeight};
+ const acts=(list)=>{A.innerHTML=list.map((x,i)=>'<button type="button" class="imb'+(x[2]?' '+x[2]:'')+'" data-i="'+i+'">'+esc(x[0])+'</button>').join('');A.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=list[+b.dataset.i];if(!x[4])A.innerHTML='';if(x[3]!==false)say(esc(x[0]),true);x[1]()});L.scrollTop=L.scrollHeight};
  const close=()=>{w.remove();document.body.classList.remove('noscroll')};
  $('#imx').onclick=close;w.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  if(!S.months[key]){say('Set up the '+esc(mLabel(m))+' budget for '+esc(bn)+' first, then you can import a statement into it.');acts([['Close',close,'pri',false]]);return}
  const [c0,c1]=payCycle(m);
  say('Hi! Choose your bank statement (PDF) and I’ll look for spending that isn’t in your budget yet.');
  say('I’ll only check your <b>'+esc(mLabel(m))+'</b> pay cycle: <b>'+dLbl(c0)+' to '+dLbl(c1)+'</b>. The statement is read on this phone and isn’t saved.');
- const pick=()=>acts([['Choose statement',()=>$('#imf').click(),'pri',false]]);pick();
- $('#imf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;say('📄 '+esc(f.name),true);say('Reading your statement…');
+ const pick=()=>acts([['Choose statement',()=>$('#imf').click(),'pri',false,true]]);pick();
+ $('#imf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;A.innerHTML='';say('📄 '+esc(f.name),true);say('Reading your statement…');
   let st;try{st=stmtParse(await pdfRows(new Uint8Array(await f.arrayBuffer())))}catch(err){console.error(err);st=null}
   L.lastChild.remove();
-  if(!st||!st.bank||!st.tx.length){say('I couldn’t read that file. For now I can read Revolut PDF statements. In the Revolut app go to Accounts, then Statement, and choose PDF.');pick();return}
+  if(!st||!st.bank||!st.tx.length){say('I couldn’t read that file. For now I can read Revolut PDF statements: the normal account statement or a custom statement, in English or Portuguese.');pick();return}
   const plan=impPlan(st,S.months[key]);const inC=st.tx.length-plan.outside;
   if(!inC){const ds=st.tx.map(t=>t.date).sort();say('This statement covers <b>'+dLbl(ds[0])+' to '+dLbl(ds[ds.length-1])+'</b>, which is outside the '+dLbl(c0)+' to '+dLbl(c1)+' pay cycle. Try a statement that includes those dates.');pick();return}
   const bits=[];if(plan.matched.length)bits.push(plan.matched.length+' already in your budget');if(plan.own)bits.push(plan.own+' moves between your own accounts and vaults');if(plan.outside)bits.push(plan.outside+' outside this pay cycle');
