@@ -1109,6 +1109,12 @@ html body .goal.gc-personal .gpct{color:var(--sv)!important}
 html body .goal.gc-personal .bar{background:color-mix(in srgb,var(--sv) 15%,transparent)!important}
 html body .goal.gc-personal .bar i{background:var(--sv)!important}
 html body .goal.gc-personal{border-color:color-mix(in srgb,var(--sv) 25%,var(--gline))!important}
+html body .bwrap .bgrt{height:34px!important;min-height:34px!important}
+html body .bgmn{font-size:15px!important;font-weight:600!important;padding:0 2px!important}
+html body .bgm{gap:0!important;margin-left:-6px}
+html body .bgm .bca{width:26px!important;height:26px!important}
+html body .bgm .bca svg{width:16px;height:16px}
+html body .bgadd{font-size:14px!important;height:28px!important}
 </style>
 <div id="dlg"></div>
 
@@ -1258,7 +1264,7 @@ const card=(b,k)=>{const act=!S.bnew&&b.o===own()&&b.id===S.bid;const ro2=b.o!==
 const ai=S.bnew?all.length:Math.max(0,all.findIndex(b=>b.o===own()&&b.id===S.bid));
 ;const hr=new Date().getHours(),gr=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+((S.names[S.uid]||'').trim()?', '+String(S.names[S.uid]).trim().split(' ')[0]:'');const curB=S.bnew?null:all[ai];
 const mLong=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
-let h='<div class="bwrap"><div class="bgrt"><div class="bgm">'+(S.bnew||!curB?'<span class="bgmn">New budget</span>':!S.month?'<span class="bgmn">No months yet</span>':'<button class="bca" data-mn="b" data-dir="-1" aria-label="Previous month"'+(mi<=0?' disabled':'')+'>'+CL+'</button><button class="bgmn" data-mp="b" aria-label="Choose month">'+esc(mLong(S.month))+'</button><button class="bca" data-mn="b" data-dir="1" aria-label="Next month"'+(mi<0||mi>=ms.length-1?' disabled':'')+'>'+CR+'</button>')+'</div>'+(curB&&!S.bnew&&curB.o===S.uid?'<button type="button" class="bgadd" id="nm">+ Month</button>':'')+'</div>';
+let h='<div class="bwrap"><div class="bgrt"><div class="bgm">'+(S.bnew||!curB?'<span class="bgmn">New budget</span>':!S.month?'<span class="bgmn">No months yet</span>':'<button class="bca" data-mn="b" data-dir="-1" aria-label="Previous month"'+(mi<=0?' disabled':'')+'>'+CL+'</button><button class="bgmn" data-mp="b" aria-label="Choose month, '+esc(mLong(S.month))+'">'+esc(MN[+S.month.slice(5)-1].slice(0,3)+' '+S.month.slice(0,4))+'</button><button class="bca" data-mn="b" data-dir="1" aria-label="Next month"'+(mi<0||mi>=ms.length-1?' disabled':'')+'>'+CR+'</button>')+'</div>'+(curB&&!S.bnew&&curB.o===S.uid?'<button type="button" class="bgadd" id="nm">+ Month</button>':'')+'</div>';
 h+='<div class="bcar" id="bcar" data-ai="'+ai+'">'+all.map(card).join('')+'<button type="button" class="bcard bnewc'+(S.bnew?' on':'')+'" data-bk="'+all.length+'" id="nb"><span class="bnp">+</span><span>Create new budget</span></button></div>';
 h+='<div class="bdots" aria-hidden="true">'+all.concat([0]).map((_,k)=>'<i class="'+(k===ai?'on':'')+'"></i>').join('')+'</div></div>';
 if(S.bnew)return h+'<div class="card empty bnewe"><p>You can create a new budget for anything you want to plan separately, like a trip, a project or the house.</p><button class="btn pri" id="nb2">+ Create new budget</button></div>';
