@@ -449,6 +449,9 @@ html body .it.done .nm span{text-decoration:none!important;color:var(--ink)!impo
 .goal.gcard .gm{display:flex;justify-content:space-between;gap:8px;font-size:13px;white-space:nowrap}.goal.gcard .gm2{font-size:12px;color:var(--mut)}
 .gpk{grid-template-columns:1fr!important}.gpki{justify-self:start}.gpka{grid-column:1!important}
 .gvh .gplus{width:44px!important;height:44px!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center}
+html body #main{padding-bottom:calc(68px + 116px + env(safe-area-inset-bottom))!important}
+.qfab{transition:transform .25s ease,opacity .25s ease}.qfab.qhide{transform:translateY(24px) scale(.85);opacity:0;pointer-events:none}
+html body header.mbar:not(#_)::before{inset:0 0 -26px 0!important;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 97%,transparent) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 62%,transparent 100%)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
 </style>
 </head>
 <body>
@@ -1155,6 +1158,7 @@ document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='bil')S._bilTo
 function sizeBil(){}
 addEventListener('resize',()=>sizeBil());
 document.addEventListener('click',e=>{if(e.target.closest('[data-eimp]')){impOpen(S.expMonth);return}if(e.target.closest('[data-pbx]')){S.paidOpen=!S.paidOpen;render()}});
+{let ly=0,tm=null;addEventListener('scroll',()=>{const f=document.getElementById('qadd');if(!f)return;const y=scrollY;if(y>ly+4&&y>80)f.classList.add('qhide');else if(y<ly-4)f.classList.remove('qhide');ly=y;clearTimeout(tm);tm=setTimeout(()=>f.classList.remove('qhide'),900)},{passive:true})}
 function render(){{const t=S._bilTop||0;requestAnimationFrame(()=>{sizeBil();const k=S.view+'|'+S.owner+'|'+S.bid+'|'+S.month;if(S._bilK!==k){S._bilK=k;S._bilTop=0;return}const n=document.getElementById('bil');if(n&&t)n.scrollTop=t})}if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('hideSal')==='1'}catch(e){S.hideSal=false}}PIE=PIE_SK[document.documentElement.dataset.skin||'arcade']||PIE_DUO;
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
 const others=Object.keys({...S.members,...S.contribs,...S.shared}).filter(i=>i!==S.uid);
