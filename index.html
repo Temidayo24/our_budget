@@ -1285,7 +1285,7 @@ if(S.reorder){items.forEach(it=>{const subs=it.subs||[];h+=row(it,null,'',isCat(
 const sPaid=(c,x)=>!!(x.paid||c.paid);const allPaid=it=>isCat(it)&&(it.subs||[]).length?(it.paid||(it.subs||[]).every(x=>x.paid)):!!it.paid;
 let ph='',pn=0,un=0;
 items.forEach(it=>{const subs=it.subs||[];
- if(allPaid(it)){pn++;ph+=row(it,null,'',isCat(it),R,items);if(isCat(it)&&S.open[it.id])subs.forEach(sb=>ph+=row(sb,it,'',false,R,subs));return}
+ if(allPaid(it)){pn+=isCat(it)&&subs.length?subs.length:1;ph+=row(it,null,'',isCat(it),R,items);if(isCat(it)&&S.open[it.id])subs.forEach(sb=>ph+=row(sb,it,'',false,R,subs));return}
  un++;h+=row(it,null,'',isCat(it),R,items);
  const unp=subs.filter(x=>!sPaid(it,x)),pd=subs.filter(x=>sPaid(it,x));
  if(!isCat(it)||S.open[it.id])unp.forEach(sb=>h+=row(sb,it,'',false,R,subs));
