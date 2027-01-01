@@ -1147,6 +1147,8 @@ html body .bgadd{font-size:14px!important;height:28px!important}
 html.obmode header.mbar,html.obmode nav.tabs,html.obmode #qadd,html.obmode .qfab,html.obmode aside.side{display:none!important}
 html.obmode .obw{width:100%;min-height:100dvh;padding-top:calc(env(safe-area-inset-top) + 12px)}
 .obw .btn.pri{width:100%}.obcard{width:100%;box-sizing:border-box}.obcs>span{display:flex;flex-direction:column;gap:2px}
+html:not([data-skin]) h1,html:not([data-skin])[data-theme=light] h1{text-shadow:0 0 6px #FF2BD61a!important}
+html body .rhd{justify-content:flex-start!important;gap:8px!important}html body .rhd>div:first-child{flex:1 1 auto;min-width:0}html body .rhd .rwho{margin:0!important}
 </style>
 <div id="dlg"></div>
 
@@ -1407,7 +1409,7 @@ if(!months.includes(S.expMonth)){const t=today();S.expMonth=months.includes(t)?t
 if(S.expWho!=='all'&&!owners.includes(S.expWho))S.expWho='all';
 const active=!!(S.expCat||S.expFrom||S.expTo||S.expWho!=='all');
 const tab=S.expTab||'hist';
-let h='<div class="top"><div class="lh"><h1>Expenses</h1>'+((S.meta.budgets||[]).length?'<button type="button" class="eimp" data-eimp aria-label="Import statement" title="Import statement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3 3 3-3"/></svg></button>':'')+'</div>';
+let h='<div class="top"><div class="lh"><div><h1>Expenses</h1><p class="gvs">Everything you’ve paid, month by month.</p></div>'+((S.meta.budgets||[]).length?'<button type="button" class="eimp" data-eimp aria-label="Import statement" title="Import statement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3 3 3-3"/></svg></button>':'')+'</div>';
 if(!months.length)return h+'</div><div class="card empty">Nothing paid yet. Tick items as paid in the Budget section and they appear here. Savings are not counted as expenses.</div>';
 h+='</div>';
 const me=S.expWho===S.uid,mo=!S.expFrom&&!S.expQ;
@@ -1471,7 +1473,7 @@ pPlan=Math.round(pPlan*100)/100;pPaid=Math.round(pPaid*100)/100;
 const pg=S.meta.personalGoal;
 const pct=(a,g)=>g?Math.min(100,Math.round(a/g*100)):0;
 const fr=S.svFront||'fam';
-let h='<div class="top"><div><h1>Savings</h1></div></div><div class="sv svstack">';
+let h='<div class="top"><div><h1>Savings</h1><p class="gvs">See what you’ve saved together and on your own.</p></div></div><div class="sv svstack">';
 h+='<section class="pot fam '+(fr==='fam'?'svf':'svb')+(S.fxOpen?' pxo':' pxc')+'" data-svk="fam"><div class="lh"><div><h2 class="svh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 15c2.8 0 5 1.6 5.6 4.5"/></svg>Family savings</h2></div><span class="tag tj">Shared</span></div>';
 const fW=Math.round((S.spends||[]).reduce((a,x)=>a+(+x.amount||0),0)*100)/100,fAv=Math.round((fPaid-fW)*100)/100;
 h+=potFigures(fAv,fPaid,fW,fPlan)+'<div class="pact"><button class="btn sm" id="fwd">Withdraw</button><button class="btn sm ghost" id="fhist">History</button></div>';
@@ -1590,7 +1592,7 @@ const FILI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="
 function reportsView(){
  if(S.repWho!=='all'&&S.repWho!==S.uid)S.repWho=S.uid;const D=repData();const {owners,sel,rows,periods}=D;
  const wl=repWhoLbl(owners);const subLine=repPerShort()+(wl?' · '+wl:'');
- if(!D.all.length)return '<div class="top"><h1>Reports</h1></div><div class="card empty">No expenses yet. Tick items as paid in the Budget section and they appear here.</div>';
+ if(!D.all.length)return '<div class="top"><div><h1>Reports</h1><p class="gvs">See where your money goes.</p></div></div><div class="card empty">No expenses yet. Tick items as paid in the Budget section and they appear here.</div>';
  const cats=catGroups(rows);const tot=r2(cats.reduce((a,c)=>a+c.amt,0));
  const bva=S.repMode!=='dates'?bvaData(sel,S.repMode,S.repYear):null;
  const yr=S.repMode==='dates'?(S.repD1||today()).slice(0,4):S.repYear.slice(0,4);
@@ -1616,7 +1618,7 @@ function reportsView(){
  S.repSub=null;
  /* main screen */
   const FIL=FILI;const _unused='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="15" cy="6" r="2.2" fill="var(--card)"/><circle cx="9" cy="12" r="2.2" fill="var(--card)"/><circle cx="14" cy="18" r="2.2" fill="var(--card)"/></svg>';
- let h='<div class="top rtopw"><div class="lh rhd"><h1>Reports</h1>'+(owners.length>1?'<div class="rwho rwp">'+fxDrop('rwho',RI.ppl,wl,[[S.uid,'You'],['all','Both of us']],S.repWho)+'</div>':'')+'<button type="button" class="rfb" id="rfil" aria-label="Filter period">'+FIL+'</button></div></div>';
+ let h='<div class="top rtopw"><div class="lh rhd"><div><h1>Reports</h1><p class="gvs">See where your money goes.</p></div>'+(owners.length>1?'<div class="rwho rwp">'+fxDrop('rwho',RI.ppl,wl,[[S.uid,'You'],['all','Both of us']],S.repWho)+'</div>':'')+'<button type="button" class="rfb" id="rfil" aria-label="Filter period">'+FIL+'</button></div></div>';
  const perTag=S.repMode==='month'?rMS(S.repYear):S.repMode==='year'?S.repYear:repPerTitle();
  {const y=yearData(sel,yr);h+='<section class="card rsec ryc2">'+repHead(esc(yr)+' at a glance','','year')+repYearTiles(y)+(y.salM?'':'<p class="rss" style="margin:8px 0 0">Enter salaries in Budget to see income and savings rate.</p>')+'</section>'}
  if(bva&&bva.bl.length){const sp=bva.ta,bd=bva.tb,over=r2(sp-bd),R=46,C=2*Math.PI*R,pct=bd>0?Math.round(sp/bd*100):0;
@@ -2436,7 +2438,7 @@ function lkCheck(){const m=document.querySelector('[data-lock]');if(m)m.hidden=!
   if(S.lkFresh){S.lkFresh=false;if(c){c.fails=0;LK.set(c)}if(!c&&!LK.off())lkOpen('setup');return}
   if(c)lkOpen('unlock');else if(!S.lkSkip&&!LK.off())lkOpen('setup')}}
 document.addEventListener('visibilitychange',()=>{const c=S.uid&&LK.get();if(!c)return;if(document.hidden){LK.hid=Date.now();return}
- if(LK.hid&&Date.now()-LK.hid>=(c.after||0)*1000&&!$('#lockov'))lkOpen('unlock');LK.hid=0});
+ if(LK.hid&&Date.now()-LK.hid>=180000&&!$('#lockov'))lkOpen('unlock');LK.hid=0});
 function lockDlg(){const on=!!LK.get();
  dlg('<h2 id="dt">Biometric lock</h2><form id="f" style="display:grid;gap:16px"><label class="remsw"><span><b>Biometric lock</b><small>Opens DuoPurse with Face ID or Touch ID on this phone, with your PIN as backup.</small></span><input type="checkbox" role="switch" class="tgl" id="ltog"'+(on?' checked':'')+' aria-label="Biometric lock"></label>'+
  (on?'<button type="button" class="btn" id="lchg">Change PIN</button>':'')+'<div class="acts"><button class="btn pri">Done</button></div></form>',()=>{
