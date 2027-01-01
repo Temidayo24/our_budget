@@ -1,4 +1,4 @@
-// DuoPurse weekly reminders. Runs on GitHub Actions; also keeps Supabase active.
+// Budira weekly reminders. Runs on GitHub Actions; also keeps Supabase active.
 import { createClient } from '@supabase/supabase-js';
 import webpush from 'web-push';
 
@@ -34,18 +34,18 @@ const general = [
   c => ({ t: 'Little by little', b: 'Whoever gathers little by little makes it grow (Prov. 13:11). Tick off what you paid this week.' }),
   c => ({ t: 'Shepherd check-in', b: 'Know well the condition of your flocks (Prov. 27:23). Today’s flock: one budget, a few euros, zero sheep.' }),
   c => ({ t: 'Two are better than one', b: 'Ecclesiastes 4:9 says two are better than one. Especially when one of them remembers to update the budget.' }),
-  c => ({ t: 'Be like the ant', b: 'The ant gathers its food in summer (Prov. 6:8). No colony needed, just a quick look at DuoPurse.' }),
+  c => ({ t: 'Be like the ant', b: 'The ant gathers its food in summer (Prov. 6:8). No colony needed, just a quick look at Budira.' }),
   c => ({ t: 'Where is your treasure?', b: 'Where your treasure is, there your heart will be also (Matt. 6:21). Let’s check the treasure went where you planned.' }),
   c => ({ t: 'Faithful in little', b: 'Faithful in little, faithful in much (Luke 16:10). Start small: tick one paid item today.' }),
-  c => ({ t: 'Built by wisdom', b: 'By wisdom a house is built (Prov. 24:3). By DuoPurse it stays on budget. Quick check-in?' }),
-  c => ({ t: 'Sunday reset', b: 'A day of rest, not a rest from the budget. Five minutes with DuoPurse and the week starts tidy.' }),
+  c => ({ t: 'Built by wisdom', b: 'By wisdom a house is built (Prov. 24:3). By Budira it stays on budget. Quick check-in?' }),
+  c => ({ t: 'Sunday reset', b: 'A day of rest, not a rest from the budget. Five minutes with Budira and the week starts tidy.' }),
   c => ({ t: 'Cheerful giver', b: 'God loves a cheerful giver (2 Cor. 9:7). He also loves a giver who knows what’s left after giving.' }),
   c => ({ t: 'Daily bread, weekly check', b: 'Give us this day our daily bread. And this week, a budget that adds up.' }),
-  c => c.partner ? ({ t: 'Budget date night', b: `Grab ${c.partner}, a cup of tea and DuoPurse. The only date night that saves you money.` }) : null,
+  c => c.partner ? ({ t: 'Budget date night', b: `Grab ${c.partner}, a cup of tea and Budira. The only date night that saves you money.` }) : null,
 ];
 const contextual = [
   c => !c.hasMonth ? ({ t: 'New month, new mercies', b: `His mercies are new every morning (Lam. 3:23), and ${label(thisM)} needs a budget. Add it in one tap.` }) : null,
-  c => c.hasMonth && c.salaryMissing ? ({ t: 'Salary, where art thou?', b: `${MN[M - 1]}’s salary isn’t entered yet. Add it so DuoPurse can tell you what’s left.` }) : null,
+  c => c.hasMonth && c.salaryMissing ? ({ t: 'Salary, where art thou?', b: `${MN[M - 1]}’s salary isn’t entered yet. Add it so Budira can tell you what’s left.` }) : null,
   c => c.unpaid > 0 ? ({ t: `${c.unpaid} still waiting`, b: `${c.unpaid} item${c.unpaid > 1 ? 's' : ''} in ${MN[M - 1]} ${c.unpaid > 1 ? 'aren’t' : 'isn’t'} ticked yet. Paid any? Mark them so Expenses add up.` }) : null,
   c => daysLeft <= 7 && !c.hasNext ? ({ t: `${MN[+nextM.slice(5) - 1]} is around the corner`, b: `Only ${daysLeft} day${daysLeft === 1 ? '' : 's'} left in ${MN[M - 1]}. Set up ${MN[+nextM.slice(5) - 1]} now and start it with a plan.` }) : null,
   c => c.famGoal ? ({ t: 'Family pot update', b: `Family savings: ${eur(c.famPlanned)} planned toward ${eur(c.famGoal)}${c.famGoalBy ? ' by ' + label(c.famGoalBy) : ''}. Keep the pot growing together.` }) : null,
@@ -54,9 +54,9 @@ const contextual = [
 ];
 
 const paydayMsgs = [
-  c => c.salaryMissing || !c.hasMonth ? ({ t: 'Payday!', b: `It’s payday, ${c.name}. Enter ${MN[M - 1]}’s salary so DuoPurse can show what’s left.` }) : null,
+  c => c.salaryMissing || !c.hasMonth ? ({ t: 'Payday!', b: `It’s payday, ${c.name}. Enter ${MN[M - 1]}’s salary so Budira can show what’s left.` }) : null,
   c => c.hasTithe ? ({ t: 'Firstfruits first', b: 'Honour the Lord with your wealth and with the firstfruits (Prov. 3:9). Payday’s here: tithe first, then the plan.' }) : null,
-  c => ({ t: 'A good and perfect gift', b: 'Every good and perfect gift is from above (James 1:17). Today’s gift has landed. Give it a job in DuoPurse.' }),
+  c => ({ t: 'A good and perfect gift', b: 'Every good and perfect gift is from above (James 1:17). Today’s gift has landed. Give it a job in Budira.' }),
   c => ({ t: 'Payday, plan day', b: 'Salary’s in. Before it wanders off, tick what you’ve paid and set aside the savings.' }),
   c => c.hasJoint ? ({ t: 'Feed the family pot', b: `Payday! Move this month’s joint savings before the shops notice. The family pot is at ${eur(c.famPlanned)} planned.` }) : null,
 ];
