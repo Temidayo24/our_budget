@@ -1149,6 +1149,9 @@ html.obmode .obw{width:100%;min-height:100dvh;padding-top:calc(env(safe-area-ins
 .obw .btn.pri{width:100%}.obcard{width:100%;box-sizing:border-box}.obcs>span{display:flex;flex-direction:column;gap:2px}
 html:not([data-skin]) h1,html:not([data-skin])[data-theme=light] h1{text-shadow:0 0 6px #FF2BD61a!important}
 html body .rhd{justify-content:flex-start!important;gap:8px!important}html body .rhd>div:first-child{flex:1 1 auto;min-width:0}html body .rhd .rwho{margin:0!important}
+html body .rhd .rwho .fxw{display:inline-block}
+html body .rhd .rwho .fxw{position:relative!important}html body .rhd .rwho .fxm{left:50%!important;right:auto!important;transform:translateX(-50%);top:calc(100% + 4px)!important;min-width:100%!important;width:max-content;max-width:calc(100vw - 32px);padding:6px!important;border-radius:16px!important}
+html body .rhd .rwho .fxm button,html body .rhd .rwho .fxm [role=option]{min-height:42px!important;padding:0 12px!important;font-size:15px!important;white-space:nowrap;gap:16px!important;justify-content:space-between!important}
 </style>
 <div id="dlg"></div>
 
@@ -1618,7 +1621,7 @@ function reportsView(){
  S.repSub=null;
  /* main screen */
   const FIL=FILI;const _unused='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="15" cy="6" r="2.2" fill="var(--card)"/><circle cx="9" cy="12" r="2.2" fill="var(--card)"/><circle cx="14" cy="18" r="2.2" fill="var(--card)"/></svg>';
- let h='<div class="top rtopw"><div class="lh rhd"><div><h1>Reports</h1><p class="gvs">See where your money goes.</p></div>'+(owners.length>1?'<div class="rwho rwp">'+fxDrop('rwho',RI.ppl,wl,[[S.uid,'You'],['all','Both of us']],S.repWho)+'</div>':'')+'<button type="button" class="rfb" id="rfil" aria-label="Filter period">'+FIL+'</button></div></div>';
+ let h='<div class="top rtopw"><div class="lh rhd"><div><h1>Reports</h1><p class="gvs">See where your money goes.</p></div>'+(owners.length>1?'<div class="rwho rwp">'+fxDrop('rwho',RI.ppl,(wl==='Both of us'?'Both':wl),[[S.uid,'You'],['all','Both of us']],S.repWho)+'</div>':'')+'<button type="button" class="rfb" id="rfil" aria-label="Filter period">'+FIL+'</button></div></div>';
  const perTag=S.repMode==='month'?rMS(S.repYear):S.repMode==='year'?S.repYear:repPerTitle();
  {const y=yearData(sel,yr);h+='<section class="card rsec ryc2">'+repHead(esc(yr)+' at a glance','','year')+repYearTiles(y)+(y.salM?'':'<p class="rss" style="margin:8px 0 0">Enter salaries in Budget to see income and savings rate.</p>')+'</section>'}
  if(bva&&bva.bl.length){const sp=bva.ta,bd=bva.tb,over=r2(sp-bd),R=46,C=2*Math.PI*R,pct=bd>0?Math.round(sp/bd*100):0;
