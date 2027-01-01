@@ -1495,6 +1495,12 @@ html[data-sk2=b2]:not([data-skin]) .lpp{border-color:#141216!important}
 
 html[data-theme=dark] img[src^="/icon-192.png"]{content:url("/icon-light-192.png?v=7")}
 html[data-theme=dark]:not(.lpmode) img[src^="/logo-mark.png"]{content:url("/icon-light-192.png?v=7");border-radius:22%}
+
+.asico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--gbg);color:var(--brand)}
+html[data-sk2=b2]:not([data-skin]) .asico{background:#FCE7F3;color:#D92693}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark] .asico{background:#3A1430;color:#F06AB8}
+html #asdiff{background:none!important;border:0!important;box-shadow:none!important}
+.asok{color:var(--g);font-size:14px}.asok:empty,.asent .err:empty{display:none}
 </style>
 <div id="dlg"></div>
 
@@ -2477,7 +2483,14 @@ function landingView(){
  '<footer class="lpft"><img src="/logo-mark.png?v=7" alt="" width="22" height="22"><span>© '+new Date().getFullYear()+' Budira</span><nav class="lpfn"><button type="button" data-lp="in">Sign in</button><a href="#" class="lpfl">Privacy Policy</a><a href="#" class="lpfl">Terms of Service</a><a href="#" class="lpfl">Contact us</a></nav></footer></div>'}
 function bindLanding(){document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{S.authMode=b.dataset.lp;S.regMode=null;S.authMsg='';render();scrollTo(0,0)})}
 /* ---------- auth ---------- */
-function authView(){const up=S.authMode==='up',jn=S.authMode==='join'&&S.joinInfo&&S.joinInfo.ok;const ji=S.joinInfo||{};
+function authView(){if(S.authMode==='sent')return '<div class="card asent" role="status" aria-live="polite" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span></div>'+
+ '<span class="asico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><h1 style="margin:0;font-size:28px">Check your email</h1>'+
+ '<p class="sub" style="margin:0">We sent a confirmation link to <b>'+esc(S.sentTo||'your email')+'</b>. Tap the link in that email to confirm your account, then sign in.</p>'+
+ '<p class="sub" style="margin:0;font-size:14px">Can’t find it? Check your spam or junk folder.</p>'+
+ '<div class="err" id="aserr" style="margin:0"></div><div class="asok" id="asok" style="margin:0"></div>'+
+ '<button class="btn pri" id="asin">Go to sign in</button><button class="btn" id="asre">Resend email</button>'+
+ '<div class="acen"><button class="btn" id="asdiff" style="border:0;background:none;color:var(--g);padding:0">Use a different email</button></div></div>';
+const up=S.authMode==='up',jn=S.authMode==='join'&&S.joinInfo&&S.joinInfo.ok;const ji=S.joinInfo||{};
 const rm=S.regMode,cp=up&&rm==='couple',kv=k=>esc((S.regKeep||{})[k]||'');
 if(up&&!rm)return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span></div>'+
  '<h1 style="margin:0;font-size:28px">Create your account</h1><p class="sub" style="margin:0">How will you use Budira?</p>'+
@@ -2496,6 +2509,10 @@ return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;p
 '<div class="'+(up||jn?'acen':'')+'" style="display:flex;justify-content:'+(up||jn?'center':'space-between')+';gap:10px;flex-wrap:wrap"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">'+(up||jn?'I already have an account':'Create an account')+'</button>'+(up||jn?'':'<button class="btn" id="aforgot" style="border:0;background:none;color:var(--mut);padding:0">Forgot password?</button>')+'</div>'+
 (up?'<p class="sub" style="margin:0;text-align:center">'+(cp?'Your partner joins with the email above.':'You can invite a partner later from the menu.')+'</p>':'')+'</div>'}
 function bindAuth(){document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{S.authMode=b.dataset.lp;S.regMode=null;S.authMsg='';render();scrollTo(0,0)});
+if(S.authMode==='sent'){$('#asin').onclick=()=>{S.authMode='in';S.regMode=null;S.prefill=S.sentTo;render();const p=$('#ap');if(p)p.focus()};
+ $('#asdiff').onclick=()=>{S.authMode='up';S.regMode=S.sentMode==='couple'?'couple':S.sentMode==='individual'?'individual':null;render()};
+ $('#asre').onclick=async()=>{const b=$('#asre');b.disabled=true;$('#aserr').textContent='';$('#asok').textContent='';try{const {error}=await sb.auth.resend({type:'signup',email:S.sentTo,options:{emailRedirectTo:location.origin+location.pathname}});if(error)$('#aserr').textContent=error.message;else $('#asok').textContent='Sent again. It can take a minute to arrive.'}catch(e){$('#aserr').textContent='Couldn’t resend. Check your connection and try again.'}setTimeout(()=>{const x=$('#asre');if(x)x.disabled=false},30000)};return}
+if(S.authMode==='in'&&S.prefill){const e=$('#ae');if(e&&!e.value)e.value=S.prefill;S.prefill=null}
 $('#aswap').onclick=()=>{S.authMode=S.authMode==='in'?'up':'in';S.regMode=null;S.regKeep=null;S.authMsg='';render()};
 const keep=()=>{S.regKeep={};['an','ae','apn'].forEach(k=>{const x=$('#'+k);if(x)S.regKeep[k]=x.value})};
 document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.regMode=b.dataset.rm;render();const f=$('#an');if(f)f.focus()});
@@ -2510,7 +2527,7 @@ $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim(),pw
   const md={name:nm};if(S.authMode==='up')md.mode=S.regMode==='couple'?'couple':'individual';if(S.authMode==='up'&&S.regMode==='couple'){const pe=$('#apn').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pe)){er.textContent='Enter your partner’s email.';return}if(pe===em.toLowerCase()){er.textContent='Your partner’s email must be different from yours.';return}md.partner_email=pe}
   const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:md,emailRedirectTo:location.origin+location.pathname}});
   if(error){er.textContent=error.message;return}
-  if(!data.session){S.authMode='in';S.authMsg='Check your email and tap the confirmation link, then sign in here.';render()}}
+  if(!data.session){S.sentTo=em;S.sentMode=md.mode||'';S.sentPartner=md.partner_email||'';S.authMode='sent';S.authMsg='';render();scrollTo(0,0)}}
  else{S.lkFresh=true;S.view='budget';try{history.replaceState(null,'',location.pathname)}catch(_){}splashShow();const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){splashHide();er.textContent=error.message==='Invalid login credentials'?'Wrong email or password.':error.message}}}}
 function newPassword(){dlg('<h2 id="dt">Set a new password</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">New password</label>'+pwField('v','new-password')+'</div><div class="err" id="e"></div><div class="acts"><button class="btn pri">Save password</button></div></form>',()=>{
 $('#f').onsubmit=async e=>{e.preventDefault();const v=$('#v').value;if(v.length<8){$('#e').textContent='Use at least 8 characters.';return}const {error}=await sb.auth.updateUser({password:v});if(error){$('#e').textContent=error.message;return}close()}})}
@@ -2592,8 +2609,8 @@ function closingPop(){const h=S.hh||{};if(h.state!=='closing')return;
 const HWARN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
 let chan=null,startedFor=null;
 async function startFor(session){
-if(!session){try{Object.keys(localStorage).filter(k=>k.startsWith('dpc_')).forEach(k=>localStorage.removeItem(k))}catch(e){}S.uid=null;S.hh=null;S.hid=null;clearInterval(hhPoll);S.needAuth=true;S.loaded=false;S.meta=null;S.months={};S.contribs={};S.members={};S.shared={};S.owner=null;startedFor=null;if(chan){sb.removeChannel(chan);chan=null}render();return}
-if(startedFor===session.user.id)return;startedFor=session.user.id;
+if(!session){if(S.fromLink){S.fromLink=false;S.authMode='in';S.authMsg='We couldn’t sign you in from that link. Sign in below with your email and password.'}try{Object.keys(localStorage).filter(k=>k.startsWith('dpc_')).forEach(k=>localStorage.removeItem(k))}catch(e){}S.uid=null;S.hh=null;S.hid=null;clearInterval(hhPoll);S.needAuth=true;S.loaded=false;S.meta=null;S.months={};S.contribs={};S.members={};S.shared={};S.owner=null;startedFor=null;if(chan){sb.removeChannel(chan);chan=null}render();return}
+if(startedFor===session.user.id)return;startedFor=session.user.id;S.fromLink=false;
 S.needAuth=false;S.uid=session.user.id;S.expWho=S.uid;S.repWho=S.uid;S.loaded=false;S.fatal=null;
 const CK='dpc_'+S.uid;try{localStorage.removeItem(CK)}catch(e){}
 render();
@@ -2850,7 +2867,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798835936';
+const BUILD='1798836657';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
@@ -2992,6 +3009,7 @@ const keep={
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 /* move an existing sign-in from the old storage name, so nobody is signed out by this update */
 try{const old=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));if(old&&!localStorage.getItem('our-budget-auth')){localStorage.setItem('our-budget-auth',localStorage.getItem(old))}}catch(e){}
+(()=>{try{const h=location.hash||'';if(/error_description=|error_code=/.test(h)){const p=new URLSearchParams(h.slice(1));const c=p.get('error_code')||'';S.authMode='in';S.authMsg=c==='otp_expired'?'This confirmation link has expired or was already used. If you already confirmed your email, sign in below. If not, create your account again to get a new link.':'That link didn’t work: '+(p.get('error_description')||'unknown error').replace(/\+/g,' ')+'. Try signing in below.';history.replaceState(null,'',location.pathname)}else if(/access_token=/.test(h)){S.authMode='in';S.view='budget';S.fromLink=true;splashShow()}}catch(e){}})();
 sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:keep,storageKey:'our-budget-auth'}});
 render();
 sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPassword,0);setTimeout(()=>startFor(session),0)});}
