@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DuoPurse</title>
+<title>Budira</title>
 <meta name="theme-color" content="#F4F3F6">
-<link rel="manifest" href="/manifest.webmanifest?v=5">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=5">
-<link rel="icon" sizes="any" href="/favicon.ico?v=5">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<link rel="manifest" href="/manifest.webmanifest?v=6">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=6">
+<link rel="icon" sizes="any" href="/favicon.ico?v=6">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="DuoPurse">
+<meta name="apple-mobile-web-app-title" content="Budira">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var k=localStorage.getItem('skin');if(k&&k!=='duo'&&k!=='arcade')document.documentElement.dataset.skin=k;if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -552,13 +552,13 @@ main{padding:32px 40px 48px}
 </style>
 
 <header class="mbar">
-<div class="brand"><img class="logo" src="/logo-mark.png?v=5" alt="" width="34" height="34">DuoPurse</div>
+<div class="brand"><img class="logo lbox" src="/icon-192.png?v=6" alt="Budira" width="36" height="36"></div>
 <button type="button" class="hb chatb" id="chatb" aria-label="Chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span class="chd" id="chd" hidden></span></button><button type="button" class="hb bell" id="bell" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bdg" hidden></span></button><button type="button" class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="mmenu card" id="mmenu" hidden><button type="button" class="mi" data-prof><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button><button type="button" class="mi" data-skinpick><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Theme</button><button type="button" class="mi tt" data-tt></button><button type="button" class="mi" data-cur><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 1-3 2.2 0 2.9 6 1.6 6 4.6 0 1.2-1.3 2.2-3 2.2a3.2 3.2 0 0 1-3-1.6M12 6.5v1.5M12 16v1.5"/></svg>Change currency</button><button type="button" class="mi" data-push></button><button type="button" class="mi" data-lock hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Biometric lock</button><button type="button" class="mi" data-exp><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export &amp; backup</button><button type="button" class="mi" id="mpart" data-partner hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M18 8v6M15 11h6"/></svg><span class="mpt">Invite partner</span></button><button type="button" class="mi mdel" id="mclose" data-closehh hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>Close household</button><button type="button" class="mi" data-so><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </header>
 <div class="app">
 <aside class="side">
-<div class="brand"><img class="logo" src="/logo-mark.png?v=5" alt="" width="34" height="34">DuoPurse</div>
+<div class="brand"><img class="logo lbox" src="/icon-192.png?v=6" alt="Budira" width="36" height="36"></div>
 <nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="expenses">Expenses</button><button data-v="savings">Savings</button><button data-v="goals">Goals</button><button data-v="reports">Reports</button></nav>
 <div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn tt" data-skinpick><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Theme</button><button class="btn tt" data-tt id="tts"></button><button class="btn tt" data-push id="pushs" hidden></button><button class="btn tt" data-exp id="exps" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export &amp; backup</button><button class="btn" id="so" data-so hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </aside>
@@ -672,7 +672,7 @@ html,body{overscroll-behavior-y:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <style>
-/* DuoPurse refinement */
+/* Budira refinement */
 .cmp{padding:16px;display:grid;gap:12px}.cmpl{display:grid;gap:6px}
 .cr{display:grid;grid-template-columns:56px minmax(0,1fr) auto 44px;gap:10px;align-items:center;font-size:14px;padding:4px 6px;border-radius:8px}
 .cr.cur{background:var(--gbg)}.cm{color:var(--mut)}.cr.cur .cm{color:var(--ink);font-weight:600}
@@ -765,7 +765,7 @@ main{gap:20px}
 .pie{background:var(--card)}
 </style>
 <style>
-/* DuoPurse rebrand: cool-blue glass */
+/* Budira rebrand: cool-blue glass */
 html{background:var(--bg)}
 body,button,input,select,textarea{font-family:"Figtree",system-ui,-apple-system,Segoe UI,sans-serif}
 body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;letter-spacing:-.005em}
@@ -904,7 +904,7 @@ html,body{overflow-x:clip}
 .addm:hover{text-decoration:underline}
 .cbt{gap:6px;margin-top:4px}.cbt .chip{min-height:36px;padding:0 12px;font-size:13px;border-radius:18px}
 .sub .vo{font-size:13px;padding:2px 3px 2px 10px;gap:6px;align-self:center}.sub .vo .vo-i{width:26px;height:26px;font-size:12px}.sub .vo .vo-b svg{width:15px;height:15px}
-/* DuoPurse: plum, lavender and lime, metallic */
+/* Budira: plum, lavender and lime, metallic */
 :root{--bg:light-dark(#F4F3F6,#060507);--card:light-dark(#FFFFFF,#16131A);--ink:light-dark(#060507,#F4F3F6);--mut:light-dark(#6E6878,#A39DAE);--line:light-dark(#E4E1EA,#2A2530);--soft:light-dark(#F7F6F9,#100E13);
 --g:light-dark(#452C52,#B3ABE6);--gbg:light-dark(#ECE9F4,#221D29);--b:light-dark(#5B4F9E,#B3ABE6);--bbg:light-dark(#ECE9F4,#221D29);
 --sv:light-dark(#5E6B1C,#C3D56B);--svbg:light-dark(#F1F5DC,#23281A);--brand:light-dark(#452C52,#776EB5);--onb:#F4F3F6;
@@ -1229,6 +1229,7 @@ html body header.mbar:not(#_) .chatb[hidden]+.bell{margin-left:auto!important}
 html[data-theme=light] .pot.card[data-svk=pers]{background:#F2FAF7!important;border:1px solid #A7F3D0!important;box-shadow:0 1px 0 #BCEAD5 inset,0 6px 18px rgba(4,120,87,.08)!important;color:#065F46}
 html[data-theme=light] .pot.card[data-svk=pers] .svh,html[data-theme=light] .pot.card[data-svk=pers] b,html[data-theme=light] .pot.card[data-svk=pers] .num,html[data-theme=light] .pot.card[data-svk=pers] span:not(.tag),html[data-theme=light] .pot.card[data-svk=pers] .pxbtn{color:#065F46!important}
 html[data-theme=light] .pot.card[data-svk=pers] .svh svg{color:#047857!important}
+.brand .lbox{border-radius:9px}
 </style>
 <div id="dlg"></div>
 
@@ -1725,24 +1726,24 @@ function repCalDlg(){document.querySelectorAll('#fxdim,#fxcal').forEach(x=>x.rem
 let pdfP=null;const loadPDF=()=>pdfP||(pdfP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='/jspdf.umd.min.js';sc.onload=()=>res(window.jspdf);sc.onerror=()=>{pdfP=null;rej(new Error('pdf'))};document.head.appendChild(sc)}));
 function repReport(){const D=repData();const cats=catGroups(D.rows);const tot=r2(cats.reduce((a,c)=>a+c.amt,0));const bva=S.repMode!=='dates'?bvaData(D.sel,S.repMode,S.repYear):null;const yr=S.repMode==='dates'?(S.repD1||today()).slice(0,4):S.repYear.slice(0,4);const y=yearData(D.sel,yr);const wl=repWhoLbl(D.owners);
  return {D,cats,tot,bva,y,yr,title:repPerShort()+(wl?' · '+wl:''),ins:repInsights(D,cats,bva)}}
-const repFile=ext=>'DuoPurse report '+(S.repMode==='dates'?S.repD1+' to '+S.repD2:S.repYear)+'.'+ext;
+const repFile=ext=>'Budira report '+(S.repMode==='dates'?S.repD1+' to '+S.repD2:S.repYear)+'.'+ext;
 async function repPDF(){const eur=pdfEur;const {jsPDF}=await loadPDF();const R=repReport();const doc=new jsPDF({unit:'pt',format:'a4'});const W=595,M=48;let y=56;
  const line=(t,size,bold,col)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size||11);doc.setTextColor(...(col||[6,5,7]));doc.text(String(t),M,y)};
  const row=(a,b,c)=>{doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(6,5,7);doc.text(String(a).slice(0,48),M,y);if(b!=null)doc.text(String(b),W-M-110,y,{align:'right'});if(c!=null)doc.text(String(c),W-M,y,{align:'right'});y+=17;if(y>790){doc.addPage();y=56}};
  const head=t=>{y+=10;if(y>760){doc.addPage();y=56}line(t,13,true,[69,44,82]);y+=8;doc.setDrawColor(220,215,230);doc.line(M,y,W-M,y);y+=16};
- line('DuoPurse report',20,true,[69,44,82]);y+=20;line(R.title,11,false,[110,104,120]);y+=26;
+ line('Budira report',20,true,[69,44,82]);y+=20;line(R.title,11,false,[110,104,120]);y+=26;
  line('Total spent: '+eur(R.tot),14,true);y+=18;line(R.D.rows.length+' items · '+R.cats.filter(c=>c.isCat).length+' categories',10.5,false,[110,104,120]);y+=8;
  head('Spending by category');R.cats.forEach(c=>{row(c.name,R.tot?Math.round(c.amt/R.tot*1000)/10+'%':'',eur(c.amt));Object.keys(c.by).forEach(o=>{if(Object.keys(c.by).length>1)row('   '+(o===S.uid?'You':nameOf(o)),null,eur(r2(c.by[o].amt)))})});
  if(R.bva&&R.bva.bl.length){head('Budgeted vs actual');row('Total','Budgeted '+eur(R.bva.tb),'Actual '+eur(R.bva.ta));R.bva.bl.forEach(x=>{const d=r2(x.a-x.b);row(x.name+(d>0.004?'  (over '+eur(d)+')':d<-0.004?'  (under '+eur(-d)+')':'  (on budget)'),eur(x.b),eur(x.a))})}
  head(R.yr+' at a glance');row('Income',null,eur(R.y.inc));row('Spent',null,eur(R.y.sp));row('Saved',null,eur(R.y.sv));row('Left',null,eur(R.y.lf));if(R.y.rate!=null)row('Savings rate',null,Math.round(R.y.rate)+'%');
  if(R.ins.length){head('Key insights');R.ins.forEach(i=>{doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text(i.t,M,y);y+=14;doc.setFont('helvetica','normal');doc.text(doc.splitTextToSize(i.x,W-2*M),M,y);y+=20;if(y>790){doc.addPage();y=56}})}
- doc.setFontSize(9);doc.setTextColor(150,145,160);doc.text('Made with DuoPurse · '+rFD(new Date().toISOString()),M,820);
+ doc.setFontSize(9);doc.setTextColor(150,145,160);doc.text('Made with Budira · '+rFD(new Date().toISOString()),M,820);
  return doc.output('blob')}
 function repCSV(){const R=repReport();const rows=[];R.cats.forEach(c=>Object.keys(c.by).forEach(o=>c.by[o].items.forEach(it=>rows.push({Period:R.title,Category:c.name,Person:o===S.uid?'You':nameOf(o),Item:it.name,Amount:r2(it.amt),Paid:it.at?String(it.at).slice(0,10):''}))));return new Blob([csvOf(rows)],{type:'text/csv'})}
 function repExportDlg(){dlg('<h2 id="dt">Export report</h2><p>'+esc(repReport().title)+'</p><div style="display:grid;gap:10px;margin-top:4px"><button class="btn pri" id="rxp">PDF</button><button class="btn" id="rxc">CSV</button></div><div class="err" id="e"></div><div class="acts"><button class="btn" data-x>Close</button></div>',()=>{
  $('#rxp').onclick=async()=>{try{$('#rxp').textContent='Preparing…';const b=await repPDF();await deliver(b,repFile('pdf'));close()}catch(err){console.error(err);$('#e').textContent='Couldn’t make the PDF. Check your connection and try again.';$('#rxp').textContent='PDF'}};
  $('#rxc').onclick=async()=>{await deliver(repCSV(),repFile('csv'));close()}})}
-async function repShare(){try{const b=await repPDF();const f=new File([b],repFile('pdf'),{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'DuoPurse report'});return}await deliver(b,repFile('pdf'))}catch(err){if(err&&err.name==='AbortError')return;console.error(err);infoDlg('Couldn’t share the report','Check your connection and try again.')}}
+async function repShare(){try{const b=await repPDF();const f=new File([b],repFile('pdf'),{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Budira report'});return}await deliver(b,repFile('pdf'))}catch(err){if(err&&err.name==='AbortError')return;console.error(err);infoDlg('Couldn’t share the report','Check your connection and try again.')}}
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-rsub],[data-rmode],[data-rstep],[data-rdates],[data-rbar],[data-rym],[data-rexp],[data-rshare]');if(!t)return;
  if(t.hasAttribute('data-rsub')){S.repSub=t.dataset.rsub||null;render();window.scrollTo(0,0);return}
@@ -1869,7 +1870,7 @@ function obCur(o){if(!o.cur)o.cur=curNow()[0];const c=CURS.find(x=>x[0]===o.cur)
 function obView(m){if(!S.ob)S.ob={step:obOn()?'plan':'wallet',kind:'salary',name:'',amt:'',pick:STARTER.map(c=>c[0]),own:[{n:'',a:'',ic:''}],err:''};const o=S.ob;
  const BK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
  const st=o.step==='wallet'||o.step==='created'?1:2;
- const top='<div class="obtop">'+(o.step==='own'?'<button type="button" class="obback" id="obbk" aria-label="Back">'+BK+'</button>':'<img src="/logo-mark.png?v=5" alt="DuoPurse" width="40" height="40">')+'<span class="obstep">Step '+st+' of 2</span></div><div class="obbar"><i class="on"></i><i'+(st===2?' class="on"':'')+'></i></div>';
+ const top='<div class="obtop">'+(o.step==='own'?'<button type="button" class="obback" id="obbk" aria-label="Back">'+BK+'</button>':'<img src="/logo-mark.png?v=6" alt="Budira" width="40" height="40">')+'<span class="obstep">Step '+st+' of 2</span></div><div class="obbar"><i class="on"></i><i'+(st===2?' class="on"':'')+'></i></div>';
  const err='<p class="err" id="obe" role="alert">'+esc(o.err||'')+'</p>';let h='';
  if(o.step==='wallet'){
   h='<h1>Create your wallet</h1><p class="obsub">Your wallet holds the money you plan with each month.</p>'+
@@ -1922,7 +1923,7 @@ function newBudget(first){const mine=(S.meta&&S.meta.budgets)||[];const fresh=fi
  const card=(v,ic,t,sub)=>'<button type="button" class="nbo'+(mode===v?' on':'')+'" data-sto="'+esc(v)+'" role="radio" aria-checked="'+(mode===v)+'"><span class="nbot"><b>'+esc(t)+'</b><small>'+sub+'</small></span><i class="nbor" aria-hidden="true"></i></button>';
  const body=()=>fresh?'<div class="sto" role="radiogroup" aria-label="Start with">'+[['tpl','Choose categories'],['empty','Skip']].map(([v,l])=>'<button type="button" class="chip'+(v===mode?' on':'')+'" data-sto="'+v+'" role="radio" aria-checked="'+(v===mode)+'">'+l+'</button>').join('')+'</div>'+(mode==='tpl'?help+chips():'<p class="nbh">Start with an empty budget and add your own categories later.</p>')
   :'<div class="nbos" role="radiogroup" aria-label="Start with">'+card('tpl',LAY,'Choose categories','Start fresh and select the categories you want.')+(mode==='tpl'?'<div class="nbx">'+help+chips()+'</div>':'')+src.map(b=>card('copy:'+b.id,CPY,'Copy from '+b.name,'Copies all categories and items from '+esc(mLabel(lastOf(b.id)))+', with their planned amounts. Nothing is marked as paid, actual amounts are not copied, and the salary is left blank.')).join('')+'</div>';
- dlg('<div class="nbtop"><button type="button" class="nbback" data-x aria-label="Back">'+BACK+'</button><span class="nblogo"><img src="/logo-mark.png?v=5" alt="" width="28" height="28">DuoPurse</span><span style="width:40px"></span></div><h2 id="dt">'+(first?'Create your budget':'New budget')+'</h2><p class="nbsub">'+(fresh?'Set up your first budget and plan your pay month.':'Create a new budget for yourself, or copy your previous budget to get started faster.')+'</p>'+(fresh?'<div class="nbinfo"><p>Your budget is yours to manage. Your partner can view it, but cannot make changes.</p></div>':'')+'<form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Budget name</label><input id="n" maxlength="40" value="'+(first?'My budget':'')+'" placeholder="e.g. Holiday budget"></div><div class="fld"><label>Start with</label><div id="stx"></div></div><div class="err" id="e"></div><div class="acts nbacts"><button class="btn pri" id="nbgo">'+(fresh?'Create budget':'Continue')+'</button>'+(fresh?'':'<button type="button" class="nbskip" id="nbskip">Skip for now</button>')+'</div></form>',()=>{
+ dlg('<div class="nbtop"><button type="button" class="nbback" data-x aria-label="Back">'+BACK+'</button><span class="nblogo"><img src="/logo-mark.png?v=6" alt="" width="28" height="28">Budira</span><span style="width:40px"></span></div><h2 id="dt">'+(first?'Create your budget':'New budget')+'</h2><p class="nbsub">'+(fresh?'Set up your first budget and plan your pay month.':'Create a new budget for yourself, or copy your previous budget to get started faster.')+'</p>'+(fresh?'<div class="nbinfo"><p>Your budget is yours to manage. Your partner can view it, but cannot make changes.</p></div>':'')+'<form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Budget name</label><input id="n" maxlength="40" value="'+(first?'My budget':'')+'" placeholder="e.g. Holiday budget"></div><div class="fld"><label>Start with</label><div id="stx"></div></div><div class="err" id="e"></div><div class="acts nbacts"><button class="btn pri" id="nbgo">'+(fresh?'Create budget':'Continue')+'</button>'+(fresh?'':'<button type="button" class="nbskip" id="nbskip">Skip for now</button>')+'</div></form>',()=>{
  const paint=()=>{$('#stx').innerHTML=body();$('#stx').querySelectorAll('[data-sto]').forEach(b=>b.onclick=()=>{mode=b.dataset.sto;paint()});$('#stx').querySelectorAll('[data-stc]').forEach(b=>b.onclick=()=>{const n=b.dataset.stc;const k=pick.indexOf(n);if(k>=0)pick.splice(k,1);else pick.push(n);paint()})};paint();
  const make=async m0=>{const er=$('#e'),go=$('#nbgo');er.textContent='';const name=$('#n').value.trim();if(!name){er.textContent='Give the budget a name.';return}
   if(mine.some(x=>String(x.name).trim().toLowerCase()===name.toLowerCase())){er.textContent='You already have a budget called '+name+'. Choose another name.';return}
@@ -2186,13 +2187,13 @@ document.addEventListener('click',e=>{
 /* ---------- auth ---------- */
 function authView(){const up=S.authMode==='up',jn=S.authMode==='join'&&S.joinInfo&&S.joinInfo.ok;const ji=S.joinInfo||{};
 const rm=S.regMode,cp=up&&rm==='couple',kv=k=>esc((S.regKeep||{})[k]||'');
-if(up&&!rm)return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><img class="alogo" src="/logo-mark.png?v=5" alt="DuoPurse" width="48" height="48">'+
- '<h1 style="margin:0;font-size:28px">Create your account</h1><p class="sub" style="margin:0">How will you use DuoPurse?</p>'+
+if(up&&!rm)return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><img class="alogo" src="/logo-mark.png?v=6" alt="Budira" width="48" height="48">'+
+ '<h1 style="margin:0;font-size:28px">Create your account</h1><p class="sub" style="margin:0">How will you use Budira?</p>'+
  '<div class="rmgrid" role="radiogroup" aria-label="Account type"><button type="button" class="obopt rmopt" role="radio" aria-checked="false" data-rm="individual"><b>Individual</b><small>Just me. Plan and track my own money.</small></button><button type="button" class="obopt rmopt" role="radio" aria-checked="false" data-rm="couple"><b>Couple</b><small>Me and my partner, sharing one household budget.</small></button></div>'+
  '<div class="acen"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">I already have an account</button></div></div>';
-return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><img class="alogo" src="/logo-mark.png?v=5" alt="DuoPurse" width="48" height="48">'+
+return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><img class="alogo" src="/logo-mark.png?v=6" alt="Budira" width="48" height="48">'+
 (up?'<button type="button" class="rmback" id="rmback" aria-label="Back to account type"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'+(cp?'Couple':'Individual')+' · Change</button>':'')+
-'<h1 style="margin:0;font-size:28px">'+(jn?'Join '+esc(ji.inviter)+' on DuoPurse':up?'Create your account':'Sign in')+'</h1>'+
+'<h1 style="margin:0;font-size:28px">'+(jn?'Join '+esc(ji.inviter)+' on Budira':up?'Create your account':'Sign in')+'</h1>'+
 (jn?'<p class="sub" style="margin:0">'+esc(ji.inviter)+' invited you to share a household budget.</p>':'')+
 (S.authMsg?'<div class="card" style="padding:12px 14px;background:var(--gbg);color:var(--g);border:0;font-size:15px">'+esc(S.authMsg)+'</div>':'')+
 '<form id="af" style="display:grid;gap:14px">'+(up||jn?'<div class="fld"><label for="an">Your name</label><input id="an" autocomplete="name" maxlength="40" value="'+kv('an')+'"></div>':'')+
@@ -2223,7 +2224,7 @@ function newPassword(){dlg('<h2 id="dt">Set a new password</h2><form id="f" styl
 $('#f').onsubmit=async e=>{e.preventDefault();const v=$('#v').value;if(v.length<8){$('#e').textContent='Use at least 8 characters.';return}const {error}=await sb.auth.updateUser({password:v});if(error){$('#e').textContent=error.message;return}close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-so]'))sb.auth.signOut();if(e.target.closest('[data-partner]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');partnerDlg()}if(e.target.closest('[data-closehh]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');closeHHDlg()}if(e.target.closest('[data-prof]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');profileDlg()}});
 /* fun themes, saved per person */
-const SKINS=[['duo','DuoPurse',['#FF2BD6','#7B2BFF','#00E5FF','#F7E9FF']],['pixel','Pixel Quest',['#0E1A10','#1F4A26','#7CFF4F','#FFD93D']],['dragon','Dragon Gold',['#0D1424','#7A1F1F','#B33A2B','#E8B04A']],['cyber','Cyber',['#09090B','#2A2A30','#FCEE0A','#00F0FF']]];
+const SKINS=[['duo','Budira',['#FF2BD6','#7B2BFF','#00E5FF','#F7E9FF']],['pixel','Pixel Quest',['#0E1A10','#1F4A26','#7CFF4F','#FFD93D']],['dragon','Dragon Gold',['#0D1424','#7A1F1F','#B33A2B','#E8B04A']],['cyber','Cyber',['#09090B','#2A2A30','#FCEE0A','#00F0FF']]];
 const curSkin=()=>document.documentElement.dataset.skin||'duo';
 function applySkin(k){k=SKINS.some(x=>x[0]===k)?k:'duo';if(k==='duo')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;try{localStorage.setItem('skin',k)}catch(_){}document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
 function skinDlg(){const cur=curSkin();
@@ -2269,10 +2270,10 @@ function soloWatch(){clearInterval(soloPoll);if(!isSolo()||!S.hh.token||S.hh.exp
  if(st.token!==S.hh.token||st.expired!==S.hh.expired){S.hh=st;if($('#dt')&&$('#dt').dataset.pd)partnerDlg();menuHH()}},6000)}
 let hhPoll=null;
 function hhWatch(session){clearInterval(hhPoll);hhPoll=setInterval(async()=>{if(!S.uid||hhOk()){clearInterval(hhPoll);return}const r=await sb.rpc('household_status');if(r.error)return;const st=r.data||{};if(st.state==='active'||st.state==='closing'||st.invite_for_me!==(S.hh||{}).invite_for_me||st.token!==(S.hh||{}).token){if(st.state==='active'||st.state==='closing'){clearInterval(hhPoll);startedFor=null;startFor(session)}else{S.hh=st;render()}}},4000)}
-function hhView(){const h=S.hh||{};const card='<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><img class="alogo" src="/logo-mark.png?v=5" alt="DuoPurse" width="48" height="48">';
+function hhView(){const h=S.hh||{};const card='<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><img class="alogo" src="/logo-mark.png?v=6" alt="Budira" width="48" height="48">';
  const err=S.hhErr?'<div class="err">'+esc(S.hhErr)+'</div>':'';const so='<button class="btn" data-so style="border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px;color:var(--mut)">Sign out</button>';
  const inv=h.invite_for_me?'<div class="card" style="padding:16px;display:grid;gap:10px;background:var(--gbg);border:0"><b>You have an invite</b><span style="font-size:14px;color:var(--mut)">Your partner invited you to their household.</span><button class="btn pri" id="hjoin">Join their household</button></div>':'';
- if(h.state==='none')return card+'<h1 style="margin:0;font-size:28px">Invite your partner</h1><p class="sub" style="margin:0">DuoPurse is for couples. Enter your partner’s email to make your household.</p>'+inv+'<form id="hf" style="display:grid;gap:14px"><div class="fld"><label for="hpe">Your partner’s email</label><input id="hpe" type="email" autocomplete="off"></div>'+err+'<button class="btn pri">Create household</button></form>'+so+'</div>';
+ if(h.state==='none')return card+'<h1 style="margin:0;font-size:28px">Invite your partner</h1><p class="sub" style="margin:0">Budira is for couples. Enter your partner’s email to make your household.</p>'+inv+'<form id="hf" style="display:grid;gap:14px"><div class="fld"><label for="hpe">Your partner’s email</label><input id="hpe" type="email" autocomplete="off"></div>'+err+'<button class="btn pri">Create household</button></form>'+so+'</div>';
  const link=location.origin+'/#join='+h.token;
  return card+'<h1 style="margin:0;font-size:28px">Waiting for your partner</h1><p class="sub" style="margin:0">Send this link to <b style="color:var(--ink)">'+esc(h.partner_email||'')+'</b>. Your budget opens once they join.</p>'+inv+
   (h.expired?'<p class="err" style="margin:0">This link has expired. Make a new link to invite your partner.</p>':'<div class="fld"><label for="hl">Invite link</label><input id="hl" readonly value="'+esc(link)+'"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" class="btn pri" id="hshare">Share link</button><button type="button" class="btn" id="hcopy">Copy link</button></div><p class="sub" style="margin:0" id="hexp">Expires on '+esc(dLong(h.expires_at))+'</p>')+err+
@@ -2281,7 +2282,7 @@ function bindHH(){const h=S.hh||{};const link=location.origin+'/#join='+h.token;
  const set=r=>{if(r.error){S.hhErr=r.error.message;render();return}S.hhErr='';if(r.data&&(r.data.state==='active'||r.data.state==='closing')){startedFor=null;sb.auth.getSession().then(x=>startFor(x.data.session));return}S.hh=r.data;render()};
  const f=$('#hf');if(f)f.onsubmit=async e=>{e.preventDefault();const pe=$('#hpe').value.trim();set(await sb.rpc('create_household',{partner_email:pe}))};
  const j=$('#hjoin');if(j)j.onclick=async()=>set(await sb.rpc('accept_invite',{tok:null}));
- const sh=$('#hshare');if(sh)sh.onclick=async()=>{const txt='Join me on DuoPurse, our household budget: '+link;try{if(navigator.share){await navigator.share({title:'DuoPurse invite',text:txt,url:link});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(link);sh.textContent='Link copied'}catch(e){$('#hl').select()}};
+ const sh=$('#hshare');if(sh)sh.onclick=async()=>{const txt='Join me on Budira, our household budget: '+link;try{if(navigator.share){await navigator.share({title:'Budira invite',text:txt,url:link});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(link);sh.textContent='Link copied'}catch(e){$('#hl').select()}};
  const cp=$('#hcopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);cp.textContent='Copied'}catch(e){$('#hl').select()}};
  const hn=$('#hnew');if(hn)hn.onclick=async()=>set(await sb.rpc('renew_invite',{partner_email:null}));
  const hc=$('#hchg');if(hc)hc.onclick=()=>dlg('<h2 id="dt">Change partner’s email</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">Partner’s email</label><input id="v" type="email" value="'+esc(h.partner_email||'')+'"></div><p class="sub" style="margin:0">This makes a new link. The old link stops working.</p><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save</button></div></form>',()=>{
@@ -2344,7 +2345,7 @@ const b64u=str=>{const p='='.repeat((4-str.length%4)%4);const raw=atob((str+p).r
 const PD=()=>{const p=(S.meta&&S.meta.payday)||{};return {day:+p.day||25,wk:p.wk!==false}};
 const REM=()=>(S.meta&&S.meta.reminders)||{};
 const ordn=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
-/* DuoPurse statement reader: turns pdf.js text rows into transactions (Revolut: PT statement, EN statement, EN custom/consolidated statement) */
+/* Budira statement reader: turns pdf.js text rows into transactions (Revolut: PT statement, EN statement, EN custom/consolidated statement) */
 function stmtParse(pages){
  const MON={jan:1,feb:2,fev:2,mar:3,apr:4,abr:4,may:5,mai:5,jun:6,jul:7,aug:8,ago:8,sep:9,set:9,oct:10,out:10,nov:11,dec:12,dez:12};
  const p2=n=>String(n).padStart(2,'0');
@@ -2490,8 +2491,8 @@ const lkRand=n=>crypto.getRandomValues(new Uint8Array(n));
 const lkB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function lkHash(pin,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
  return lkB64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64u(salt),iterations:120000,hash:'SHA-256'},k,256))}
-async function lkEnroll(){const c=await navigator.credentials.create({publicKey:{challenge:lkRand(32),rp:{name:'DuoPurse',id:location.hostname},
- user:{id:lkRand(16),name:'DuoPurse',displayName:'DuoPurse'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+async function lkEnroll(){const c=await navigator.credentials.create({publicKey:{challenge:lkRand(32),rp:{name:'Budira',id:location.hostname},
+ user:{id:lkRand(16),name:'Budira',displayName:'Budira'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
  authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});return lkB64(c.rawId)}
 async function lkVerify(id){await navigator.credentials.get({publicKey:{challenge:lkRand(32),allowCredentials:[{type:'public-key',id:b64u(id),transports:['internal']}],userVerification:'required',timeout:60000,rpId:location.hostname}});return true}
 /* one overlay, several steps */
@@ -2508,7 +2509,7 @@ function lkBottom(){const m=LS.mode;return '<div class="lkbot">'+(m==='unlock'||
  (m==='setup'&&!LS.pinStep?'<button type="button" class="lkso" id="lkskip">Not now</button>':(LS.view==='face'&&LK.get()&&LK.get().pin?'<button type="button" class="lkso" id="lkpin">Use PIN</button>':'<span></span>'))+'</div>'}
 function lkWire(){const c=$('#lkcan');if(c)c.onclick=()=>lkClose(false);const k=$('#lkskip');if(k)k.onclick=()=>{S.lkSkip=true;lkClose(false)};const p=$('#lkpin');if(p)p.onclick=()=>lkPad('Enter your PIN')}
 function lkFace(msg){LS.view='face';const setup=LS.mode==='setup';const d=$('#lockov');
- d.setAttribute('aria-label',setup?'Set up biometric lock':'DuoPurse is locked');
+ d.setAttribute('aria-label',setup?'Set up biometric lock':'Budira is locked');
  d.innerHTML='<div class="lktop">'+LOCKI+'</div><button type="button" class="lkface" id="lkgo">'+FACEG+'<b>'+(setup?'Set up biometric lock':'Biometric lock')+'</b><span>'+(setup?(LK.bio()?'Use Face ID or Touch ID, with a PIN as backup. Tap to set up.':'Set a PIN to keep your budget private. Tap to set up.'):'Looking for Face ID or Touch ID…')+'</span></button><p class="lkerr" id="lkerr" role="alert">'+(msg||'')+'</p>'+lkBottom();
  $('#lkgo').onclick=setup?lkSetup:lkBio;lkWire()}
 async function lkSetup(){if(LS.busy)return;LS.busy=true;const er=$('#lkerr');er.textContent='';
@@ -2545,7 +2546,7 @@ setInterval(()=>{if(S.uid&&!S.locked&&!document.hidden)LK.seen()},20000);addEven
 document.addEventListener('visibilitychange',()=>{const c=S.uid&&LK.get();if(!c)return;if(document.hidden){if(!S.locked)LK.seen();LK.hid=Date.now();return}
  if(LK.hid&&Date.now()-LK.hid>=180000&&!$('#lockov'))lkOpen('unlock');LK.hid=0});
 function lockDlg(){const on=!!LK.get();
- dlg('<h2 id="dt">Biometric lock</h2><form id="f" style="display:grid;gap:16px"><label class="remsw"><span><b>Biometric lock</b><small>Opens DuoPurse with Face ID or Touch ID on this phone, with your PIN as backup.</small></span><input type="checkbox" role="switch" class="tgl" id="ltog"'+(on?' checked':'')+' aria-label="Biometric lock"></label>'+
+ dlg('<h2 id="dt">Biometric lock</h2><form id="f" style="display:grid;gap:16px"><label class="remsw"><span><b>Biometric lock</b><small>Opens Budira with Face ID or Touch ID on this phone, with your PIN as backup.</small></span><input type="checkbox" role="switch" class="tgl" id="ltog"'+(on?' checked':'')+' aria-label="Biometric lock"></label>'+
  (on?'<button type="button" class="btn" id="lchg">Change PIN</button>':'')+'<div class="acts"><button class="btn pri">Done</button></div></form>',()=>{
  const tg=$('#ltog');
  tg.onchange=()=>{const want=tg.checked;tg.checked=!want;close();
@@ -2555,7 +2556,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798819893';
+const BUILD='1798826945';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
@@ -2592,10 +2593,10 @@ function menuHH(){const mp=$('#mpart');if(!mp)return;mp.hidden=!isSolo();const t
 function partnerDlg(){const h=S.hh||{};if(!isSolo())return;
  if(h.token){const link=location.origin+'/#join='+h.token;
   dlg('<h2 id="dt" data-pd="1">'+(h.expired?'Invite expired':'Invite pending')+'</h2>'+
-   (h.expired?'<p>The invite for <b>'+esc(h.partner_email||'')+'</b> has expired. Send a new link, or cancel and keep using DuoPurse on your own.</p>':
+   (h.expired?'<p>The invite for <b>'+esc(h.partner_email||'')+'</b> has expired. Send a new link, or cancel and keep using Budira on your own.</p>':
    '<p>Waiting for <b>'+esc(h.partner_email||'')+'</b> to join. They can create an account with that email, or use this link.</p><div class="fld"><label for="pdl">Invite link</label><input id="pdl" readonly value="'+esc(link)+'"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" class="btn pri" id="pdsh">Share link</button><button type="button" class="btn" id="pdcp">Copy link</button></div><p class="sub" style="margin:0">Expires on '+esc(dLong(h.expires_at))+'. Until then, your budget works as usual.</p>')+
    '<div class="err" id="e"></div><div class="acts"><button type="button" class="btn del" id="pdcx">Cancel invite</button>'+(h.expired?'<button type="button" class="btn pri" id="pdnew">Send a new link</button>':'<button type="button" class="btn" data-x>Done</button>')+'</div>',()=>{
-   const sh=$('#pdsh');if(sh)sh.onclick=async()=>{const txt='Join me on DuoPurse, our household budget: '+link;try{if(navigator.share){await navigator.share({title:'DuoPurse invite',text:txt,url:link});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(link);sh.textContent='Link copied'}catch(e){$('#pdl').select()}};
+   const sh=$('#pdsh');if(sh)sh.onclick=async()=>{const txt='Join me on Budira, our household budget: '+link;try{if(navigator.share){await navigator.share({title:'Budira invite',text:txt,url:link});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(link);sh.textContent='Link copied'}catch(e){$('#pdl').select()}};
    const cp=$('#pdcp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(link);cp.textContent='Copied'}catch(e){$('#pdl').select()}};
    $('#pdcx').onclick=async()=>{const b=$('#pdcx');b.disabled=true;const r=await sb.rpc('cancel_invite');if(r.error){b.disabled=false;$('#e').textContent='Couldn’t cancel. Check your connection and try again.';return}S.hh=r.data;clearInterval(soloPoll);menuHH();close()};
    const nw=$('#pdnew');if(nw)nw.onclick=async()=>{nw.disabled=true;const r=await sb.rpc('invite_partner',{partner_email:h.partner_email});if(r.error){nw.disabled=false;$('#e').textContent=r.error.message;return}S.hh=r.data;menuHH();soloWatch();partnerDlg()}});return}
@@ -2620,9 +2621,9 @@ function remDlg(keep){const inc=isInc();const st={on:'On',off:'Off',denied:'Bloc
  const tg=$('#rtog');if(tg)tg.onchange=async()=>{const g=grab();await pushToggle();if(!$('#rtog')&&$('#dt')&&$('#dt').textContent!=='Reminders')return;remDlg(g)};
  $('#f').onsubmit=e=>{e.preventDefault();const g=grab();const meta=clone(S.meta||{});meta.payday={day:g.day,wk:g.wk};meta.reminders=g.rem;saveMeta(meta);close()}})}
 async function pushToggle(){
- if(S.push==='install'){infoDlg('Add DuoPurse to your Home Screen first','On iPhone, reminders only work in the home-screen app. In Safari, tap Share → Add to Home Screen, open DuoPurse from the new icon, then turn reminders on from the menu.');return}
- if(S.push==='unsupported'){infoDlg('Reminders aren’t available here','This browser can’t show notifications from web apps. On Android use Chrome; on iPhone add DuoPurse to your Home Screen (iOS 16.4 or later).');return}
- if(S.push==='denied'){infoDlg('Notifications are blocked','Turn notifications on for DuoPurse in your phone’s Settings (Notifications), then try again.');return}
+ if(S.push==='install'){infoDlg('Add Budira to your Home Screen first','On iPhone, reminders only work in the home-screen app. In Safari, tap Share → Add to Home Screen, open Budira from the new icon, then turn reminders on from the menu.');return}
+ if(S.push==='unsupported'){infoDlg('Reminders aren’t available here','This browser can’t show notifications from web apps. On Android use Chrome; on iPhone add Budira to your Home Screen (iOS 16.4 or later).');return}
+ if(S.push==='denied'){infoDlg('Notifications are blocked','Turn notifications on for Budira in your phone’s Settings (Notifications), then try again.');return}
  if(S.push==='busy'||!swReg)return;
  const was=S.push;S.push='busy';pushLabels();
  try{

@@ -150,7 +150,6 @@ end $$;
 grant execute on function public.household_status(), public.create_household(text), public.invite_partner(text),
   public.cancel_invite(), public.accept_invite(text), public.is_member() to authenticated;
 
--- Done. You should see "Success. No rows returned".
 
 -- 7. New-user alerts for the app owner --------------------------
 -- One row per person once the owner has been told about them (only the server writes here).
@@ -169,3 +168,5 @@ alter table public.signup_notices enable row level security;
 --   left join household_users hu on hu.user_id = u.id
 --   left join households h on h.id = hu.household_id
 --   order by u.created_at desc;
+
+-- Done. You should see "Success. No rows returned".
