@@ -2721,7 +2721,7 @@ async function hhInit(u){S.hhErr='';let r=await sb.rpc('household_status');
  if(r.error){if(r.error.code==='PGRST202'||/household_status/.test(r.error.message||'')){S.hh=null;S.hid=null;return 'old'}throw r.error}
  let st=r.data||{};const tok=joinTok();
  if((st.state==='none'||st.state==='waiting')&&(tok||st.invite_for_me)){const a=await sb.rpc('accept_invite',{tok:tok||null});dropTok();if(!a.error)st=a.data;else if(tok)S.hhErr=a.error.message}
- if(st.state==='none'){const um=u.user_metadata||{};const pe=um.partner_email;if(pe){const c=await sb.rpc('create_household',{partner_email:pe});if(!c.error)st=c.data;else S.hhErr=c.error.message}else if(um.mode==='individual'){const c=await sb.rpc('create_household',{partner_email:null});if(!c.error)st=c.data;else S.hhErr=c.error.message}}
+ if(st.state==='none'){const um=u.user_metadata||{};const pe=um.partner_email;const mk=async a=>{const c=await sb.rpc('create_household',{partner_email:a});if(!c.error)return c.data;if(/already in a household/i.test(c.error.message||'')){const r2=await sb.rpc('household_status');if(!r2.error&&r2.data)return r2.data}S.hhErr=c.error.message;return st};if(pe)st=await mk(pe);else if(um.mode==='individual')st=await mk(null)}
  if(st.state&&st.state!=='none'&&Date.now()-new Date(u.created_at||0).getTime()<864e5){try{const t=(await sb.auth.getSession()).data.session;if(t)fetch('/api/new-user-email',{method:'POST',headers:{Authorization:'Bearer '+t.access_token}}).catch(()=>{})}catch(_){}}
  S.hh=st;S.hid=st.household_id||null;return st.state==='active'||st.state==='closing'||st.state==='solo'?'ok':'wait'}
 const hhOk=()=>!S.hh||S.hh.state==='active'||S.hh.state==='closing'||S.hh.state==='solo';
@@ -2731,7 +2731,7 @@ function soloWatch(){clearInterval(soloPoll);if(!isSolo()||!S.hh.token||S.hh.exp
  if(st.state==='active'){clearInterval(soloPoll);close();startedFor=null;const x=await sb.auth.getSession();startFor(x.data.session);return}
  if(st.token!==S.hh.token||st.expired!==S.hh.expired){S.hh=st;if($('#dt')&&$('#dt').dataset.pd)partnerDlg();menuHH()}},6000)}
 let hhPoll=null;
-function hhWatch(session){clearInterval(hhPoll);hhPoll=setInterval(async()=>{if(!S.uid||hhOk()){clearInterval(hhPoll);return}const r=await sb.rpc('household_status');if(r.error)return;const st=r.data||{};if(st.state==='active'||st.state==='closing'||st.invite_for_me!==(S.hh||{}).invite_for_me||st.token!==(S.hh||{}).token){if(st.state==='active'||st.state==='closing'){clearInterval(hhPoll);startedFor=null;startFor(session)}else{S.hh=st;render()}}},4000)}
+function hhWatch(session){clearInterval(hhPoll);hhPoll=setInterval(async()=>{if(!S.uid||hhOk()){clearInterval(hhPoll);return}const r=await sb.rpc('household_status');if(r.error)return;const st=r.data||{};if(st.state==='active'||st.state==='closing'||st.state==='solo'||st.invite_for_me!==(S.hh||{}).invite_for_me||st.token!==(S.hh||{}).token){if(st.state==='active'||st.state==='closing'||st.state==='solo'){clearInterval(hhPoll);startedFor=null;startFor(session)}else{S.hh=st;render()}}},4000)}
 function hhView(){const h=S.hh||{};const card='<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span><button type="button" class="athm" data-athm aria-label="'+(document.documentElement.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode')+'">'+(document.documentElement.dataset.theme==='dark'?ATH_SUN:ATH_MOON)+'</button></div>';
  const err=S.hhErr?'<div class="err">'+esc(S.hhErr)+'</div>':'';const so='<button class="btn" data-so style="border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px;color:var(--mut)">Sign out</button>';
  const inv=h.invite_for_me?'<div class="card" style="padding:16px;display:grid;gap:10px;background:var(--gbg);border:0"><b>You have an invite</b><span style="font-size:14px;color:var(--mut)">Your partner invited you to their household.</span><button class="btn pri" id="hjoin">Join their household</button></div>':'';
@@ -3020,7 +3020,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798841610';
+const BUILD='1798843318';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
