@@ -1611,7 +1611,7 @@ const SPL_HTML='<div class="splw"><img class="splr" src="/logo-mark.png?v=7" alt
 function splashShow(cb){SPL_CB=cb||SPL_CB;let d=document.getElementById('splash');if(!d){d=document.createElement('div');d.id='splash';d.setAttribute('role','status');d.setAttribute('aria-label','Budira is loading');d.innerHTML=SPL_HTML;document.body.appendChild(d)}
  if(d.dataset.on)return;d.dataset.on='1';SPL_T0=Date.now();
  const ob=()=>S.loaded&&S.uid&&(!S.meta||(typeof obOn==='function'&&obOn()));
- const t=()=>{const el=Date.now()-SPL_T0;if(ob()&&!SPL_CB){splashHide();return}if(el<5000||(!S.uid&&el<7000)||(S.uid&&!S.loaded&&!S.fatal&&!(S.hh&&!hhOk())&&el<15000)){setTimeout(t,150);return}splashHide()};setTimeout(t,150)}
+ const t=()=>{const el=Date.now()-SPL_T0;if(ob()&&!SPL_CB){splashHide();return}if(el<1000||(!S.uid&&el<7000)||(S.uid&&!S.loaded&&!S.fatal&&!(S.hh&&!hhOk())&&el<15000)){setTimeout(t,150);return}splashHide()};setTimeout(t,150)}
 function splashHide(){const e=document.getElementById('splash');if(!e||e.dataset.out)return;e.dataset.out='1';e.classList.add('splout');setTimeout(()=>e.remove(),420);const cb=SPL_CB;SPL_CB=null;if(cb)setTimeout(cb,300)}
 function render(){document.documentElement.classList.toggle('authmode',!!(S.needAuth||(S.hh&&!hhOk())));lkCheck();setTimeout(fabSync,0);document.documentElement.classList.remove('obmode');{const t=S._bilTop||0;requestAnimationFrame(()=>{sizeBil();const k=S.view+'|'+S.owner+'|'+S.bid+'|'+S.month;if(S._bilK!==k){S._bilK=k;S._bilTop=0;return}const n=document.getElementById('bil');if(n&&t)n.scrollTop=t})}if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('hideSal')==='1'}catch(e){S.hideSal=false}}PIE=(document.documentElement.dataset.sk2==='b2'&&!document.documentElement.dataset.skin?PIE_SK[document.documentElement.dataset.theme==='dark'?'b2d':'b2']:PIE_SK[document.documentElement.dataset.skin||'calm'])||PIE_DUO;
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
@@ -2850,7 +2850,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798835450';
+const BUILD='1798835936';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
