@@ -8,8 +8,8 @@ self.addEventListener('push', e => {
   const title = d.title || 'Budira';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || 'Time for a quick look at your budget.',
-    icon: '/icon-192.png',
-    badge: '/icon-192.png',
+    icon: '/icon-192.png?v=7',
+    badge: '/icon-192.png?v=7',
     tag: d.tag || 'duopurse-weekly',
     data: { url: d.url || '/' }
   }));

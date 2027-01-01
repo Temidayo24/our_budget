@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Budira</title>
 <meta name="theme-color" content="#F4F3F6">
-<link rel="manifest" href="/manifest.webmanifest?v=6">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=6">
-<link rel="icon" sizes="any" href="/favicon.ico?v=6">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+<link rel="manifest" href="/manifest.webmanifest?v=7">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=7">
+<link rel="icon" sizes="any" href="/favicon.ico?v=7">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Budira">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var k=localStorage.getItem('skin');if(k&&k!=='duo'&&k!=='arcade')document.documentElement.dataset.skin=k;if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var k=localStorage.getItem('skin');if(k==='b2')document.documentElement.dataset.sk2='b2';else if(k&&k!=='duo'&&k!=='arcade')document.documentElement.dataset.skin=k;if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&family=Inter:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F4F7FB,#0B1420);--card:light-dark(#FFFFFF,#13202F);--ink:light-dark(#0E2238,#E8EEF5);--mut:light-dark(#5B6B7E,#9AA9BB);--line:light-dark(#E3E9F1,#22324A);--soft:light-dark(#F3F7FB,#101B29);--g:light-dark(#1A5575,#8FCADA);--gbg:light-dark(#E8F2F8,#163049);--b:light-dark(#1A5575,#8FCADA);--bbg:light-dark(#E8F2F8,#163049);--red:light-dark(#B8364C,#F08C9C);--rbg:light-dark(#FCEFF2,#36192A);--sv:light-dark(#0F7A6B,#5FD0BE);--svbg:light-dark(#E5F5F2,#11332F);--brand:light-dark(#1A5575,#5FA9C2);--sage:var(--gbg);--lemon:var(--gbg);--cream:#FFFFFF;--onb:light-dark(#FFFFFF,#06121D);--terra:light-dark(#C0394F,#E07A8C);--glass:light-dark(rgba(255,255,255,.78),rgba(19,32,47,.72));--gline:light-dark(rgba(14,34,56,.07),rgba(255,255,255,.07));--sh:0 1px 2px rgba(14,34,56,.04),0 8px 24px rgba(14,34,56,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -480,9 +480,24 @@ html body header.mbar:not(#_)::before{inset:0 0 -26px 0!important;background:lin
 .ov.full .acts{display:grid!important;grid-template-columns:1fr!important}.ov.full .acts .btn.pri{width:100%;min-height:50px}
 .nbinfo{padding:12px 16px!important}.nbo{grid-template-columns:1fr auto!important}.stc{padding:7px 14px!important}
 .ov .btn.del{color:var(--red)!important}.acts .idel svg,#gdel svg,.btn.del svg{width:20px;height:20px}.fdel svg{width:22px;height:22px}.fdel{display:grid;place-items:center;width:40px;height:40px;padding:0!important}
+
+.incb2.bcard .bcnm{font-size:19px;font-weight:700;color:#fff}
+.incb2.bcard{padding:20px 20px 18px!important}
+.incb2.bcard .bcpi{background:none!important;border:0;padding:4px;color:rgba(255,255,255,.72);display:grid;place-items:center}.incb2.bcard .bcpi svg{width:24px;height:24px}
+.bn2{margin-top:14px}.bn2.bcsal,.bn2 .bcsal{justify-content:flex-start}
+.incb2.bcard .ibig{font-size:46px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.05}
+.incb2.bcard .salx{color:rgba(255,255,255,.72)}
+.bnsub{color:rgba(255,255,255,.72);font-size:15px;margin-top:6px}
+.bnbar{height:10px;border-radius:99px;background:rgba(255,255,255,.2);margin:18px 0 18px;overflow:hidden}
+.bnbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#D82B96,#F06AB8);box-shadow:0 0 12px rgba(236,72,153,.7)}
+.bn3{display:grid;grid-template-columns:repeat(3,1fr)}.bn3>div{display:grid;gap:6px;padding:0 12px;border-left:1px solid rgba(255,255,255,.18);min-width:0}.bn3>div:first-child{border-left:0;padding-left:0}
+.bn3 span{color:rgba(255,255,255,.72);font-size:14px}.bn3 b{color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bnpill{display:inline-block;width:26px;height:12px;border-radius:99px;background:#D82B96;flex:none}
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="Budira is loading"><div class="splw"><img class="splr" src="/logo-mark.png?v=7" alt="" aria-hidden="true"><span class="spln">Budira</span></div></div>
+<script>try{if(!localStorage.getItem('our-budget-auth'))document.getElementById('splash').remove();else if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
 .app{display:grid;min-height:100vh}
 .side{display:none}
@@ -552,13 +567,13 @@ main{padding:32px 40px 48px}
 </style>
 
 <header class="mbar">
-<div class="brand"><img class="logo lbox" src="/icon-192.png?v=6" alt="Budira" width="36" height="36"></div>
+<div class="brand"><img class="logo lbox" src="/icon-192.png?v=7" alt="Budira" width="36" height="36"></div>
 <button type="button" class="hb chatb" id="chatb" aria-label="Chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span class="chd" id="chd" hidden></span></button><button type="button" class="hb bell" id="bell" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bdg" hidden></span></button><button type="button" class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="mmenu card" id="mmenu" hidden><button type="button" class="mi" data-prof><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button><button type="button" class="mi" data-skinpick><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Theme</button><button type="button" class="mi tt" data-tt></button><button type="button" class="mi" data-cur><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 1-3 2.2 0 2.9 6 1.6 6 4.6 0 1.2-1.3 2.2-3 2.2a3.2 3.2 0 0 1-3-1.6M12 6.5v1.5M12 16v1.5"/></svg>Change currency</button><button type="button" class="mi" data-push></button><button type="button" class="mi" data-lock hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>Biometric lock</button><button type="button" class="mi" data-exp><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export &amp; backup</button><button type="button" class="mi" id="mpart" data-partner hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M18 8v6M15 11h6"/></svg><span class="mpt">Invite partner</span></button><button type="button" class="mi mdel" id="mclose" data-closehh hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>Close household</button><button type="button" class="mi" data-so><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </header>
 <div class="app">
 <aside class="side">
-<div class="brand"><img class="logo lbox" src="/icon-192.png?v=6" alt="Budira" width="36" height="36"></div>
+<div class="brand"><img class="logo lbox" src="/icon-192.png?v=7" alt="Budira" width="36" height="36"></div>
 <nav class="nav" aria-label="Sections"><button data-v="budget">Budget</button><button data-v="expenses">Expenses</button><button data-v="savings">Savings</button><button data-v="goals">Goals</button><button data-v="reports">Reports</button></nav>
 <div class="house"><div class="lbl">Household</div><div id="hh">Loading…</div><div style="font-size:13px;color:var(--g)">Family savings sync between you</div><button class="btn tt" data-skinpick><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>Theme</button><button class="btn tt" data-tt id="tts"></button><button class="btn tt" data-push id="pushs" hidden></button><button class="btn tt" data-exp id="exps" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export &amp; backup</button><button class="btn" id="so" data-so hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div>
 </aside>
@@ -1230,6 +1245,167 @@ html[data-theme=light] .pot.card[data-svk=pers]{background:#F2FAF7!important;bor
 html[data-theme=light] .pot.card[data-svk=pers] .svh,html[data-theme=light] .pot.card[data-svk=pers] b,html[data-theme=light] .pot.card[data-svk=pers] .num,html[data-theme=light] .pot.card[data-svk=pers] span:not(.tag),html[data-theme=light] .pot.card[data-svk=pers] .pxbtn{color:#065F46!important}
 html[data-theme=light] .pot.card[data-svk=pers] .svh svg{color:#047857!important}
 .brand .lbox{border-radius:9px}
+.alock{display:flex;align-items:center;gap:10px}.aname{font-family:"Figtree",system-ui,sans-serif;font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1;color:#1A1625}
+html[data-theme=dark] .aname{color:#FFFFFF}
+/* dark-mode copies of neon rules */
+html:not([data-skin])[data-theme=dark]{--acc:#2BB8D0;--accbg:#6B4BFF;--accink:#FFFFFF;--acct:#8B6CFF}
+html:not([data-skin])[data-theme=dark] body .pot.fam{background:linear-gradient(rgba(16,14,32,.30),rgba(16,14,32,.30)),linear-gradient(135deg,#C826A8,#6D3DF5 55%,#0D8FA8)!important;border:0!important;color:#fff}
+html:not([data-skin])[data-theme=dark] body .rrate b{color:#8B6CFF!important}
+html:not([data-skin])[data-theme=dark] .chov{--chg:linear-gradient(170deg,#C826A8 0%,#6D3DF5 50%,#0D8FA8 100%);background:var(--chg)!important;color:#fff}
+html:not([data-skin])[data-theme=dark] .qfab{background:#6B4BFF!important;color:#fff!important}
+html:not([data-skin])[data-theme=dark] .tgl:checked{background:#6B4BFF!important}
+html:not([data-skin])[data-theme=dark]{--bg:#0E0C18;--card:#181528;--ink:#F4F3FA;--mut:#B3B0C6;--line:#2C2842;--soft:#201C33;--g:#2BB8D0;--gbg:#231D45;--red:#F87171;--sv:#2BB8D0;--brand:#8B6CFF}
+html:not([data-skin])[data-theme=dark] body,html:not([data-skin])[data-theme=dark]{background:radial-gradient(120% 60% at 50% 0%,#2A0B55,#0E0C18 60%) fixed}
+html:not([data-skin])[data-theme=dark] .card,html:not([data-skin])[data-theme=dark] .icb,html:not([data-skin])[data-theme=dark] .chip:not(.on),html:not([data-skin])[data-theme=dark] .btn:not(.pri){background:#181528!important;border:1px solid #8B6CFF66!important;box-shadow:0 0 14px #8B6CFF22,inset 0 0 0 1px #2BB8D014!important}
+html:not([data-skin])[data-theme=dark] .inc{background:linear-gradient(rgba(16,14,32,.30),rgba(16,14,32,.30)),linear-gradient(135deg,#C826A8,#6D3DF5 55%,#0D8FA8)!important;box-shadow:0 0 28px #8B6CFF55!important}
+html:not([data-skin])[data-theme=dark] .btn.pri,html:not([data-skin])[data-theme=dark] .sv-stat{background:#6B4BFF!important;color:#FFFFFF!important;border-color:#2BB8D0!important;box-shadow:0 0 16px #2BB8D066!important}
+html:not([data-skin])[data-theme=dark] .chip.on{background:#8B6CFF!important;color:#FFFFFF!important;box-shadow:0 0 12px #8B6CFF88}
+html:not([data-skin])[data-theme=dark] h1{text-shadow:0 0 12px #8B6CFFaa}
+html:not([data-skin])[data-theme=dark] .mbar,html:not([data-skin])[data-theme=dark] .tabs{background:#0E0C18ee!important;border-color:#2C2842!important}
+html:not([data-skin])[data-theme=dark] .bv-p{background:#8B6CFF}
+html:not([data-skin])[data-theme=dark] .bv-a{background:#2BB8D0}
+/* ---- Budira dark ---- */
+html:not([data-skin])[data-theme=dark]{--bg-canvas:#0E0C18;--bg-surface:#181528;--bg-surface-subtle:#201C33;--border-hairline:#2C2842;--text-primary:#F4F3FA;--text-secondary:#B3B0C6;--text-muted:#8E8AA3;--text-on-brand:#FFFFFF;--brand-primary:#6B4BFF;--brand-primary-hover:#5B3DF5;--brand-soft:#231D45;--hero-from:#C826A8;--hero-via:#6D3DF5;--hero-to:#0D8FA8;--hero-scrim:rgba(16,14,32,.30);--success-bg:#0E2A22;--success-text:#6EE7B7;--success-border:#1F5A46;--warning-bg:#2A2110;--warning-text:#FBBF24;--warning-border:#5A4512;--danger-bg:#2A1316;--danger-text:#F87171;--danger-border:#5A2328;
+ --hero:linear-gradient(var(--hero-scrim),var(--hero-scrim)),linear-gradient(135deg,var(--hero-from),var(--hero-via) 55%,var(--hero-to));
+ --bg:var(--bg-canvas);--card:var(--bg-surface);--soft:var(--bg-surface-subtle);--line:var(--border-hairline);--ink:var(--text-primary);--mut:var(--text-secondary);
+ --brand:var(--brand-primary);--onb:var(--text-on-brand);--g:var(--brand-primary);--gbg:var(--brand-soft);--b:var(--brand-primary);--bbg:var(--brand-soft);
+ --sv:var(--success-text);--svbg:var(--success-bg);--red:var(--danger-text);--rbg:var(--danger-bg);--terra:var(--danger-text);
+ --acc:var(--hero-to);--accbg:var(--brand-primary);--accink:var(--text-on-brand);--acct:var(--brand-primary);
+ --glass:rgba(24,21,40,.86);--gline:rgba(255,255,255,.08);--metal:var(--bg-surface);--edge:var(--border-hairline);--lime:var(--success-bg);
+ --sh:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35);color-scheme:dark}
+html:not([data-skin])[data-theme=dark] body,html:not([data-skin])[data-theme=dark]{background:var(--bg-canvas)!important;color:var(--text-primary)}
+html:not([data-skin])[data-theme=dark] h1{color:var(--text-primary)!important;text-shadow:none!important}
+html:not([data-skin])[data-theme=dark] .card,html:not([data-skin])[data-theme=dark] .icb,html:not([data-skin])[data-theme=dark] .chip:not(.on),html:not([data-skin])[data-theme=dark] .btn:not(.pri){background:var(--bg-surface)!important;border:1px solid var(--border-hairline)!important;box-shadow:var(--sh)!important;color:var(--text-primary)}
+html:not([data-skin])[data-theme=dark] .inc,html:not([data-skin])[data-theme=dark] .card.ryc2,html:not([data-skin])[data-theme=dark] .pot.fam,html:not([data-skin])[data-theme=dark] body .pot.fam{background:var(--hero)!important;border:0!important;color:#fff!important;box-shadow:0 8px 24px rgba(109,61,245,.22)!important}
+html:not([data-skin])[data-theme=dark] .btn.pri{background:var(--brand-primary)!important;color:var(--text-on-brand)!important;border-color:var(--brand-primary)!important;box-shadow:0 4px 14px rgba(107,75,255,.35)!important}
+html:not([data-skin])[data-theme=dark] .btn.pri:hover{background:var(--brand-primary-hover)!important}
+html:not([data-skin])[data-theme=dark] .sv-stat,html:not([data-skin])[data-theme=dark] .card.sv-stat,html:not([data-skin])[data-theme=dark] .stats .card.sv-stat{background:var(--success-bg)!important;color:var(--success-text)!important;border:1px solid var(--success-border)!important;box-shadow:none!important}
+html:not([data-skin])[data-theme=dark] .chip.on{background:var(--brand-primary)!important;color:#fff!important;box-shadow:none!important}
+html:not([data-skin])[data-theme=dark] .qfab{background:var(--brand-primary)!important;color:#fff!important}
+html:not([data-skin])[data-theme=dark] .tgl:checked{background:var(--brand-primary)!important}
+html:not([data-skin])[data-theme=dark] .bv-p{background:var(--brand-primary)}html:not([data-skin])[data-theme=dark] .bv-a{background:var(--hero-to)}
+html:not([data-skin])[data-theme=dark] .chov{--chg:linear-gradient(170deg,var(--hero-from),var(--hero-via) 55%,var(--hero-to))}
+html:not([data-skin])[data-theme=dark] .obopt.on{border-color:var(--brand-primary);background:var(--brand-soft)}
+html[data-theme=dark] .lockov{background:linear-gradient(rgba(16,14,32,.30),rgba(16,14,32,.30)),linear-gradient(165deg,#C826A8 0%,#6D3DF5 50%,#0D8FA8 100%)!important}html[data-theme=dark] .lockov::after{background:#0D8FA8!important}
+html[data-theme=dark] body .ryc2 .ryt>div.rsvt:not(.rrate){background:rgba(14,42,34,.92)!important;border:1px solid #1F5A46!important;box-shadow:none!important}
+html[data-theme=dark] body .ryc2 .ryt>div.rsvt:not(.rrate) b,html[data-theme=dark] body .ryc2 .ryt>div.rsvt:not(.rrate) span{color:#A7F3D0!important}
+html[data-theme=dark] body .ryc2 .rsvt .ryi,html[data-theme=dark] body .ryc2 .ryt>div.rsvt:not(.rrate) .ryi{color:#6EE7B7!important}
+html[data-theme=dark] .pot.card[data-svk=pers]{background:#0E2A22!important;border:1px solid #1F5A46!important;box-shadow:none!important;color:#A7F3D0}
+html[data-theme=dark] .pot.card[data-svk=pers] .svh,html[data-theme=dark] .pot.card[data-svk=pers] b,html[data-theme=dark] .pot.card[data-svk=pers] .num,html[data-theme=dark] .pot.card[data-svk=pers] span:not(.tag),html[data-theme=dark] .pot.card[data-svk=pers] .pxbtn{color:#A7F3D0!important}
+html[data-theme=dark] .pot.card[data-svk=pers] .svh svg{color:#6EE7B7!important}
+html[data-theme=dark] .sv-stat .lbl,html[data-theme=dark] .sv-stat .num,html[data-theme=dark] .sv-stat b,html[data-theme=dark] .sv-stat span{color:#6EE7B7!important}
+html:not([data-skin])[data-theme=dark] .ryc2 .rrate{background:rgba(24,21,40,.55)!important;border:1px solid rgba(255,255,255,.14)!important;color:#F4F3FA!important}
+html:not([data-skin])[data-theme=dark] .ryc2 .rrate span{color:#F4F3FA!important}html:not([data-skin])[data-theme=dark] .ryc2 .rrate b{color:#C4B5FD!important}
+.lpmd{margin:8px 0 0;line-height:1.5;opacity:.85}.lpprivc .lpmd{color:#065F46}.lpend p{color:#5A586B;font-size:17px;line-height:1.5;max-width:520px;margin:0 auto}.lpft{flex-wrap:wrap;row-gap:14px}.lpft>span{white-space:nowrap}.lpfn{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}@media(max-width:600px){.lpfn{width:100%}}.lpfl{color:inherit;text-decoration:none;font-size:14px;opacity:.8}
+html.lpmode body,html.lpmode{background:#F7F7FA!important;overflow-x:clip}
+html.lpmode .app{grid-template-columns:minmax(0,1fr)!important}html.lpmode aside.side,html.lpmode header.mbar,html.lpmode nav.tabs,html.lpmode #qadd{display:none!important}
+.lpphones{overflow:visible;max-width:100%}
+html.lpmode main{max-width:none!important;padding:0!important;margin:0!important}
+.lp{font-family:"Figtree",system-ui,sans-serif;color:#181820;background:#F7F7FA;width:100%}
+.lp h1,.lp h2,.lp h3{font-family:"Figtree",system-ui,sans-serif;margin:0;color:#181820;text-shadow:none!important}
+.lph{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) max(20px,calc((100% - 1040px) / 2)) 12px;background:rgba(247,247,250,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lph img{border-radius:8px}.lph b{font-weight:800;font-size:22px;letter-spacing:-.02em}.lph span{flex:1}
+.lpin{border:1px solid #E6E3F0;background:#fff;color:#181820;font:inherit;font-weight:600;font-size:15px;padding:9px 16px;border-radius:999px;cursor:pointer}
+.lphero{max-width:1080px;margin:0 auto;padding:28px 20px 40px;display:grid;gap:36px}
+.lphc h1{font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.lphc p{font-size:18px;line-height:1.55;color:#5A586B;margin:16px 0 24px}
+.lpcta{display:flex;flex-wrap:wrap;gap:12px}.lphc small{display:block;margin-top:16px;color:#7A778A;font-size:14px}
+.lpgo{border:0;background:#5B3DF5;color:#fff;font:inherit;font-weight:700;font-size:17px;padding:15px 26px;border-radius:14px;cursor:pointer;box-shadow:0 6px 18px rgba(91,61,245,.28)}
+.lpghost{border:1px solid #E6E3F0;background:#fff;color:#181820;font:inherit;font-weight:600;font-size:17px;padding:15px 22px;border-radius:14px;cursor:pointer}
+.lpphones{position:relative;height:460px;display:flex;justify-content:center}
+.lpp{width:210px;border-radius:30px;border:6px solid #181820;box-shadow:0 24px 50px rgba(24,24,32,.18);background:#fff;display:block}
+.lpp1{position:relative;z-index:2;transform:translateX(-38px)}.lpp2{position:absolute;top:34px;left:50%;transform:translateX(-10px) rotate(4deg);opacity:.96}
+@media(max-width:420px){.lpp{width:180px}.lpphones{height:400px}}
+.lps{max-width:1080px;margin:0 auto;padding:44px 20px}
+.lps h2{font-size:30px;letter-spacing:-.02em;font-weight:800;line-height:1.15}.lpsub{color:#5A586B;font-size:17px;margin:10px 0 26px}
+.lpfg{display:grid;grid-template-columns:1fr;gap:14px}
+.lpf{background:#fff;border:1px solid #E6E3F0;border-radius:18px;padding:20px}
+.lpfi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#EFEBFD;color:#5B3DF5;margin-bottom:12px}
+.lpf h3{font-size:18px;font-weight:700}.lpf p{color:#5A586B;margin:6px 0 0;line-height:1.5;font-size:15.5px}
+.lpmg{display:grid;gap:14px}.lpm{border-radius:22px;padding:24px;background:#fff;border:1px solid #E6E3F0}
+.lpm2{background:linear-gradient(rgba(16,14,32,.22),rgba(16,14,32,.22)),linear-gradient(135deg,#C826A8,#6D3DF5 55%,#0D8FA8);border:0;color:#fff}
+.lpm2 h3{color:#fff}.lptag{display:inline-block;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:#EFEBFD;color:#5B3DF5;margin-bottom:12px}
+.lpm2 .lptag{background:rgba(255,255,255,.18);color:#fff}.lpm h3{font-size:22px;font-weight:800}
+.lpm ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}.lpm li{padding-left:28px;position:relative;line-height:1.45}
+.lpm li::before{content:'';position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#10B981 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.lppriv{display:grid;gap:28px;align-items:center}.lpprivc{background:#F2FAF7;border:1px solid #A7F3D0;border-radius:22px;padding:26px}
+.lpprivc h2{color:#065F46}.lpprivc ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px;color:#065F46;line-height:1.5}.lpprivc b{color:#065F46}
+.lpp3{width:220px;justify-self:center}
+.lpfaq{display:grid;gap:10px;margin-top:20px}.lpq{background:#fff;border:1px solid #E6E3F0;border-radius:16px;padding:0 18px}
+.lpq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0;font-weight:700;font-size:16.5px}
+.lpq summary::-webkit-details-marker{display:none}.lpq summary i{width:10px;height:10px;border-right:2.4px solid #7A778A;border-bottom:2.4px solid #7A778A;transform:rotate(45deg);transition:transform .2s;flex:0 0 auto;margin-top:-4px}
+.lpq[open] summary i{transform:rotate(-135deg);margin-top:4px}.lpq p{margin:0 0 17px;color:#5A586B;line-height:1.55}
+.lpend{max-width:1080px;margin:10px auto 0;padding:40px 24px;text-align:center;display:grid;gap:18px;justify-items:center;background:#EFEBFD;border-radius:28px;width:calc(100% - 40px);box-sizing:border-box}
+.lpend h2{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.lpft{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:28px 20px calc(env(safe-area-inset-bottom) + 28px);color:#7A778A;font-size:14px}
+.lpft img{border-radius:6px}.lpft span{flex:1}.lpft button{border:0;background:none;color:#5B3DF5;font:inherit;font-weight:600;cursor:pointer}
+.lpback{border:0;background:none;font-size:30px;line-height:1;color:#7A778A;padding:0 6px 0 0;cursor:pointer;margin-left:-4px}
+html[data-theme=dark] .lpback{color:#B3B0C6}
+@media(min-width:760px){.lphc h1{font-size:54px}.lpfg{grid-template-columns:repeat(3,1fr)}.lpmg{grid-template-columns:1fr 1fr}.lppriv{grid-template-columns:1.3fr 1fr}
+ .lphero{grid-template-columns:1.1fr 1fr;align-items:center;padding-top:56px}.lpphones{height:520px}.lpp{width:236px}}
+#splash{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#F7F7FA;transition:opacity .4s ease}
+html[data-theme=dark] #splash{background:#0E0C18}
+#splash.splout{opacity:0;pointer-events:none}
+.splw{display:grid;justify-items:center;gap:18px}
+.splr{width:56px;height:56px;display:block;animation:splspin 1.4s linear infinite}
+.spln{font-family:"Figtree",system-ui,-apple-system,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.02em;color:#1A1625;line-height:1}
+html[data-theme=dark] .spln{color:#FFFFFF}
+@keyframes splspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.splr{animation-duration:3s}}
+
+html[data-sk2=b2]:not([data-skin])[data-theme=light]{--bg-canvas:#f7f7f8;--bg-surface:#ffffff;--bg-surface-subtle:#f0eff2;--border-hairline:#e6e4e9;--text-primary:#141216;--text-secondary:#5c5863;--text-muted:#8a8592;--text-on-brand:#ffffff;--brand-primary:#d92693;--brand-primary-hover:#be1e7f;--brand-soft:#fce7f3;--hero:#141216;--acc:#d92693;--sh:0 1px 2px rgba(20,18,22,.04),0 6px 18px rgba(20,18,22,.06)}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark]{--bg:#0C0B0E;--card:#17151A;--soft:#1F1C23;--line:#2A2730;--ink:#F5F4F7;--mut:#A9A5B0;--brand:#E0459F;--g:#E0459F;--gbg:#3A1430;--acc:#E0459F;--accbg:#d92693;--acct:#E0459F;--bbg:#3A1430;--b:#E0459F}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark] body,html[data-sk2=b2]:not([data-skin])[data-theme=dark]{background:#0C0B0E!important}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark] .card,html[data-sk2=b2]:not([data-skin])[data-theme=dark] .icb,html[data-sk2=b2]:not([data-skin])[data-theme=dark] .chip:not(.on),html[data-sk2=b2]:not([data-skin])[data-theme=dark] .btn:not(.pri){background:#17151A!important;border:1px solid #2A2730!important;color:#F5F4F7}
+html[data-sk2=b2]:not([data-skin])[data-theme=light] body,html[data-sk2=b2]:not([data-skin])[data-theme=light],html[data-sk2=b2]:not([data-skin])[data-theme=light] .mbar,html[data-sk2=b2]:not([data-skin])[data-theme=light] .tabs{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html[data-sk2=b2]:not([data-skin]) .inc,html[data-sk2=b2]:not([data-skin]) .card.ryc2,html[data-sk2=b2]:not([data-skin]) .pot.fam,html[data-sk2=b2]:not([data-skin]) body .pot.fam{background:#141216!important;border:0!important;color:#fff!important;box-shadow:0 10px 24px rgba(20,18,22,.18)!important;border-radius:20px!important}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark] .inc,html[data-sk2=b2]:not([data-skin])[data-theme=dark] .card.ryc2,html[data-sk2=b2]:not([data-skin])[data-theme=dark] .pot.fam,html[data-sk2=b2]:not([data-skin])[data-theme=dark] body .pot.fam{background:#1C1A20!important;border:1px solid #2A2730!important}
+html[data-sk2=b2]:not([data-skin]) .bnbar{height:8px;background:rgba(217,38,147,.22)!important;margin:16px 0 18px}
+html[data-sk2=b2]:not([data-skin]) .bnbar i{background:linear-gradient(90deg,#ff5ec4 0%,#d92693 100%)!important;box-shadow:0 0 12px rgba(217,38,147,.6)}
+html[data-sk2=b2]:not([data-skin]) .bn3>div{border-left-color:rgba(255,255,255,.14)}
+html[data-sk2=b2]:not([data-skin]) .bnpill{width:44px;height:14px;background:#d92693}
+html[data-sk2=b2]:not([data-skin]) .incb2.bcard .ibig{font-size:2.5rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+html[data-sk2=b2]:not([data-skin]) .btn.pri,html[data-sk2=b2]:not([data-skin]) .lpgo{background:#d92693!important;border-color:#d92693!important;color:#fff!important;box-shadow:none!important}
+html[data-sk2=b2]:not([data-skin]) .btn.pri:hover{background:#be1e7f!important}
+html[data-sk2=b2]:not([data-skin]) .chip.on{background:#d92693!important;color:#fff!important}
+html[data-sk2=b2]:not([data-skin]) .bgm{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:4px 8px;margin-left:0;gap:10px}
+html[data-sk2=b2]:not([data-skin]) .qfab{background:#141216!important;color:#fff!important;box-shadow:0 10px 24px rgba(20,18,22,.22)!important}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark] .qfab{background:#d92693!important}
+html[data-sk2=b2]:not([data-skin]) .tabs button{position:relative;color:var(--mut)!important}
+html[data-sk2=b2]:not([data-skin]) .tabs button[aria-current=page]{color:var(--ink)!important;font-weight:600}
+html[data-sk2=b2]:not([data-skin]) .tabs button[aria-current=page]::before{content:"";position:absolute;top:-2px;left:50%;margin-left:-3.5px;width:7px;height:7px;border-radius:50%;background:#d92693}
+html[data-sk2=b2]:not([data-skin]) .tabs button[aria-current=page] svg{color:var(--ink)!important}
+html[data-sk2=b2]:not([data-skin]) input[type=checkbox]{border-radius:6px!important;border:1.5px solid #c9c5d1!important}
+html[data-sk2=b2]:not([data-skin])[data-theme=light] input[type=checkbox]:checked{background-color:#141216!important;border-color:#141216!important}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark] input[type=checkbox]:checked{background-color:#d92693!important;border-color:#d92693!important}
+html[data-sk2=b2]:not([data-skin]) .tag.tj{background:#d92693!important;color:#fff!important;border:0!important;border-radius:999px;padding:2px 9px;font-size:.75rem;font-weight:600}
+html[data-sk2=b2]:not([data-skin]) .bwrap{background:transparent!important}
+html[data-sk2=b2]:not([data-skin]) .inc::after,html[data-sk2=b2]:not([data-skin]) .inc::before,html[data-sk2=b2]:not([data-skin]) .pot.fam::after{display:none!important}
+html[data-sk2=b2]:not([data-skin]) .tabs button[aria-current=page] *{color:var(--ink)!important;stroke:currentColor}
+html[data-sk2=b2]:not([data-skin])[data-theme=light] input[type=checkbox]{accent-color:#141216}html[data-sk2=b2]:not([data-skin])[data-theme=dark] input[type=checkbox]{accent-color:#d92693}
+
+.bgrt{justify-content:center!important;margin:4px 0 2px!important}
+.bgm{margin-left:0!important;gap:20px!important;border:0!important;background:none!important;padding:0!important}
+.bgm .bca{width:34px;height:34px;border-radius:8px;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important;display:grid;place-items:center;padding:0}
+.bgm .bca:disabled{opacity:.35}
+.bgmn{font-size:18px!important;font-weight:600!important;padding:0 10px!important}
+.incb2.bcard{border-radius:10px!important}
+html .bgrt .bgm{gap:12px!important}
+html .bwrap .bgrt{margin:4px 0 16px!important}
+html .incb2.bcard{padding:16px 18px 14px!important;gap:4px!important}html .incb2.bcard .ine{font-size:26px!important}
+html .incb2.bcard .bcnm{font-size:17px}
+html .incb2.bcard .bn2{margin-top:8px}
+html .incb2.bcard .ibig{font-size:36px!important;line-height:1.05}
+html .incb2.bcard .bnsub{font-size:14px;margin-top:4px}
+html .incb2.bcard .bnbar{margin:12px 0 12px!important}
+html .incb2.bcard .bn3 span{font-size:13px}html .incb2.bcard .bn3 b{font-size:18px}html .incb2.bcard .bn3>div{gap:3px}html .bgrt .bgm .bgmn{padding:0 16px!important}
+html[data-sk2=b2]:not([data-skin]) .card,html[data-sk2=b2]:not([data-skin]) .pot.fam,html[data-sk2=b2]:not([data-skin]) .inc{border-radius:10px!important}
+
+html[data-theme=dark] img[src^="/logo-mark.png"]{content:url("/logo-mark-w.png?v=7")}
+
+html[data-theme=dark] .lp img[src^="/logo-mark.png"]{content:normal}
+html.lpmode .lp h1,html.lpmode .lp h2,html.lpmode .lp h3{color:#181820!important;text-shadow:none!important}
+html.lpmode .lp .lpm2 h3{color:#fff!important}html.lpmode .lp .lpprivc h2{color:#065F46!important}
 </style>
 <div id="dlg"></div>
 
@@ -1257,7 +1433,7 @@ const cicon=(k,sz)=>{const i=CICON[k];if(!i)return '';return '<span class="ci" s
 const TAG={joint:'<span class="tag tj">Family savings</span>',personal:'<span class="tag tp">Only you</span>',savings:'<span class="tag ts">Savings</span>'};
 const TRASH='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
-const S={open:(()=>{try{return JSON.parse(localStorage.getItem('openCats')||'{}')}catch(e){return {}}})(),members:{},needAuth:false,authMode:'in',authMsg:'',view:['#savings','#goals','#expenses','#reports'].includes(location.hash)?location.hash.slice(1):'budget',owner:null,shared:{},expMonth:null,expWho:'all',expQ:'',expCat:'',expFrom:'',expTo:'',repMode:'month',repYear:null,repWho:'all',db:null,user:null,uid:null,meta:null,months:{},loaded:false,contribs:{},family:{},names:{},bid:null,month:null,fail:null};
+const S={open:(()=>{try{return JSON.parse(localStorage.getItem('openCats')||'{}')}catch(e){return {}}})(),members:{},needAuth:false,authMode:(()=>{try{return (matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/^#join=/.test(location.hash))?'in':'landing'}catch(e){return 'in'}})(),authMsg:'',view:['#savings','#goals','#expenses','#reports'].includes(location.hash)?location.hash.slice(1):'budget',owner:null,shared:{},expMonth:null,expWho:'all',expQ:'',expCat:'',expFrom:'',expTo:'',repMode:'month',repYear:null,repWho:'all',db:null,user:null,uid:null,meta:null,months:{},loaded:false,contribs:{},family:{},names:{},bid:null,month:null,fail:null};
 const P=()=>'data/users/'+S.uid;
 
 /* ---------- writes: one at a time per doc ---------- */
@@ -1341,14 +1517,21 @@ addEventListener('resize',()=>sizeBil());
 document.addEventListener('click',e=>{if(e.target.closest('[data-eimp]')){impOpen(S.expMonth);return}if(e.target.closest('[data-pbx]')){S.paidOpen=S.paidOpen===false;render()}});
 {let ly=0,tm=null;const tb=on=>{const f=document.getElementById('qadd');if(f)f.classList.toggle('qhide',on);document.querySelectorAll('nav.tabs').forEach(n=>n.classList.toggle('tbhide',on))};addEventListener('scroll',()=>{const y=scrollY;if(y>ly+4&&y>80)tb(true);else if(y<ly-4)tb(false);ly=y;clearTimeout(tm);tm=setTimeout(()=>tb(false),900)},{passive:true})}
 function fabSync(){const qa=$('#qadd');if(!qa)return;const on=!!S.uid&&hhOk()&&!S.needAuth;qa.hidden=!(on&&S.view==='budget'&&!S.reorder&&!ro()&&!!curDoc())}
-function render(){document.documentElement.classList.toggle('authmode',!!(S.needAuth||(S.hh&&!hhOk())));lkCheck();setTimeout(fabSync,0);document.documentElement.classList.remove('obmode');{const t=S._bilTop||0;requestAnimationFrame(()=>{sizeBil();const k=S.view+'|'+S.owner+'|'+S.bid+'|'+S.month;if(S._bilK!==k){S._bilK=k;S._bilTop=0;return}const n=document.getElementById('bil');if(n&&t)n.scrollTop=t})}if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('hideSal')==='1'}catch(e){S.hideSal=false}}PIE=PIE_SK[document.documentElement.dataset.skin||(document.documentElement.dataset.theme==='light'?'calm':'arcade')]||PIE_DUO;
+let SPL_T0=0,SPL_CB=null;
+const SPL_HTML='<div class="splw"><img class="splr" src="/logo-mark.png?v=7" alt="" aria-hidden="true"><span class="spln">Budira</span></div>';
+function splashShow(cb){SPL_CB=cb||SPL_CB;let d=document.getElementById('splash');if(!d){d=document.createElement('div');d.id='splash';d.setAttribute('role','status');d.setAttribute('aria-label','Budira is loading');d.innerHTML=SPL_HTML;document.body.appendChild(d)}
+ if(d.dataset.on)return;d.dataset.on='1';SPL_T0=Date.now();
+ const ob=()=>S.loaded&&S.uid&&(!S.meta||(typeof obOn==='function'&&obOn()));
+ const t=()=>{const el=Date.now()-SPL_T0;if(ob()&&!SPL_CB){splashHide();return}if(el<5000||(!S.uid&&el<7000)||(S.uid&&!S.loaded&&!S.fatal&&!(S.hh&&!hhOk())&&el<15000)){setTimeout(t,150);return}splashHide()};setTimeout(t,150)}
+function splashHide(){const e=document.getElementById('splash');if(!e||e.dataset.out)return;e.dataset.out='1';e.classList.add('splout');setTimeout(()=>e.remove(),420);const cb=SPL_CB;SPL_CB=null;if(cb)setTimeout(cb,300)}
+function render(){document.documentElement.classList.toggle('authmode',!!(S.needAuth||(S.hh&&!hhOk())));lkCheck();setTimeout(fabSync,0);document.documentElement.classList.remove('obmode');{const t=S._bilTop||0;requestAnimationFrame(()=>{sizeBil();const k=S.view+'|'+S.owner+'|'+S.bid+'|'+S.month;if(S._bilK!==k){S._bilK=k;S._bilTop=0;return}const n=document.getElementById('bil');if(n&&t)n.scrollTop=t})}if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('hideSal')==='1'}catch(e){S.hideSal=false}}PIE=PIE_SK[document.documentElement.dataset.skin||'calm']||PIE_DUO;
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
 const others=Object.keys({...S.members,...S.contribs,...S.shared}).filter(i=>i!==S.uid);
 $('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(nameOf).join(', ')):'Just you so far. Your husband appears here once he signs up.');
 if(S.uid&&S.meta&&(S.meta.skin||'duo')!==curSkin())applySkin(S.meta.skin||'duo');document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);$('#so').hidden=!S.uid;$('#hb').hidden=!S.uid;{const on=!!S.uid&&hhOk()&&!S.needAuth;const bl=$('#bell'),cb=$('#chatb'),qa=$('#qadd'),cl=$('#mclose');if(bl)bl.hidden=!on;if(cb)cb.hidden=!on||isSolo();if(qa)qa.hidden=!(on&&S.view==='budget'&&!S.reorder&&!ro()&&!!curDoc());if(cl)cl.hidden=!(S.hh&&S.hh.state==='active');menuHH();const hbb=$('#hb');if(hbb&&S.uid&&!hhOk())hbb.hidden=true}if(!S.uid){$('#mmenu').hidden=true}document.querySelectorAll('.mi[data-tt]').forEach(b=>b.innerHTML=themeLabel());pushLabels();document.querySelector('.tabs').style.display=S.uid&&hhOk()?'':'none';$('#tts').innerHTML=themeLabel();
 const m=$('#main');const bfin=m.classList.contains('bswp');m.classList.remove('bswp');if(bfin){m.classList.add('bfade');clearTimeout(window.__bft);window.__bft=setTimeout(()=>m.classList.remove('bfade'),260)}
 if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
-if(S.needAuth){m.innerHTML=authView();bindAuth();return}
+if(S.needAuth){if(S.authMode==='landing'){document.documentElement.classList.add('lpmode');m.innerHTML=landingView();bindLanding();return}document.documentElement.classList.remove('lpmode');m.innerHTML=authView();bindAuth();return}
 if(S.hh&&!hhOk()){m.innerHTML=hhView();bindHH();return}
 if(!S.loaded){m.innerHTML='';return}
 if(!S.meta||obOn()){obView(m);return}
@@ -1370,23 +1553,26 @@ const mi=ms.indexOf(S.month);
 const PEN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>';
 const CL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',CR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const bMs=b=>Object.values(docsOf(b.o)).filter(d=>d.budgetId===b.id).map(d=>d.month).sort();
-const card=(b,k)=>{const act=!S.bnew&&b.o===own()&&b.id===S.bid;const ro2=b.o!==S.uid;const bms=act?ms:bMs(b);const m=act?S.month:(bms.includes(S.month)?S.month:(bms.includes(today())?today():bms[bms.length-1]||null));
+const SQPEN='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>';const card=(b,k)=>{const act=!S.bnew&&b.o===own()&&b.id===S.bid;const ro2=b.o!==S.uid;const bms=act?ms:bMs(b);const m=act?S.month:(bms.includes(S.month)?S.month:(bms.includes(today())?today():bms[bms.length-1]||null));
  const d=m?Object.values(docsOf(b.o)).find(x=>x.budgetId===b.id&&x.month===m):null;const s2=sums(d||{items:[]}),sal=d?d.salary:null;const bal=sal==null?null:Math.round((sal-s2.total)*100)/100;const bi=bms.indexOf(m);
  let c='<section class="inc incb2 bcard'+(act?' on':'')+'" data-bk="'+k+'" aria-label="'+esc((ro2?nameOf(b.o)+'’s ':'')+b.name)+'">';
  const bnm=(ro2?nameOf(b.o)+'’s ':'')+b.name;
- c+='<div class="bct"><span class="bcnm">'+esc(bnm)+'</span>'+(ro2?'<span class="bced bcro">'+EYEX+'View only</span>':act?'<button type="button" class="bced" id="edc">'+PEN+'Edit</button>':'<span class="bced" aria-hidden="true">'+PEN+'Edit</span>')+'</div>';
- c+='<div class="bcs"><div class="il">'+(b.kind==='income'?'Income':'Salary')+'</div><div class="bcsal"><span class="ibig num">'+(sal==null?'<span class="ine">Not entered</span>':sv(sal))+'</span>'+(sal==null?'':'<button class="salx" data-salx aria-label="'+(S.hideSal?'Show':'Hide')+' salary" aria-pressed="'+(S.hideSal?'true':'false')+'">'+(S.hideSal?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>')+'</button>')+'</div></div><div class="iln"></div>';
- c+='<div class="i3"><div><span>Budgeted</span><b class="num">'+mk(esc(eur(s2.total)))+'</b></div><div><span>Paid</span><b class="num">'+mk(esc(eur(s2.paid)))+'</b></div><div><span>Unallocated</span><b class="num'+(bal!=null&&bal<0&&!S.hideSal?' ineg':'')+'">'+(bal==null?'–':mk((bal<0?'-':'')+esc(eur(Math.abs(bal)))))+'</b></div></div></section>';return c};
+ c+='<div class="bct"><span class="bcnm">'+esc(bnm)+'</span>'+(ro2?'<span class="bced bcro">'+EYEX+'View only</span>':act?'<button type="button" class="bced bcpi" id="edc" aria-label="Edit budget">'+SQPEN+'</button>':'<span class="bced bcpi" aria-hidden="true">'+SQPEN+'</span>')+'</div>';
+ const sp2=d?Math.round((ro2?savPaidSplit(d).joint:savPaid(d))*100)/100:0,ltp=Math.max(0,Math.round((s2.total-s2.paidPlan)*100)/100),pp=s2.total>0?Math.min(100,Math.round(s2.paid/s2.total*100)):0;
+ c+='<div class="bn2"><div class="bcsal"><span class="ibig num">'+(sal==null?'<span class="ine">Not entered</span>':sv(sal))+'</span>'+(sal==null?'':'<button class="salx" data-salx aria-label="'+(S.hideSal?'Show':'Hide')+' salary" aria-pressed="'+(S.hideSal?'true':'false')+'">'+(S.hideSal?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>')+'</button>')+'</div>';
+ c+='<div class="bnsub">'+(b.kind==='income'?'Income':'Salary')+' • '+mk(esc(eur(s2.total)))+' budgeted</div>';
+ c+='<div class="bnbar" role="img" aria-label="'+pp+'% paid"><i style="width:'+pp+'%"></i></div>';
+ c+='<div class="bn3"><div><span>Left to pay</span><b class="num">'+mk(esc(eur(ltp)))+'</b></div><div><span>Paid</span><b class="num">'+mk(esc(eur(s2.paid)))+'</b></div><div><span>Saved</span><b class="num">'+mk(esc(eur(sp2)))+'<i class="bnpill" aria-hidden="true"></i></b></div></div></section>';return c};
 const ai=S.bnew?all.length:Math.max(0,all.findIndex(b=>b.o===own()&&b.id===S.bid));
 ;const hr=new Date().getHours(),gr=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+((S.names[S.uid]||'').trim()?', '+String(S.names[S.uid]).trim().split(' ')[0]:'');const curB=S.bnew?null:all[ai];
 const mLong=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
-let h='<div class="bwrap"><div class="bgrt"><div class="bgm">'+(S.bnew||!curB?'<span class="bgmn">New budget</span>':!S.month?'<span class="bgmn">No months yet</span>':'<button class="bca" data-mn="b" data-dir="-1" aria-label="Previous month"'+(mi<=0?' disabled':'')+'>'+CL+'</button><button class="bgmn" data-mp="b" aria-label="Choose month, '+esc(mLong(S.month))+'">'+esc(MN[+S.month.slice(5)-1].slice(0,3)+' '+S.month.slice(0,4))+'</button><button class="bca" data-mn="b" data-dir="1" aria-label="Next month"'+(mi<0||mi>=ms.length-1?' disabled':'')+'>'+CR+'</button>')+'</div>'+(curB&&!S.bnew&&curB.o===S.uid?(()=>{const lm=ms.length?ms[ms.length-1]:null,nx=lm?nextM(lm):today();return '<button type="button" class="bgadd" id="nm" aria-label="Add '+esc(mLong(nx))+'">+ '+esc(MN[+nx.slice(5)-1].slice(0,3))+'</button>'})():'')+'</div>';
+let h='<div class="bwrap"><div class="bgrt"><div class="bgm">'+(S.bnew||!curB?'<span class="bgmn">New budget</span>':!S.month?'<span class="bgmn">No months yet</span>':'<button class="bca" data-mn="b" data-dir="-1" aria-label="Previous month"'+(mi<=0?' disabled':'')+'>'+CL+'</button><button class="bgmn" data-mp="b" aria-label="Choose month, '+esc(mLong(S.month))+'">'+esc(mLong(S.month))+'</button>'+(()=>{const canAdd=curB&&!S.bnew&&curB.o===S.uid&&mi>=0&&mi===ms.length-1;return '<button class="bca" data-mn="b" data-dir="1"'+(canAdd?' data-addm="1" aria-label="Add '+esc(mLong(nextM(S.month)))+'"':' aria-label="Next month"'+(mi<0||mi>=ms.length-1?' disabled':''))+'>'+CR+'</button>'})())+'</div></div>';
 h+='<div class="bcar" id="bcar" data-ai="'+ai+'">'+all.map(card).join('')+'</div>';
 h+=all.length<2?'</div>':'<div class="bdots" aria-hidden="true">'+all.map((_,k)=>'<i class="'+(k===ai?'on':'')+'"></i>').join('')+'</div></div>';
 if(S.bnew)return h+'<div class="card empty bnewe"><p>You can create a new budget for anything you want to plan separately, like a trip, a project or the house.</p><button class="btn pri" id="nb2">+ Create new budget</button></div>';
 if(!S.month)return h+'<div class="card empty">'+(R?'No months in this budget yet.':'Add a month to start this budget.')+'</div>';
 const d=curDoc(),s=sums(d),sal=d.salary;
-h+='<div class="stats st2"><div class="card"><span class="lbl">Left to pay</span><b class="num" style="color:var(--red)">'+mk(esc(eur(Math.max(0,Math.round((s.total-s.paidPlan)*100)/100))))+'</b></div><div class="card sv-stat"><span class="lbl">'+('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="7" ry="5.5"/><path d="M9 8l-1-3 3 2"/><path d="M19 12h2"/><path d="M9 18v2M15 18v2"/></svg>')+'Saved</span><b class="num" style="color:var(--g)">'+mk(esc(eur(Math.round((R?savPaidSplit(d).joint:savPaid(d))*100)/100)))+'</b></div></div>';
+
 if(R)S.reorder=false;
 {const over=[];(d.items||[]).forEach(it=>{const subs=it.subs||[];if(subs.length){const g=overBy(it);const op=hasBud(it)&&subPlan(it)>+it.budget+0.004?Math.round((subPlan(it)-it.budget)*100)/100:0;if(g)over.push([it.name,g,true]);else if(op)over.push([it.name,op,true,true]);else subs.forEach(x=>{const o=overBy(x);if(o)over.push([it.name+' · '+x.name,o])})}else{const o=overBy(it);if(o)over.push([it.name,o])}});
  const sal=d.salary,tot=sums(d).total,salOver=sal!=null&&tot>sal?Math.round((tot-sal)*100)/100:0;
@@ -1457,7 +1643,7 @@ function monthPicker(kind){const ms=monthsFor(kind);const cur=kind==='b'?S.month
  const years=[...new Set(ms.map(m=>m.slice(0,4)))].sort().reverse();
  dlg('<h2 id="dt">Choose month</h2><div class="mpk">'+years.map(y=>'<div class="mpy"><div class="mpyl">'+y+'</div><div class="mpg">'+MN.map((n,i)=>{const k=y+'-'+String(i+1).padStart(2,'0');return '<button class="mpm'+(k===cur?' on':'')+'" data-pm="'+k+'"'+(have.has(k)?'':' disabled')+'>'+n.slice(0,3)+'</button>'}).join('')+'</div></div>').join('')+'</div>'+(kind==='b'&&own()===S.uid&&cur&&S.months[mkey(S.bid,cur)]?'<button type="button" class="btn mpdel" data-delmonth><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete '+esc(mLabel(cur))+'</button>':'')+'<div class="acts"><button class="btn" data-x>Close</button></div>',()=>{
  document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{close();setMonth(kind,b.dataset.pm)});const on=document.querySelector('.mpm.on');on&&on.scrollIntoView({block:'center'})})}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-mn]');if(a&&!a.disabled){const ms=monthsFor(a.dataset.mn);const cur=a.dataset.mn==='b'?S.month:S.expMonth;const j=ms.indexOf(cur)+(+a.dataset.dir);if(ms[j])setMonth(a.dataset.mn,ms[j]);return}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-mn]');if(a&&!a.disabled&&a.dataset.addm){newMonth();return}if(a&&!a.disabled){const ms=monthsFor(a.dataset.mn);const cur=a.dataset.mn==='b'?S.month:S.expMonth;const j=ms.indexOf(cur)+(+a.dataset.dir);if(ms[j])setMonth(a.dataset.mn,ms[j]);return}
  const p=e.target.closest('[data-mp]');if(p)monthPicker(p.dataset.mp)});
 function expAllRows(){const owners=[S.uid].concat(Object.keys(S.shared).filter(o=>o!==S.uid));const rows=[];
 owners.forEach(o=>{const meta=metaOf(o)||{};const bn=id=>((meta.budgets||[]).find(b=>b.id===id)||{}).name||'';
@@ -1861,7 +2047,7 @@ function starterItems(pick){return STARTER.filter(c=>pick.includes(c[0])).map(([
 /* ---------- new joiner: wallet, then budget ---------- */
 const OBK=()=>'dp_ob_'+(S.uid||'');
 function obOn(){try{return localStorage.getItem(OBK())==='plan'}catch(e){return false}}
-function obSet(v){try{v?localStorage.setItem(OBK(),v):localStorage.removeItem(OBK())}catch(e){}if(!v)setTimeout(()=>{if(typeof pushAuto==='function')pushAuto()},1200)}
+function obSet(v){try{v?localStorage.setItem(OBK(),v):localStorage.removeItem(OBK())}catch(e){}}
 function obPartnerHas(){return Object.keys(S.shared||{}).some(k=>k!==S.uid&&(((S.shared[k]||{}).meta||{}).budgets||[]).length)}
 function curSym(c){try{return new Intl.NumberFormat(c[2],{style:'currency',currency:c[0]}).formatToParts(0).find(p=>p.type==='currency').value}catch(e){return c[0]}}
 function obCur(o){if(!o.cur)o.cur=curNow()[0];const c=CURS.find(x=>x[0]===o.cur)||CURS[0];
@@ -1870,7 +2056,7 @@ function obCur(o){if(!o.cur)o.cur=curNow()[0];const c=CURS.find(x=>x[0]===o.cur)
 function obView(m){if(!S.ob)S.ob={step:obOn()?'plan':'wallet',kind:'salary',name:'',amt:'',pick:STARTER.map(c=>c[0]),own:[{n:'',a:'',ic:''}],err:''};const o=S.ob;
  const BK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
  const st=o.step==='wallet'||o.step==='created'?1:2;
- const top='<div class="obtop">'+(o.step==='own'?'<button type="button" class="obback" id="obbk" aria-label="Back">'+BK+'</button>':'<img src="/logo-mark.png?v=6" alt="Budira" width="40" height="40">')+'<span class="obstep">Step '+st+' of 2</span></div><div class="obbar"><i class="on"></i><i'+(st===2?' class="on"':'')+'></i></div>';
+ const top='<div class="obtop">'+(o.step==='own'?'<button type="button" class="obback" id="obbk" aria-label="Back">'+BK+'</button>':'<img src="/logo-mark.png?v=7" alt="Budira" width="40" height="40">')+'<span class="obstep">Step '+st+' of 2</span></div><div class="obbar"><i class="on"></i><i'+(st===2?' class="on"':'')+'></i></div>';
  const err='<p class="err" id="obe" role="alert">'+esc(o.err||'')+'</p>';let h='';
  if(o.step==='wallet'){
   h='<h1>Create your wallet</h1><p class="obsub">Your wallet holds the money you plan with each month.</p>'+
@@ -1904,7 +2090,7 @@ function obView(m){if(!S.ob)S.ob={step:obOn()?'plan':'wallet',kind:'salary',name
  if(o.step==='created')go.onclick=()=>{o.step='plan';render()};
  const finish=async items=>{const b=(S.meta.budgets||[])[0];if(!b)return;const d=Object.values(S.months).find(x=>x.budgetId===b.id);if(!d)return;
   go.disabled=true;go.textContent='Creating…';S.fail=null;const nd=clone(d);nd.items=items;saveMonth(nd);
-  if(await fail('Couldn’t create your budget. Check your connection and try again.'))return;obSet(null);S.ob=null;S.owner=S.uid;S.bid=b.id;S.month=nd.month;render()};
+  if(await fail('Couldn’t create your budget. Check your connection and try again.'))return;S.view='budget';splashShow(()=>{if(S.lkPending&&!LK.get()&&!LK.off())lkSetupLater();else if(typeof pushAuto==='function')pushAuto()});obSet(null);S.ob=null;S.owner=S.uid;S.bid=b.id;S.month=nd.month;render()};
  if(o.step==='plan')go.onclick=()=>{if(!o.pick.length){o.err='Pick at least one category, or tap “Skip, I’ll make my own”.';render();return}finish(starterItems(o.pick))};
  if(o.step==='own')go.onclick=()=>{const rows=o.own.map(r=>({n:r.n.trim(),a:r.a.trim(),ic:r.ic})).filter(r=>r.n||r.a||r.ic);
   if(!rows.length||rows.some(r=>!r.n)){o.err=rows.length?'Give each category a name.':'Add at least one category.';render();return}const noic=rows.find(r=>!r.ic);if(noic){o.err='Pick an icon for '+noic.n+'.';render();return}
@@ -1923,7 +2109,7 @@ function newBudget(first){const mine=(S.meta&&S.meta.budgets)||[];const fresh=fi
  const card=(v,ic,t,sub)=>'<button type="button" class="nbo'+(mode===v?' on':'')+'" data-sto="'+esc(v)+'" role="radio" aria-checked="'+(mode===v)+'"><span class="nbot"><b>'+esc(t)+'</b><small>'+sub+'</small></span><i class="nbor" aria-hidden="true"></i></button>';
  const body=()=>fresh?'<div class="sto" role="radiogroup" aria-label="Start with">'+[['tpl','Choose categories'],['empty','Skip']].map(([v,l])=>'<button type="button" class="chip'+(v===mode?' on':'')+'" data-sto="'+v+'" role="radio" aria-checked="'+(v===mode)+'">'+l+'</button>').join('')+'</div>'+(mode==='tpl'?help+chips():'<p class="nbh">Start with an empty budget and add your own categories later.</p>')
   :'<div class="nbos" role="radiogroup" aria-label="Start with">'+card('tpl',LAY,'Choose categories','Start fresh and select the categories you want.')+(mode==='tpl'?'<div class="nbx">'+help+chips()+'</div>':'')+src.map(b=>card('copy:'+b.id,CPY,'Copy from '+b.name,'Copies all categories and items from '+esc(mLabel(lastOf(b.id)))+', with their planned amounts. Nothing is marked as paid, actual amounts are not copied, and the salary is left blank.')).join('')+'</div>';
- dlg('<div class="nbtop"><button type="button" class="nbback" data-x aria-label="Back">'+BACK+'</button><span class="nblogo"><img src="/logo-mark.png?v=6" alt="" width="28" height="28">Budira</span><span style="width:40px"></span></div><h2 id="dt">'+(first?'Create your budget':'New budget')+'</h2><p class="nbsub">'+(fresh?'Set up your first budget and plan your pay month.':'Create a new budget for yourself, or copy your previous budget to get started faster.')+'</p>'+(fresh?'<div class="nbinfo"><p>Your budget is yours to manage. Your partner can view it, but cannot make changes.</p></div>':'')+'<form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Budget name</label><input id="n" maxlength="40" value="'+(first?'My budget':'')+'" placeholder="e.g. Holiday budget"></div><div class="fld"><label>Start with</label><div id="stx"></div></div><div class="err" id="e"></div><div class="acts nbacts"><button class="btn pri" id="nbgo">'+(fresh?'Create budget':'Continue')+'</button>'+(fresh?'':'<button type="button" class="nbskip" id="nbskip">Skip for now</button>')+'</div></form>',()=>{
+ dlg('<div class="nbtop"><button type="button" class="nbback" data-x aria-label="Back">'+BACK+'</button><span class="nblogo"><img src="/logo-mark.png?v=7" alt="" width="28" height="28">Budira</span><span style="width:40px"></span></div><h2 id="dt">'+(first?'Create your budget':'New budget')+'</h2><p class="nbsub">'+(fresh?'Set up your first budget and plan your pay month.':'Create a new budget for yourself, or copy your previous budget to get started faster.')+'</p>'+(fresh?'<div class="nbinfo"><p>Your budget is yours to manage. Your partner can view it, but cannot make changes.</p></div>':'')+'<form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Budget name</label><input id="n" maxlength="40" value="'+(first?'My budget':'')+'" placeholder="e.g. Holiday budget"></div><div class="fld"><label>Start with</label><div id="stx"></div></div><div class="err" id="e"></div><div class="acts nbacts"><button class="btn pri" id="nbgo">'+(fresh?'Create budget':'Continue')+'</button>'+(fresh?'':'<button type="button" class="nbskip" id="nbskip">Skip for now</button>')+'</div></form>',()=>{
  const paint=()=>{$('#stx').innerHTML=body();$('#stx').querySelectorAll('[data-sto]').forEach(b=>b.onclick=()=>{mode=b.dataset.sto;paint()});$('#stx').querySelectorAll('[data-stc]').forEach(b=>b.onclick=()=>{const n=b.dataset.stc;const k=pick.indexOf(n);if(k>=0)pick.splice(k,1);else pick.push(n);paint()})};paint();
  const make=async m0=>{const er=$('#e'),go=$('#nbgo');er.textContent='';const name=$('#n').value.trim();if(!name){er.textContent='Give the budget a name.';return}
   if(mine.some(x=>String(x.name).trim().toLowerCase()===name.toLowerCase())){er.textContent='You already have a budget called '+name+'. Choose another name.';return}
@@ -2167,7 +2353,7 @@ const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="c
 const MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEX='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
-const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const isDark=()=>document.documentElement.dataset.theme==='dark';
 const themeLabel=()=>(isDark()?SUN+'Light mode':MOON+'Dark mode');
 const themeBtn=()=>'<button class="btn tt" data-tt>'+themeLabel()+'</button>';
 function pwField(id,auto){return '<div class="pw"><input id="'+id+'" type="password" autocomplete="'+auto+'" minlength="8"><button type="button" class="eye" data-eye="'+id+'" aria-label="Show password" aria-pressed="false">'+EYE+'</button></div>'}
@@ -2184,14 +2370,31 @@ document.addEventListener('click',e=>{
  if(ey){const inp=document.getElementById(ey.dataset.eye);if(!inp)return;const show=inp.type==='password';inp.type=show?'text':'password';ey.innerHTML=show?EYEX:EYE;ey.setAttribute('aria-label',show?'Hide password':'Show password');ey.setAttribute('aria-pressed',String(show))}
 });
 
+/* ---------- landing ---------- */
+function landingView(){
+ const f='<div class="lpf"><span class="lpfi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><h3>Monthly budgets</h3><p>Give every expense a place. Set your income, organise your categories and keep track of what’s been paid.</p></div><div class="lpf"><span class="lpfi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 7 0 0 1 13-3.5h2v4l-2 1V16h-3v-2H9v2H6v-3a7 7 0 0 1-1-2Z"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></span><h3>Savings</h3><p>Big plans or small wins, they all count. Keep track of your savings, set targets and watch your progress add up.</p></div><div class="lpf"><span class="lpfi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><h3>Goals</h3><p>Something worth saving for? Set a target for that trip, new car or rainy-day fund, and see how close you’re getting.</p></div><div class="lpf"><span class="lpfi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Reports</h3><p>Know where your money goes. Explore your spending by month, compare your progress and see the bigger picture over time.</p></div><div class="lpf"><span class="lpfi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span><h3>Reminders</h3><p>Because life gets busy. Get helpful nudges for payday, upcoming bills and your weekly budgeting routine.</p></div><div class="lpf"><span class="lpfi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Face ID and PIN</h3><p>Your financial information deserves privacy. Protect access to your Budira account with Face ID, Touch ID or a PIN.</p></div>';
+ const q='<details class="lpq"><summary>Is Budira only for couples?<i aria-hidden="true"></i></summary><p>Not at all. Budira works for individuals too. Start with your own budget and invite your partner whenever you’re ready.</p></details><details class="lpq"><summary>Does Budira connect to my bank?<i aria-hidden="true"></i></summary><p>No bank login is required. You can enter your financial figures manually or import a statement file.</p></details><details class="lpq"><summary>Can my partner change my budget?<i aria-hidden="true"></i></summary><p>Your personal budget remains yours to manage. Your partner can view your budget, but cannot edit it. You can both manage your own finances while keeping track of shared savings.</p></details><details class="lpq"><summary>Which currencies can I use?<i aria-hidden="true"></i></summary><p>Budira supports the euro, British pound, US dollar, Nigerian naira, Ghanaian cedi, Kenyan shilling, South African rand, Canadian dollar, Australian dollar, Swiss franc, Indian rupee and Brazilian real. Your shared family savings use one selected currency.</p></details><details class="lpq"><summary>How do I put Budira on my phone?<i aria-hidden="true"></i></summary><p>Budira works in your browser. Open it on your phone and add it to your home screen for quick access, just like an app. No app store download needed.</p></details><details class="lpq"><summary>Can I get my data out?<i aria-hidden="true"></i></summary><p>Yes. You can download your budget items as a CSV file, everything as an Excel file, or a full backup file. Your financial records should remain accessible to you.</p></details>';
+ return '<div class="lp">'+
+ '<header class="lph"><img src="/logo-mark.png?v=7" alt="" width="34" height="34"><b>Budira</b><span></span><button type="button" class="lpin" data-lp="in">Sign in</button></header>'+
+ '<section class="lphero"><div class="lphc"><h1>Your money. Your way. Together, if you want.</h1><p>Plan your month, keep track of your spending and give your savings somewhere to go. Budget on your own or bring your partner along. Either way, you’re in control.</p><div class="lpcta"><button type="button" class="lpgo" data-lp="up">Get started</button><button type="button" class="lpghost" data-lp="in">I have an account</button></div><small>Works on your phone, tablet and computer. No app store download needed.</small></div>'+
+ '<div class="lpphones"><img class="lpp lpp2" src="/lp-reports.jpg" alt="Budira reports screen" loading="lazy"><img class="lpp lpp1" src="/lp-home.jpg" alt="Budira home screen with the monthly budget"></div></section>'+
+ '<section class="lps"><h2>A little more clarity. A lot more control.</h2><p class="lpsub">Everything you need to make sense of your money, plan ahead and stay on top of the month.</p><div class="lpfg">'+f+'</div></section>'+
+ '<section class="lps lpmodes"><h2>One Budira. Your kind of budgeting.</h2><p class="lpsub">Start with your own budget. Bring someone in when you’re ready. There’s room for both.</p><div class="lpmg">'+
+ '<div class="lpm"><span class="lptag">Individual</span><h3>Your money, your space.</h3><p class="lpmd">Budira works just as well when it’s only you.</p><ul><li>Manage your own income and expenses.</li><li>Keep track of your personal savings and goals.</li><li>Invite your partner whenever you’re ready.</li></ul></div>'+
+ '<div class="lpm lpm2"><span class="lptag">Couple</span><h3>Two people. One shared space.</h3><p class="lpmd">Make room for individual finances and the things you’re working towards together.</p><ul><li>Each person manages their own budget.</li><li>Keep track of shared family savings in one currency.</li><li>View each other’s budgets and chat in the app.</li></ul></div></div></section>'+
+ '<section class="lps lppriv"><div class="lpprivc"><h2>Your money is personal. Keep it that way.</h2><p class="lpmd">You decide what goes into Budira and who gets to see it.</p><ul><li><b>No bank login required.</b> Add your figures yourself or import a statement file.</li><li><b>Your budgets stay private.</b> Only you and the people you invite can access your shared budgeting space.</li><li><b>An extra layer of protection.</b> Secure access with Face ID, Touch ID or a PIN on your phone.</li></ul></div><img class="lpp lpp3" src="/lp-savings.jpg" alt="Budira savings screen"></section>'+
+ '<section class="lps"><h2>Good questions. Straight answers.</h2><div class="lpfaq">'+q+'</div></section>'+
+ '<section class="lpend"><h2>A better month starts with a plan.</h2><p>Get your finances organised, keep an eye on your savings and make every month a little easier to manage.</p><button type="button" class="lpgo" data-lp="up">Get started</button></section>'+
+ '<footer class="lpft"><img src="/logo-mark.png?v=7" alt="" width="22" height="22"><span>© '+new Date().getFullYear()+' Budira</span><nav class="lpfn"><button type="button" data-lp="in">Sign in</button><a href="#" class="lpfl">Privacy Policy</a><a href="#" class="lpfl">Terms of Service</a><a href="#" class="lpfl">Contact us</a></nav></footer></div>'}
+function bindLanding(){document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{S.authMode=b.dataset.lp;S.regMode=null;S.authMsg='';render();scrollTo(0,0)})}
 /* ---------- auth ---------- */
 function authView(){const up=S.authMode==='up',jn=S.authMode==='join'&&S.joinInfo&&S.joinInfo.ok;const ji=S.joinInfo||{};
 const rm=S.regMode,cp=up&&rm==='couple',kv=k=>esc((S.regKeep||{})[k]||'');
-if(up&&!rm)return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><img class="alogo" src="/logo-mark.png?v=6" alt="Budira" width="48" height="48">'+
+if(up&&!rm)return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span></div>'+
  '<h1 style="margin:0;font-size:28px">Create your account</h1><p class="sub" style="margin:0">How will you use Budira?</p>'+
  '<div class="rmgrid" role="radiogroup" aria-label="Account type"><button type="button" class="obopt rmopt" role="radio" aria-checked="false" data-rm="individual"><b>Individual</b><small>Just me. Plan and track my own money.</small></button><button type="button" class="obopt rmopt" role="radio" aria-checked="false" data-rm="couple"><b>Couple</b><small>Me and my partner, sharing one household budget.</small></button></div>'+
  '<div class="acen"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">I already have an account</button></div></div>';
-return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><img class="alogo" src="/logo-mark.png?v=6" alt="Budira" width="48" height="48">'+
+return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span></div>'+
 (up?'<button type="button" class="rmback" id="rmback" aria-label="Back to account type"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'+(cp?'Couple':'Individual')+' · Change</button>':'')+
 '<h1 style="margin:0;font-size:28px">'+(jn?'Join '+esc(ji.inviter)+' on Budira':up?'Create your account':'Sign in')+'</h1>'+
 (jn?'<p class="sub" style="margin:0">'+esc(ji.inviter)+' invited you to share a household budget.</p>':'')+
@@ -2203,7 +2406,7 @@ return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;p
 '<div class="err" id="aerr"></div><button class="btn pri">'+(jn?'Join household':up?'Create account':'Sign in')+'</button></form>'+
 '<div class="'+(up||jn?'acen':'')+'" style="display:flex;justify-content:'+(up||jn?'center':'space-between')+';gap:10px;flex-wrap:wrap"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">'+(up||jn?'I already have an account':'Create an account')+'</button>'+(up||jn?'':'<button class="btn" id="aforgot" style="border:0;background:none;color:var(--mut);padding:0">Forgot password?</button>')+'</div>'+
 (up?'<p class="sub" style="margin:0;text-align:center">'+(cp?'Your partner joins with the email above.':'You can invite a partner later from the menu.')+'</p>':'')+'</div>'}
-function bindAuth(){
+function bindAuth(){document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{S.authMode=b.dataset.lp;S.regMode=null;S.authMsg='';render();scrollTo(0,0)});
 $('#aswap').onclick=()=>{S.authMode=S.authMode==='in'?'up':'in';S.regMode=null;S.regKeep=null;S.authMsg='';render()};
 const keep=()=>{S.regKeep={};['an','ae','apn'].forEach(k=>{const x=$('#'+k);if(x)S.regKeep[k]=x.value})};
 document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.regMode=b.dataset.rm;render();const f=$('#an');if(f)f.focus()});
@@ -2219,14 +2422,14 @@ $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim(),pw
   const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:md,emailRedirectTo:location.origin+location.pathname}});
   if(error){er.textContent=error.message;return}
   if(!data.session){S.authMode='in';S.authMsg='Check your email and tap the confirmation link, then sign in here.';render()}}
- else{S.lkFresh=true;const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)er.textContent=error.message==='Invalid login credentials'?'Wrong email or password.':error.message}}}
+ else{S.lkFresh=true;S.view='budget';try{history.replaceState(null,'',location.pathname)}catch(_){}splashShow();const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){splashHide();er.textContent=error.message==='Invalid login credentials'?'Wrong email or password.':error.message}}}}
 function newPassword(){dlg('<h2 id="dt">Set a new password</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="v">New password</label>'+pwField('v','new-password')+'</div><div class="err" id="e"></div><div class="acts"><button class="btn pri">Save password</button></div></form>',()=>{
 $('#f').onsubmit=async e=>{e.preventDefault();const v=$('#v').value;if(v.length<8){$('#e').textContent='Use at least 8 characters.';return}const {error}=await sb.auth.updateUser({password:v});if(error){$('#e').textContent=error.message;return}close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-so]'))sb.auth.signOut();if(e.target.closest('[data-partner]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');partnerDlg()}if(e.target.closest('[data-closehh]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');closeHHDlg()}if(e.target.closest('[data-prof]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');profileDlg()}});
 /* fun themes, saved per person */
-const SKINS=[['duo','Budira',['#FF2BD6','#7B2BFF','#00E5FF','#F7E9FF']],['pixel','Pixel Quest',['#0E1A10','#1F4A26','#7CFF4F','#FFD93D']],['dragon','Dragon Gold',['#0D1424','#7A1F1F','#B33A2B','#E8B04A']],['cyber','Cyber',['#09090B','#2A2A30','#FCEE0A','#00F0FF']]];
-const curSkin=()=>document.documentElement.dataset.skin||'duo';
-function applySkin(k){k=SKINS.some(x=>x[0]===k)?k:'duo';if(k==='duo')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;try{localStorage.setItem('skin',k)}catch(_){}document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
+const SKINS=[['duo','Budira',['#FF2BD6','#7B2BFF','#00E5FF','#F7E9FF']],['b2','Budira 2',['#141216','#D92693','#FCE7F3','#F7F7F8']],['pixel','Pixel Quest',['#0E1A10','#1F4A26','#7CFF4F','#FFD93D']],['dragon','Dragon Gold',['#0D1424','#7A1F1F','#B33A2B','#E8B04A']],['cyber','Cyber',['#09090B','#2A2A30','#FCEE0A','#00F0FF']]];
+const curSkin=()=>document.documentElement.dataset.sk2||document.documentElement.dataset.skin||'duo';
+function applySkin(k){k=SKINS.some(x=>x[0]===k)?k:'duo';delete document.documentElement.dataset.sk2;if(k==='duo'||k==='b2'){delete document.documentElement.dataset.skin;if(k==='b2')document.documentElement.dataset.sk2='b2'}else document.documentElement.dataset.skin=k;try{localStorage.setItem('skin',k)}catch(_){}document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme='light'}
 function skinDlg(){const cur=curSkin();
  dlg('<h2 id="dt">Theme</h2><div class="skl" role="radiogroup" aria-label="Theme">'+SKINS.map(([k,n,c])=>'<button type="button" role="radio" class="sko'+(k===cur?' on':'')+'" aria-checked="'+(k===cur)+'" data-sk="'+k+'"><span class="skw">'+c.map(x=>'<i style="background:'+x+'"></i>').join('')+'</span><span>'+n+'</span></button>').join('')+'</div><div class="acts"><button class="btn" data-x>Done</button></div>',()=>{
  document.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk;applySkin(k);document.querySelectorAll('[data-sk]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});if(S.uid&&S.meta){const meta=clone(S.meta);meta.skin=k;saveMeta(meta)}})})}
@@ -2270,7 +2473,7 @@ function soloWatch(){clearInterval(soloPoll);if(!isSolo()||!S.hh.token||S.hh.exp
  if(st.token!==S.hh.token||st.expired!==S.hh.expired){S.hh=st;if($('#dt')&&$('#dt').dataset.pd)partnerDlg();menuHH()}},6000)}
 let hhPoll=null;
 function hhWatch(session){clearInterval(hhPoll);hhPoll=setInterval(async()=>{if(!S.uid||hhOk()){clearInterval(hhPoll);return}const r=await sb.rpc('household_status');if(r.error)return;const st=r.data||{};if(st.state==='active'||st.state==='closing'||st.invite_for_me!==(S.hh||{}).invite_for_me||st.token!==(S.hh||{}).token){if(st.state==='active'||st.state==='closing'){clearInterval(hhPoll);startedFor=null;startFor(session)}else{S.hh=st;render()}}},4000)}
-function hhView(){const h=S.hh||{};const card='<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><img class="alogo" src="/logo-mark.png?v=6" alt="Budira" width="48" height="48">';
+function hhView(){const h=S.hh||{};const card='<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span></div>';
  const err=S.hhErr?'<div class="err">'+esc(S.hhErr)+'</div>':'';const so='<button class="btn" data-so style="border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px;color:var(--mut)">Sign out</button>';
  const inv=h.invite_for_me?'<div class="card" style="padding:16px;display:grid;gap:10px;background:var(--gbg);border:0"><b>You have an invite</b><span style="font-size:14px;color:var(--mut)">Your partner invited you to their household.</span><button class="btn pri" id="hjoin">Join their household</button></div>':'';
  if(h.state==='none')return card+'<h1 style="margin:0;font-size:28px">Invite your partner</h1><p class="sub" style="margin:0">Budira is for couples. Enter your partner’s email to make your household.</p>'+inv+'<form id="hf" style="display:grid;gap:14px"><div class="fld"><label for="hpe">Your partner’s email</label><input id="hpe" type="email" autocomplete="off"></div>'+err+'<button class="btn pri">Create household</button></form>'+so+'</div>';
@@ -2538,10 +2741,12 @@ async function lkKey(k){if(!LS||LS.busy)return;if(k==='bio'){lkFace();lkBio();re
  if(c.fails>=5){c.fails=0;LK.set(c);lkClose(false);sb.auth.signOut();return}
  const left=5-c.fails;const dots=$('#lkdots');lkPad(LS.title,'Wrong PIN. '+left+' '+(left>1?'tries':'try')+' left.');const n=$('#lkdots');if(n){n.classList.add('shake')}
  }catch(e){LS.busy=false;lkPad(LS.title,'Something went wrong. Try again.')}}
+setTimeout(()=>{if(document.getElementById('splash'))splashShow()},0);
+function lkSetupLater(){if(!S.meta||(typeof obOn==='function'&&obOn())){S.lkPending=true;return}S.lkPending=false;lkOpen('setup',()=>setTimeout(()=>{if(typeof pushAuto==='function')pushAuto()},600))}
 function lkCheck(){const m=document.querySelector('[data-lock]');if(m)m.hidden=!S.uid;if(!S.uid){if($('#lockov'))$('#lockov').remove();document.documentElement.classList.remove('islocked');S.lkBoot=false;return}
  if(!S.lkBoot&&S.loaded!==false){S.lkBoot=true;const c=LK.get();
-  if(S.lkFresh){S.lkFresh=false;if(c){c.fails=0;LK.set(c)}if(!c&&!LK.off())lkOpen('setup');return}
-  if(c){if(!LK.recent())lkOpen('unlock')}else if(!S.lkSkip&&!LK.off())lkOpen('setup')}}
+  if(S.lkFresh){S.lkFresh=false;if(c){c.fails=0;LK.set(c)}if(!c&&!LK.off())lkSetupLater();return}
+  if(c){if(!LK.recent())lkOpen('unlock')}else if(!S.lkSkip&&!LK.off())lkSetupLater()}}
 setInterval(()=>{if(S.uid&&!S.locked&&!document.hidden)LK.seen()},20000);addEventListener('pagehide',()=>{if(S.uid&&!S.locked)LK.seen()});
 document.addEventListener('visibilitychange',()=>{const c=S.uid&&LK.get();if(!c)return;if(document.hidden){if(!S.locked)LK.seen();LK.hid=Date.now();return}
  if(LK.hid&&Date.now()-LK.hid>=180000&&!$('#lockov'))lkOpen('unlock');LK.hid=0});
@@ -2556,7 +2761,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798826945';
+const BUILD='1798833659';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
