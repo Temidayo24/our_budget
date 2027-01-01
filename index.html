@@ -1612,6 +1612,33 @@ html[data-sk2=b2]:not([data-skin]) body #main .pot .gt,html[data-sk2=b2]:not([da
  #main[data-view=savings]:has(.svstack){display:block!important}
  #main[data-view=savings]:has(.svstack)>*{margin-bottom:20px}
 }
+
+@media (min-width:768px){
+ .ov.center{align-items:center!important;justify-content:center;padding:32px 24px!important}
+ .ov.center>.dl{width:100%;max-width:520px;max-height:calc(100dvh - 64px)!important;border-radius:16px!important;padding:22px 24px!important;overflow:auto;animation:dpop .2s ease-out;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+ .ov.center>.dl .dgrab,.ov.center>.dl .fbar{display:none!important}
+ .ov.center::after{display:none!important}
+ .ov.center>.dl .acts{position:static!important;margin-top:4px!important}
+ @keyframes dpop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+}
+@media (min-width:1024px){
+ .mbar #hb{display:none!important}
+ .side .sfoot{margin-top:auto;display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
+ .side .snav{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:var(--mut);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+ .side .snav:hover,.side .snav[aria-expanded=true]{background:var(--soft);color:var(--ink)}
+ .mbar .mmenu{position:fixed!important;left:252px!important;right:auto!important;top:auto!important;bottom:64px!important;z-index:30}
+ .mbar .mmenu [data-so]{display:none!important}
+}
+@media (max-width:1023px){ .side .sfoot{display:none} }
+/* personal savings text stays black; savings amounts in Expenses in magenta */
+html[data-sk2=b2]:not([data-skin]) body #main .pot:not(.fam) :is(span,b,small,.gp,.gl):not(.tag){color:var(--ink)!important}
+html[data-sk2=b2]:not([data-skin]) body #main .pot:not(.fam) svg{stroke:currentColor!important;color:var(--ink)!important}
+html[data-sk2=b2]:not([data-skin]) body #main .pot:not(.fam) .gp,html[data-sk2=b2]:not([data-skin]) body #main .pot:not(.fam) .gl{border-color:var(--line)!important}
+html[data-sk2=b2]:not([data-skin]) body .hxs{color:#BE1E7F!important}html[data-sk2=b2]:not([data-skin])[data-theme=dark] body .hxs{color:#F06AB8!important}
+
+.gpka small.gpkl{font-size:11px;font-weight:600;letter-spacing:0;line-height:1.2}
+html[data-sk2=b2]:not([data-skin]) .gpk.personal .gpkl{color:var(--mut)!important}
+html[data-sk2=b2]:not([data-skin]) .gpk.family .gpkl{color:rgba(255,255,255,.72)!important}
 </style>
 <div id="dlg"></div>
 
@@ -2176,7 +2203,7 @@ let lastFocus=null;
 const DLG_FULL=/<h2 id="dt">(Add item|Edit item|Edit category|Add to |New goal|Edit goal|Create your budget|New budget|Notifications)/;
 function dlgMode(html){if(/id="yes"|class="btn del"/.test(html)&&html.length<2500)return 'small';if(DLG_FULL.test(html))return 'full';return 'sheet'}
 let dlgVV=null;function dlgFit(){const ov=$('#ov'),vv=window.visualViewport;if(!ov||!vv)return;ov.style.top=vv.offsetTop+'px';ov.style.height=vv.height+'px';ov.style.bottom='auto'}
-function dlg(html,onOpen,mode){lastFocus=document.activeElement;mode=mode||dlgMode(html);$('#dlg').innerHTML='<div class="ov '+mode+'" id="ov"><div class="dl" role="dialog" aria-modal="true" aria-labelledby="dt" tabindex="-1">'+(mode==='sheet'?'<i class="dgrab" aria-hidden="true"></i>':'')+html+'</div></div>';
+function dlg(html,onOpen,mode){lastFocus=document.activeElement;mode=mode||dlgMode(html);if(matchMedia('(min-width:768px)').matches&&(mode==='sheet'||mode==='full'))mode='center';$('#dlg').innerHTML='<div class="ov '+mode+'" id="ov"><div class="dl" role="dialog" aria-modal="true" aria-labelledby="dt" tabindex="-1">'+(mode==='sheet'?'<i class="dgrab" aria-hidden="true"></i>':'')+html+'</div></div>';
  if(window.visualViewport&&!dlgVV){dlgVV=dlgFit;visualViewport.addEventListener('resize',dlgFit);visualViewport.addEventListener('scroll',dlgFit)}dlgFit();
 const ov=$('#ov');ov.onclick=e=>{if(e.target===ov)close()};ov.onkeydown=e=>{if(e.key==='Escape')close()};
 document.querySelectorAll('#dlg [data-x]').forEach(b=>b.onclick=close);onOpen&&onOpen();const dl=$('#dlg .dl');
@@ -2552,7 +2579,7 @@ function goalsView(){let h='<div class="top"><div class="lh gvh"><div><h1>Goals<
  const any=goalsOf('family').length+goalsOf('personal').length;
  let gt=S.gTab||(goalsOf('personal').length||!goalsOf('family').length?'personal':'family');
  const FAM='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 15c2.8 0 5 1.6 5.6 4.5"/></svg>',PER='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6.5 7.5-6.5s6.7 2.5 7.5 6.5"/></svg>',TICK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
- if(isSolo())gt='personal';h+='<div class="gpick'+(isSolo()?' gsolo':'')+'" role="tablist">'+(isSolo()?[['personal','Personal','Your goals',PER]]:[['personal','Personal','Your goals',PER],['family','Family','Shared goals',FAM]]).map(([k,l,sub,ic])=>'<button type="button" role="tab" aria-selected="'+(k===gt)+'" class="gpk '+k+(k===gt?' on':'')+'" data-gtab="'+k+'" aria-label="'+l+' goals"><span class="gpki">'+ic+'</span>'+(k===gt?'<span class="gpkc">'+TICK+'</span>':'')+'<span class="gpka"><b class="num">'+Math.max(0,100-pctUsed(k))+'% free</b></span><i class="gpkd" aria-hidden="true"></i></button>').join('')+'</div>';
+ if(isSolo())gt='personal';h+='<div class="gpick'+(isSolo()?' gsolo':'')+'" role="tablist">'+(isSolo()?[['personal','Personal','Your goals',PER]]:[['personal','Personal','Your goals',PER],['family','Family','Shared goals',FAM]]).map(([k,l,sub,ic])=>'<button type="button" role="tab" aria-selected="'+(k===gt)+'" class="gpk '+k+(k===gt?' on':'')+'" data-gtab="'+k+'" aria-label="'+l+' goals"><span class="gpki">'+ic+'</span>'+(k===gt?'<span class="gpkc">'+TICK+'</span>':'')+'<span class="gpka"><small class="gpkl">'+(k==='family'?'Joint Savings':'Personal Savings')+'</small><b class="num">'+Math.max(0,100-pctUsed(k))+'% free</b></span><i class="gpkd" aria-hidden="true"></i></button>').join('')+'</div>';
  const w=gt,l=gt==='family'?'Family goals':'Personal goals';const list=goalsOf(w).slice().sort((a,b)=>String(gEnd(a)||'9999').localeCompare(String(gEnd(b)||'9999')));const av=PLAN_AV(w);
  if(!list.length){h+='<div class="card empty gempty" style="display:grid;gap:12px;justify-items:center">No '+(isSolo()?'':w==='family'?'family ':'personal ')+'goals yet<button class="btn pri" data-gadd="'+w+'">+ New goal</button></div>';return h}
  const free=Math.max(0,100-pctUsed(w));
@@ -2597,7 +2624,7 @@ const themeLabel=()=>(isDark()?SUN+'Light mode':MOON+'Dark mode');
 const themeBtn=()=>'<button class="btn tt" data-tt>'+themeLabel()+'</button>';
 function pwField(id,auto){return '<div class="pw"><input id="'+id+'" type="password" autocomplete="'+auto+'" minlength="8"><button type="button" class="eye" data-eye="'+id+'" aria-label="Show password" aria-pressed="false">'+EYE+'</button></div>'}
 document.addEventListener('click',e=>{
- const hb=e.target.closest('#hb'),mm=$('#mmenu');
+ const hb=e.target.closest('#hb,#sset'),mm=$('#mmenu');
  if(hb){mm.hidden=!mm.hidden;hb.setAttribute('aria-expanded',String(!mm.hidden));if(!mm.hidden)mm.querySelector('.mi').focus();return}
  if(!mm.hidden){mm.hidden=true;$('#hb').setAttribute('aria-expanded','false')}
  const xg=e.target.closest('[data-xg]');if(xg){const p=document.getElementById(xg.dataset.xg);if(p){p.hidden=!p.hidden;xg.setAttribute('aria-expanded',String(!p.hidden));xg.classList.toggle('open',!p.hidden)}return}
@@ -2624,7 +2651,7 @@ function landingView(){
  '<section class="lps lppriv"><div class="lpprivc"><h2>Your money is personal. Keep it that way.</h2><p class="lpmd">You decide what goes into Budira and who gets to see it.</p><ul><li><b>No bank login required.</b> Add your figures yourself or import a statement file.</li><li><b>Your budgets stay private.</b> Only you and the people you invite can access your shared budgeting space.</li><li><b>An extra layer of protection.</b> Secure access with Face ID, Touch ID or a PIN on your phone.</li></ul></div><img class="lpp lpp3" src="/lp-savings.jpg" alt="Budira savings screen"></section>'+
  '<section class="lps"><h2>Good questions. Straight answers.</h2><div class="lpfaq">'+q+'</div></section>'+
  '<section class="lpend"><h2>A better month starts with a plan.</h2><p>Get your finances organised, keep an eye on your savings and make every month a little easier to manage.</p><button type="button" class="lpgo" data-lp="up">Get started</button></section>'+
- '<footer class="lpft"><img src="/logo-mark.png?v=7" alt="" width="22" height="22"><span>© '+new Date().getFullYear()+' Budira</span><nav class="lpfn"><button type="button" data-lp="in">Sign in</button><a href="#" class="lpfl">Privacy Policy</a><a href="#" class="lpfl">Terms of Service</a><a href="#" class="lpfl">Contact us</a></nav></footer></div>'}
+ '<footer class="lpft"><img src="/logo-mark.png?v=7" alt="" width="22" height="22"><span>© '+new Date().getFullYear()+' Budira</span><nav class="lpfn"><button type="button" data-lp="in">Sign in</button><a href="/privacy" class="lpfl">Privacy Policy</a><a href="/terms" class="lpfl">Terms of Service</a><a href="mailto:hello@budira.app" class="lpfl">Contact us</a></nav></footer></div>'}
 const RP=()=>(location.pathname.replace(/\/+$/,'')||'/').toLowerCase();
 const authHash=()=>/access_token=|error_description=|error_code=|^#join=/.test(location.hash||'');
 function goPath(p,push){if(authHash()||RP()===p)return;try{history[push?'pushState':'replaceState'](null,'',p+(p==='/home'&&/^#(savings|goals|expenses|reports|chat)$/.test(location.hash)?location.hash:''))}catch(e){}}
@@ -2632,7 +2659,7 @@ function pathSync(){if(authHash())return;if(S.needAuth){const m=S.authMode;if(m=
 addEventListener('popstate',()=>{if(!S.needAuth)return;const p=RP();S.authMode=p==='/register'?'up':p==='/login'?'in':(standalone()?'in':'landing');S.regMode=null;S.authMsg='';render();scrollTo(0,0)});
 const ATH_SUN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',ATH_MOON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 document.addEventListener('click',e=>{if(!e.target.closest('[data-athm]'))return;const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(_){}const k={};['an','ae','ap','apn'].forEach(i=>{const x=document.getElementById(i);if(x)k[i]=x.value});render();Object.entries(k).forEach(([i,v])=>{const x=document.getElementById(i);if(x)x.value=v})});
-function sideNav(){document.querySelectorAll('.side .nav [data-v]').forEach(b=>{if(b.dataset.ic)return;const t=document.querySelector('.tabs [data-v="'+b.dataset.v+'"]');if(t){b.innerHTML=t.innerHTML;b.dataset.ic='1'}});const br=document.querySelector('.side .brand');if(br&&!br.querySelector('.sname')){const n=document.createElement('span');n.className='sname';n.textContent='Budira';br.appendChild(n)}}
+function sideNav(){document.querySelectorAll('.side .nav [data-v]').forEach(b=>{if(b.dataset.sic)return;const t=document.querySelector('.tabs [data-v="'+b.dataset.v+'"]');if(t){b.innerHTML=t.innerHTML;b.dataset.sic='1'}});const sd=document.querySelector('.side');if(sd&&!sd.querySelector('.sfoot')){const f=document.createElement('div');f.className='sfoot';f.innerHTML='<button type="button" class="snav" id="sset" aria-haspopup="true" aria-controls="mmenu"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>Settings</button><button type="button" class="snav" data-so><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9\"/></svg>Sign out</button>';sd.appendChild(f)}const br=document.querySelector('.side .brand');if(br&&!br.querySelector('.sname')){const n=document.createElement('span');n.className='sname';n.textContent='Budira';br.appendChild(n)}}
 function bindLanding(){document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{const u=b.dataset.lp==='up'?'/register':'/login';const w=window.open(u,'_blank');if(!w)location.assign(u)})}
 /* ---------- auth ---------- */
 function authView(){if(S.authMode==='sent')return '<div class="card asent" role="status" aria-live="polite" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span><button type="button" class="athm" data-athm aria-label="'+(document.documentElement.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode')+'">'+(document.documentElement.dataset.theme==='dark'?ATH_SUN:ATH_MOON)+'</button></div>'+
@@ -3020,7 +3047,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798843318';
+const BUILD='1798844678';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
