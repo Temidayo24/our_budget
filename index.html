@@ -1511,11 +1511,13 @@ html body #pvskip,html body #pvno{background:none!important;border:0!important;b
 .pvsteps+.obsub{margin-top:14px}
 .pvnote{text-align:center;font-size:13.5px;margin:0}
 .gpick.gsolo{grid-template-columns:1fr!important}
+
+.alock .athm{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
 </style>
 <div id="dlg"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
+<script src="/config.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1538,7 +1540,7 @@ const cicon=(k,sz)=>{const i=CICON[k];if(!i)return '';return '<span class="ci" s
 const TAG={joint:'<span class="tag tj">Family savings</span>',personal:'<span class="tag tp">Only you</span>',savings:'<span class="tag ts">Savings</span>'};
 const TRASH='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
-const S={open:(()=>{try{return JSON.parse(localStorage.getItem('openCats')||'{}')}catch(e){return {}}})(),members:{},needAuth:false,authMode:(()=>{try{return (matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/^#join=/.test(location.hash))?'in':'landing'}catch(e){return 'in'}})(),authMsg:'',view:['#savings','#goals','#expenses','#reports'].includes(location.hash)?location.hash.slice(1):'budget',owner:null,shared:{},expMonth:null,expWho:'all',expQ:'',expCat:'',expFrom:'',expTo:'',repMode:'month',repYear:null,repWho:'all',db:null,user:null,uid:null,meta:null,months:{},loaded:false,contribs:{},family:{},names:{},bid:null,month:null,fail:null};
+const S={open:(()=>{try{return JSON.parse(localStorage.getItem('openCats')||'{}')}catch(e){return {}}})(),members:{},needAuth:false,authMode:(()=>{try{const p=(location.pathname.replace(/\/+$/,'')||'/').toLowerCase();if(p==='/register')return 'up';if(p==='/login'||p==='/home')return 'in';return (matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/^#join=/.test(location.hash))?'in':'landing'}catch(e){return 'in'}})(),authMsg:'',view:['#savings','#goals','#expenses','#reports'].includes(location.hash)?location.hash.slice(1):'budget',owner:null,shared:{},expMonth:null,expWho:'all',expQ:'',expCat:'',expFrom:'',expTo:'',repMode:'month',repYear:null,repWho:'all',db:null,user:null,uid:null,meta:null,months:{},loaded:false,contribs:{},family:{},names:{},bid:null,month:null,fail:null};
 const P=()=>'data/users/'+S.uid;
 
 /* ---------- writes: one at a time per doc ---------- */
@@ -1636,6 +1638,7 @@ $('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(
 if(S.uid&&S.meta&&(SKINS.some(x=>x[0]===S.meta.skin)?S.meta.skin:'b2')!==curSkin())applySkin(S.meta.skin||'b2');document.querySelectorAll('[data-tt]').forEach(b=>b.hidden=false);$('#so').hidden=!S.uid;$('#hb').hidden=!S.uid;{const on=!!S.uid&&hhOk()&&!S.needAuth;const bl=$('#bell'),cb=$('#chatb'),qa=$('#qadd'),cl=$('#mclose');if(bl)bl.hidden=!on;if(cb)cb.hidden=!on||isSolo();if(qa)qa.hidden=!(on&&S.view==='budget'&&!S.reorder&&!ro()&&!!curDoc());if(cl)cl.hidden=!(S.hh&&S.hh.state==='active');menuHH();const hbb=$('#hb');if(hbb&&S.uid&&!hhOk())hbb.hidden=true}if(!S.uid){$('#mmenu').hidden=true}document.querySelectorAll('.mi[data-tt]').forEach(b=>b.innerHTML=themeLabel());pushLabels();document.querySelector('.tabs').style.display=S.uid&&hhOk()?'':'none';$('#tts').innerHTML=themeLabel();
 const m=$('#main');const bfin=m.classList.contains('bswp');m.classList.remove('bswp');if(bfin){m.classList.add('bfade');clearTimeout(window.__bft);window.__bft=setTimeout(()=>m.classList.remove('bfade'),260)}
 if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center">'+esc(S.fatal)+(S.uid?'<button class="btn" data-so>Sign out</button>':'')+'</div>';return}
+pathSync();
 if(S.needAuth){if(S.authMode==='landing'){document.documentElement.classList.add('lpmode');m.innerHTML=landingView();bindLanding();return}document.documentElement.classList.remove('lpmode');m.innerHTML=authView();bindAuth();return}
 if(S.hh&&!hhOk()){m.innerHTML=hhView();bindHH();return}
 if(!S.loaded){m.innerHTML='';return}
@@ -2523,9 +2526,16 @@ function landingView(){
  '<section class="lps"><h2>Good questions. Straight answers.</h2><div class="lpfaq">'+q+'</div></section>'+
  '<section class="lpend"><h2>A better month starts with a plan.</h2><p>Get your finances organised, keep an eye on your savings and make every month a little easier to manage.</p><button type="button" class="lpgo" data-lp="up">Get started</button></section>'+
  '<footer class="lpft"><img src="/logo-mark.png?v=7" alt="" width="22" height="22"><span>© '+new Date().getFullYear()+' Budira</span><nav class="lpfn"><button type="button" data-lp="in">Sign in</button><a href="#" class="lpfl">Privacy Policy</a><a href="#" class="lpfl">Terms of Service</a><a href="#" class="lpfl">Contact us</a></nav></footer></div>'}
-function bindLanding(){document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{S.authMode=b.dataset.lp;S.regMode=null;S.authMsg='';render();scrollTo(0,0)})}
+const RP=()=>(location.pathname.replace(/\/+$/,'')||'/').toLowerCase();
+const authHash=()=>/access_token=|error_description=|error_code=|^#join=/.test(location.hash||'');
+function goPath(p,push){if(authHash()||RP()===p)return;try{history[push?'pushState':'replaceState'](null,'',p+(p==='/home'&&/^#(savings|goals|expenses|reports|chat)$/.test(location.hash)?location.hash:''))}catch(e){}}
+function pathSync(){if(authHash())return;if(S.needAuth){const m=S.authMode;if(m==='up'||m==='sent')goPath('/register');else if(m==='in')goPath('/login');else if(m==='landing')goPath('/')}else if(S.uid&&['/','/login','/register'].includes(RP()))goPath('/home')}
+addEventListener('popstate',()=>{if(!S.needAuth)return;const p=RP();S.authMode=p==='/register'?'up':p==='/login'?'in':(standalone()?'in':'landing');S.regMode=null;S.authMsg='';render();scrollTo(0,0)});
+const ATH_SUN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',ATH_MOON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+document.addEventListener('click',e=>{if(!e.target.closest('[data-athm]'))return;const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(_){}const k={};['an','ae','ap','apn'].forEach(i=>{const x=document.getElementById(i);if(x)k[i]=x.value});render();Object.entries(k).forEach(([i,v])=>{const x=document.getElementById(i);if(x)x.value=v})});
+function bindLanding(){document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{const u=b.dataset.lp==='up'?'/register':'/login';const w=window.open(u,'_blank');if(!w)location.assign(u)})}
 /* ---------- auth ---------- */
-function authView(){if(S.authMode==='sent')return '<div class="card asent" role="status" aria-live="polite" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span></div>'+
+function authView(){if(S.authMode==='sent')return '<div class="card asent" role="status" aria-live="polite" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span><button type="button" class="athm" data-athm aria-label="'+(document.documentElement.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode')+'">'+(document.documentElement.dataset.theme==='dark'?ATH_SUN:ATH_MOON)+'</button></div>'+
  '<span class="asico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><h1 style="margin:0;font-size:28px">Check your email</h1>'+
  '<p class="sub" style="margin:0">We sent a confirmation link to <b>'+esc(S.sentTo||'your email')+'</b>. Tap the link in that email to confirm your account, then sign in.</p>'+
  '<p class="sub" style="margin:0;font-size:14px">Can’t find it? Check your spam or junk folder.</p>'+
@@ -2534,11 +2544,11 @@ function authView(){if(S.authMode==='sent')return '<div class="card asent" role=
  '<div class="acen"><button class="btn" id="asdiff" style="border:0;background:none;color:var(--g);padding:0">Use a different email</button></div></div>';
 const up=S.authMode==='up',jn=S.authMode==='join'&&S.joinInfo&&S.joinInfo.ok;const ji=S.joinInfo||{};
 const rm=S.regMode,cp=up&&rm==='couple',kv=k=>esc((S.regKeep||{})[k]||'');
-if(up&&!rm)return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span></div>'+
+if(up&&!rm)return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span><button type="button" class="athm" data-athm aria-label="'+(document.documentElement.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode')+'">'+(document.documentElement.dataset.theme==='dark'?ATH_SUN:ATH_MOON)+'</button></div>'+
  '<h1 style="margin:0;font-size:28px">Create your account</h1><p class="sub" style="margin:0">How will you use Budira?</p>'+
  '<div class="rmgrid" role="radiogroup" aria-label="Account type"><button type="button" class="obopt rmopt" role="radio" aria-checked="false" data-rm="individual"><b>Individual</b><small>Just me. Plan and track my own money.</small></button><button type="button" class="obopt rmopt" role="radio" aria-checked="false" data-rm="couple"><b>Couple</b><small>Me and my partner, sharing one household budget.</small></button></div>'+
  '<div class="acen"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">I already have an account</button></div></div>';
-return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span></div>'+
+return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span><button type="button" class="athm" data-athm aria-label="'+(document.documentElement.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode')+'">'+(document.documentElement.dataset.theme==='dark'?ATH_SUN:ATH_MOON)+'</button></div>'+
 (up?'<button type="button" class="rmback" id="rmback" aria-label="Back to account type"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'+(cp?'Couple':'Individual')+' · Change</button>':'')+
 '<h1 style="margin:0;font-size:28px">'+(jn?'Join '+esc(ji.inviter)+' on Budira':up?'Create your account':'Sign in')+'</h1>'+
 (jn?'<p class="sub" style="margin:0">'+esc(ji.inviter)+' invited you to share a household budget.</p>':'')+
@@ -2550,24 +2560,24 @@ return '<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;p
 '<div class="err" id="aerr"></div><button class="btn pri">'+(jn?'Join household':up?'Create account':'Sign in')+'</button></form>'+
 '<div class="'+(up||jn?'acen':'')+'" style="display:flex;justify-content:'+(up||jn?'center':'space-between')+';gap:10px;flex-wrap:wrap"><button class="btn" id="aswap" style="border:0;background:none;color:var(--g);padding:0">'+(up||jn?'I already have an account':'Create an account')+'</button>'+(up||jn?'':'<button class="btn" id="aforgot" style="border:0;background:none;color:var(--mut);padding:0">Forgot password?</button>')+'</div>'+
 (up?'<p class="sub" style="margin:0;text-align:center">'+(cp?'Your partner joins with the email above.':'You can invite a partner later from the menu.')+'</p>':'')+'</div>'}
-function bindAuth(){document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{S.authMode=b.dataset.lp;S.regMode=null;S.authMsg='';render();scrollTo(0,0)});
-if(S.authMode==='sent'){$('#asin').onclick=()=>{S.authMode='in';S.regMode=null;S.prefill=S.sentTo;render();const p=$('#ap');if(p)p.focus()};
+function bindAuth(){document.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{if(b.dataset.lp==='landing'){location.assign('/');return}S.authMode=b.dataset.lp;S.regMode=null;S.authMsg='';goPath(S.authMode==='up'?'/register':'/login',true);render();scrollTo(0,0)});
+if(S.authMode==='sent'){$('#asin').onclick=()=>{S.authMode='in';goPath('/login',true);S.regMode=null;S.prefill=S.sentTo;render();const p=$('#ap');if(p)p.focus()};
  $('#asdiff').onclick=()=>{S.authMode='up';S.regMode=S.sentMode==='couple'?'couple':S.sentMode==='individual'?'individual':null;render()};
- $('#asre').onclick=async()=>{const b=$('#asre');b.disabled=true;$('#aserr').textContent='';$('#asok').textContent='';try{const {error}=await sb.auth.resend({type:'signup',email:S.sentTo,options:{emailRedirectTo:location.origin+location.pathname}});if(error)$('#aserr').textContent=error.message;else $('#asok').textContent='Sent again. It can take a minute to arrive.'}catch(e){$('#aserr').textContent='Couldn’t resend. Check your connection and try again.'}setTimeout(()=>{const x=$('#asre');if(x)x.disabled=false},30000)};return}
+ $('#asre').onclick=async()=>{const b=$('#asre');b.disabled=true;$('#aserr').textContent='';$('#asok').textContent='';try{const {error}=await sb.auth.resend({type:'signup',email:S.sentTo,options:{emailRedirectTo:location.origin+'/login'}});if(error)$('#aserr').textContent=error.message;else $('#asok').textContent='Sent again. It can take a minute to arrive.'}catch(e){$('#aserr').textContent='Couldn’t resend. Check your connection and try again.'}setTimeout(()=>{const x=$('#asre');if(x)x.disabled=false},30000)};return}
 if(S.authMode==='in'&&S.prefill){const e=$('#ae');if(e&&!e.value)e.value=S.prefill;S.prefill=null}
-$('#aswap').onclick=()=>{S.authMode=S.authMode==='in'?'up':'in';S.regMode=null;S.regKeep=null;S.authMsg='';render()};
+$('#aswap').onclick=()=>{S.authMode=S.authMode==='in'?'up':'in';S.regMode=null;S.regKeep=null;S.authMsg='';goPath(S.authMode==='up'?'/register':'/login',true);render()};
 const keep=()=>{S.regKeep={};['an','ae','apn'].forEach(k=>{const x=$('#'+k);if(x)S.regKeep[k]=x.value})};
 document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.regMode=b.dataset.rm;render();const f=$('#an');if(f)f.focus()});
 const rb=$('#rmback');if(rb)rb.onclick=()=>{keep();S.regMode=null;render()};
 const rs=$('#rmsolo');if(rs)rs.onclick=()=>{keep();S.regMode='individual';render()};
 if(S.authMode==='up'&&!S.regMode)return;
 const fg=$('#aforgot');if(fg)fg.onclick=async()=>{const em=$('#ae').value.trim();if(!em){$('#aerr').textContent='Type your email first, then tap “Forgot password?”.';return}
- const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$('#aerr').textContent='';S.authMsg=error?'':'If that email belongs to an account, a reset link is on its way.';if(error)$('#aerr').textContent=error.message;else render()};
+ const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+'/login'});$('#aerr').textContent='';S.authMsg=error?'':'If that email belongs to an account, a reset link is on its way.';if(error)$('#aerr').textContent=error.message;else render()};
 $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim(),pw=$('#ap').value,er=$('#aerr');er.textContent='';
  if(!em||!pw){er.textContent='Enter your email and password.';return}
  if(S.authMode==='up'||S.authMode==='join'){const nm=$('#an').value.trim();if(!nm){er.textContent='Enter your name.';return}if(pw.length<8){er.textContent='Use at least 8 characters for your password.';return}
   const md={name:nm};if(S.authMode==='up')md.mode=S.regMode==='couple'?'couple':'individual';if(S.authMode==='up'&&S.regMode==='couple'){const pe=$('#apn').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(pe)){er.textContent='Enter your partner’s email.';return}if(pe===em.toLowerCase()){er.textContent='Your partner’s email must be different from yours.';return}md.partner_email=pe}
-  const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:md,emailRedirectTo:location.origin+location.pathname}});
+  const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:md,emailRedirectTo:location.origin+'/login'}});
   if(error){er.textContent=error.message;return}
   if(!data.session){S.sentTo=em;S.sentMode=md.mode||'';S.sentPartner=md.partner_email||'';S.authMode='sent';S.authMsg='';render();scrollTo(0,0)}}
  else{S.lkFresh=true;S.view='budget';try{history.replaceState(null,'',location.pathname)}catch(_){}splashShow();const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){splashHide();er.textContent=error.message==='Invalid login credentials'?'Wrong email or password.':error.message}}}}
@@ -2621,7 +2631,7 @@ function soloWatch(){clearInterval(soloPoll);if(!isSolo()||!S.hh.token||S.hh.exp
  if(st.token!==S.hh.token||st.expired!==S.hh.expired){S.hh=st;if($('#dt')&&$('#dt').dataset.pd)partnerDlg();menuHH()}},6000)}
 let hhPoll=null;
 function hhWatch(session){clearInterval(hhPoll);hhPoll=setInterval(async()=>{if(!S.uid||hhOk()){clearInterval(hhPoll);return}const r=await sb.rpc('household_status');if(r.error)return;const st=r.data||{};if(st.state==='active'||st.state==='closing'||st.invite_for_me!==(S.hh||{}).invite_for_me||st.token!==(S.hh||{}).token){if(st.state==='active'||st.state==='closing'){clearInterval(hhPoll);startedFor=null;startFor(session)}else{S.hh=st;render()}}},4000)}
-function hhView(){const h=S.hh||{};const card='<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span></div>';
+function hhView(){const h=S.hh||{};const card='<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="alock">'+(S.needAuth&&!standalone()?'<button type="button" class="lpback" data-lp="landing" aria-label="Back to home">‹</button>':'')+'<img class="alogo" src="/logo-mark.png?v=7" alt="" width="48" height="48"><span class="aname">Budira</span><button type="button" class="athm" data-athm aria-label="'+(document.documentElement.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode')+'">'+(document.documentElement.dataset.theme==='dark'?ATH_SUN:ATH_MOON)+'</button></div>';
  const err=S.hhErr?'<div class="err">'+esc(S.hhErr)+'</div>':'';const so='<button class="btn" data-so style="border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px;color:var(--mut)">Sign out</button>';
  const inv=h.invite_for_me?'<div class="card" style="padding:16px;display:grid;gap:10px;background:var(--gbg);border:0"><b>You have an invite</b><span style="font-size:14px;color:var(--mut)">Your partner invited you to their household.</span><button class="btn pri" id="hjoin">Join their household</button></div>':'';
  if(h.state==='none')return card+'<h1 style="margin:0;font-size:28px">Invite your partner</h1><p class="sub" style="margin:0">Budira is for couples. Enter your partner’s email to make your household.</p>'+inv+'<form id="hf" style="display:grid;gap:14px"><div class="fld"><label for="hpe">Your partner’s email</label><input id="hpe" type="email" autocomplete="off"></div>'+err+'<button class="btn pri">Create household</button></form>'+so+'</div>';
@@ -2651,7 +2661,7 @@ function closingPop(){const h=S.hh||{};if(h.state!=='closing')return;
 const HWARN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
 let chan=null,startedFor=null;
 async function startFor(session){
-if(!session){if(S.fromLink){S.fromLink=false;S.authMode='in';S.authMsg='We couldn’t sign you in from that link. Sign in below with your email and password.'}try{Object.keys(localStorage).filter(k=>k.startsWith('dpc_')).forEach(k=>localStorage.removeItem(k))}catch(e){}S.uid=null;S.hh=null;S.hid=null;clearInterval(hhPoll);S.needAuth=true;S.loaded=false;S.meta=null;S.months={};S.contribs={};S.members={};S.shared={};S.owner=null;startedFor=null;if(chan){sb.removeChannel(chan);chan=null}render();return}
+if(!session){if(S.uid&&!S.fromLink){S.authMode='in';S.authMsg=''}if(S.fromLink){S.fromLink=false;S.authMode='in';S.authMsg='We couldn’t sign you in from that link. Sign in below with your email and password.'}try{Object.keys(localStorage).filter(k=>k.startsWith('dpc_')).forEach(k=>localStorage.removeItem(k))}catch(e){}S.uid=null;S.hh=null;S.hid=null;clearInterval(hhPoll);S.needAuth=true;S.loaded=false;S.meta=null;S.months={};S.contribs={};S.members={};S.shared={};S.owner=null;startedFor=null;if(chan){sb.removeChannel(chan);chan=null}render();return}
 if(startedFor===session.user.id)return;startedFor=session.user.id;S.fromLink=false;
 S.needAuth=false;S.uid=session.user.id;S.expWho=S.uid;S.repWho=S.uid;S.loaded=false;S.fatal=null;
 const CK='dpc_'+S.uid;try{localStorage.removeItem(CK)}catch(e){}
@@ -2909,7 +2919,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798839015';
+const BUILD='1798839775';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}

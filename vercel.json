@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/(login|register|home)", "destination": "/index.html" }
+  ]
+}
