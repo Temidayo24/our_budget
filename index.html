@@ -1131,6 +1131,22 @@ html body .bgadd{font-size:14px!important;height:28px!important}
 .lkbot{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 36px);left:0;right:0;display:flex;justify-content:space-between;padding:0 40px}
 .lockov .lkso{background:none;border:0;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:10px;cursor:pointer}
 .lockov.lkout{animation:ovout .3s ease-in forwards}html.islocked body{overflow:hidden}
+.obw{max-width:480px;margin:0 auto;min-height:calc(100dvh - 40px);display:flex;flex-direction:column}
+.obtop{display:flex;align-items:center;gap:12px;padding:6px 0 0}.obtop img{width:40px;height:40px;object-fit:contain}.obstep{margin-left:auto;font-size:13px;font-weight:600;color:var(--mut)}
+.obback{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 8px #0001;cursor:pointer}
+.obbar{display:flex;gap:6px;margin:14px 0 4px}.obbar i{flex:1;height:4px;border-radius:4px;background:var(--line)}.obbar i.on{background:var(--brand)}
+.obb{display:flex;flex-direction:column;gap:16px;flex:1;padding-top:14px}.obb h1{margin:0;font-size:26px;line-height:1.2;color:var(--ink)}.obsub{margin:0;color:var(--mut);font-size:15px;line-height:1.45}
+.obseg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.obopt{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.obopt b{display:block;font-size:16px}.obopt small{display:block;color:var(--mut);font-size:13px;margin-top:4px}.obopt.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,var(--card))}
+.obfoot{margin-top:auto;display:flex;flex-direction:column;gap:12px;padding:16px 0 calc(env(safe-area-inset-bottom) + 24px)}
+.obok{width:84px;height:84px;border-radius:50%;margin:24px auto 0;display:grid;place-items:center;color:#102030;background:linear-gradient(135deg,#00E0F0,#00F0A8)}
+.obcard{border-radius:24px;padding:22px 22px 18px;color:#fff;background:linear-gradient(120deg,#C81FD0,#7A2CF5 50%,#4F8DFF 85%,#5FE3F5);box-shadow:0 14px 30px #7A2CF540}
+.obcn{font-size:17px;font-weight:500}.obcl{text-align:center;margin-top:16px;font-size:16px;font-weight:600;opacity:.9}.obca{text-align:center;font-size:36px;font-weight:800}
+.obcs{display:flex;justify-content:space-around;text-align:center;font-size:13px;border-top:1px solid #ffffff55;margin-top:12px;padding-top:10px}.obcs b{display:block;font-size:16px}
+.obrow{display:grid;gap:10px;padding-bottom:6px}.obadd{border:1.5px dashed var(--brand);border-radius:14px;padding:14px;color:var(--brand);font:inherit;font-weight:700;background:none;cursor:pointer}
+html.obmode header.mbar,html.obmode nav.tabs,html.obmode #qadd,html.obmode .qfab,html.obmode aside.side{display:none!important}
+html.obmode .obw{width:100%;min-height:100dvh;padding-top:calc(env(safe-area-inset-top) + 12px)}
+.obw .btn.pri{width:100%}.obcard{width:100%;box-sizing:border-box}.obcs>span{display:flex;flex-direction:column;gap:2px}
 </style>
 <div id="dlg"></div>
 
@@ -1241,7 +1257,7 @@ function sizeBil(){}
 addEventListener('resize',()=>sizeBil());
 document.addEventListener('click',e=>{if(e.target.closest('[data-eimp]')){impOpen(S.expMonth);return}if(e.target.closest('[data-pbx]')){S.paidOpen=!S.paidOpen;render()}});
 {let ly=0,tm=null;const tb=on=>{const f=document.getElementById('qadd');if(f)f.classList.toggle('qhide',on);document.querySelectorAll('nav.tabs').forEach(n=>n.classList.toggle('tbhide',on))};addEventListener('scroll',()=>{const y=scrollY;if(y>ly+4&&y>80)tb(true);else if(y<ly-4)tb(false);ly=y;clearTimeout(tm);tm=setTimeout(()=>tb(false),900)},{passive:true})}
-function render(){lkCheck();{const t=S._bilTop||0;requestAnimationFrame(()=>{sizeBil();const k=S.view+'|'+S.owner+'|'+S.bid+'|'+S.month;if(S._bilK!==k){S._bilK=k;S._bilTop=0;return}const n=document.getElementById('bil');if(n&&t)n.scrollTop=t})}if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('hideSal')==='1'}catch(e){S.hideSal=false}}PIE=PIE_SK[document.documentElement.dataset.skin||'arcade']||PIE_DUO;
+function render(){lkCheck();document.documentElement.classList.remove('obmode');{const t=S._bilTop||0;requestAnimationFrame(()=>{sizeBil();const k=S.view+'|'+S.owner+'|'+S.bid+'|'+S.month;if(S._bilK!==k){S._bilK=k;S._bilTop=0;return}const n=document.getElementById('bil');if(n&&t)n.scrollTop=t})}if(S.hideSal===undefined){try{S.hideSal=localStorage.getItem('hideSal')==='1'}catch(e){S.hideSal=false}}PIE=PIE_SK[document.documentElement.dataset.skin||'arcade']||PIE_DUO;
 document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===S.view?'page':'false'));
 const others=Object.keys({...S.members,...S.contribs,...S.shared}).filter(i=>i!==S.uid);
 $('#hh').textContent=!S.uid?'Not signed in':(others.length?('You & '+others.map(nameOf).join(', ')):'Just you so far. Your husband appears here once he signs up.');
@@ -1251,7 +1267,7 @@ if(S.fatal){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;ju
 if(S.needAuth){m.innerHTML=authView();bindAuth();return}
 if(S.hh&&!hhOk()){m.innerHTML=hhView();bindHH();return}
 if(!S.loaded){m.innerHTML='';return}
-if(!S.meta){m.innerHTML='<div class="card empty" style="display:grid;gap:14px;justify-items:center"><h1 style="margin:0;font-size:28px;color:var(--ink)">Welcome</h1><p style="margin:0">Your budgets are yours to manage. Your partner can view them, but cannot make changes. Family savings are shared between you.</p><button class="btn pri" id="start">Create my first budget</button></div>';$('#start').onclick=()=>newBudget(true);return}
+if(!S.meta||obOn()){obView(m);return}
 m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():S.view==='expenses'?expensesView():S.view==='reports'?reportsView():S.view==='goals'?goalsView():savingsView());
 if(S.fail)$('#dfail').onclick=()=>{S.fail=null;render()};
 if(S.hh&&S.hh.state==='closing'){m.insertAdjacentHTML('afterbegin','<button type="button" class="hhstrip" id="hhstrip">'+HWARN+'Household closing on '+esc(dLong(S.hh.closing_at))+'</button>');$('#hhstrip').onclick=closingPop}
@@ -1259,8 +1275,8 @@ bind();
 }
 
 function budgetView(){
-const mine=(S.meta.budgets||[]).map(b=>({o:S.uid,id:b.id,name:b.name}));
-const theirs=[];Object.keys(S.shared).filter(o=>o!==S.uid).forEach(o=>((S.shared[o].meta||{}).budgets||[]).forEach(b=>theirs.push({o,id:b.id,name:b.name})));
+const mine=(S.meta.budgets||[]).map(b=>({o:S.uid,id:b.id,name:b.name,kind:b.kind}));
+const theirs=[];Object.keys(S.shared).filter(o=>o!==S.uid).forEach(o=>((S.shared[o].meta||{}).budgets||[]).forEach(b=>theirs.push({o,id:b.id,name:b.name,kind:b.kind})));
 const all=mine.concat(theirs);
 if(!all.find(b=>b.o===own()&&b.id===S.bid)){S.owner=S.uid;S.bid=mine[0]?.id}
 const ms=monthsOf(S.bid);
@@ -1275,14 +1291,14 @@ const card=(b,k)=>{const act=!S.bnew&&b.o===own()&&b.id===S.bid;const ro2=b.o!==
  let c='<section class="inc incb2 bcard'+(act?' on':'')+'" data-bk="'+k+'" aria-label="'+esc((ro2?nameOf(b.o)+'’s ':'')+b.name)+'">';
  const bnm=(ro2?nameOf(b.o)+'’s ':'')+b.name;
  c+='<div class="bct"><span class="bcnm">'+esc(bnm)+'</span>'+(ro2?'<span class="bced bcro">'+EYEX+'View only</span>':act?'<button type="button" class="bced" id="edc">'+PEN+'Edit</button>':'<span class="bced" aria-hidden="true">'+PEN+'Edit</span>')+'</div>';
- c+='<div class="bcs"><div class="il">Salary</div><div class="bcsal"><span class="ibig num">'+(sal==null?'<span class="ine">Not entered</span>':sv(sal))+'</span>'+(sal==null?'':'<button class="salx" data-salx aria-label="'+(S.hideSal?'Show':'Hide')+' salary" aria-pressed="'+(S.hideSal?'true':'false')+'">'+(S.hideSal?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>')+'</button>')+'</div></div><div class="iln"></div>';
+ c+='<div class="bcs"><div class="il">'+(b.kind==='income'?'Income':'Salary')+'</div><div class="bcsal"><span class="ibig num">'+(sal==null?'<span class="ine">Not entered</span>':sv(sal))+'</span>'+(sal==null?'':'<button class="salx" data-salx aria-label="'+(S.hideSal?'Show':'Hide')+' salary" aria-pressed="'+(S.hideSal?'true':'false')+'">'+(S.hideSal?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>')+'</button>')+'</div></div><div class="iln"></div>';
  c+='<div class="i3"><div><span>Budgeted</span><b class="num">'+mk(esc(eur(s2.total)))+'</b></div><div><span>Paid</span><b class="num">'+mk(esc(eur(s2.paid)))+'</b></div><div><span>Unallocated</span><b class="num'+(bal!=null&&bal<0&&!S.hideSal?' ineg':'')+'">'+(bal==null?'–':mk((bal<0?'-':'')+esc(eur(Math.abs(bal)))))+'</b></div></div></section>';return c};
 const ai=S.bnew?all.length:Math.max(0,all.findIndex(b=>b.o===own()&&b.id===S.bid));
 ;const hr=new Date().getHours(),gr=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+((S.names[S.uid]||'').trim()?', '+String(S.names[S.uid]).trim().split(' ')[0]:'');const curB=S.bnew?null:all[ai];
 const mLong=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
 let h='<div class="bwrap"><div class="bgrt"><div class="bgm">'+(S.bnew||!curB?'<span class="bgmn">New budget</span>':!S.month?'<span class="bgmn">No months yet</span>':'<button class="bca" data-mn="b" data-dir="-1" aria-label="Previous month"'+(mi<=0?' disabled':'')+'>'+CL+'</button><button class="bgmn" data-mp="b" aria-label="Choose month, '+esc(mLong(S.month))+'">'+esc(MN[+S.month.slice(5)-1].slice(0,3)+' '+S.month.slice(0,4))+'</button><button class="bca" data-mn="b" data-dir="1" aria-label="Next month"'+(mi<0||mi>=ms.length-1?' disabled':'')+'>'+CR+'</button>')+'</div>'+(curB&&!S.bnew&&curB.o===S.uid?'<button type="button" class="bgadd" id="nm">+ Month</button>':'')+'</div>';
-h+='<div class="bcar" id="bcar" data-ai="'+ai+'">'+all.map(card).join('')+'<button type="button" class="bcard bnewc'+(S.bnew?' on':'')+'" data-bk="'+all.length+'" id="nb"><span class="bnp">+</span><span>Create new budget</span></button></div>';
-h+='<div class="bdots" aria-hidden="true">'+all.concat([0]).map((_,k)=>'<i class="'+(k===ai?'on':'')+'"></i>').join('')+'</div></div>';
+h+='<div class="bcar" id="bcar" data-ai="'+ai+'">'+all.map(card).join('')+'</div>';
+h+='<div class="bdots" aria-hidden="true">'+all.map((_,k)=>'<i class="'+(k===ai?'on':'')+'"></i>').join('')+'</div></div>';
 if(S.bnew)return h+'<div class="card empty bnewe"><p>You can create a new budget for anything you want to plan separately, like a trip, a project or the house.</p><button class="btn pri" id="nb2">+ Create new budget</button></div>';
 if(!S.month)return h+'<div class="card empty">'+(R?'No months in this budget yet.':'Add a month to start this budget.')+'</div>';
 const d=curDoc(),s=sums(d),sal=d.salary;
@@ -1756,6 +1772,54 @@ $('#yes').onclick=()=>{const nd=clone(d);const ff=find(nd,id);if(ff.parent)ff.pa
 
 const STARTER=[['Housing','home',['Rent','Electricity','Water','Internet']],['Food','cart',['Groceries','Eating out']],['Transport','car',['Bus pass','Taxi']],['Subscriptions','phone',['Phone','Streaming']],['Personal','heart',['Clothes','Hair and beauty']],['Giving','church',['Tithe','Offering','Gifts']],['Savings','piggy',[['Joint savings','joint'],['Personal savings','personal']]]];
 function starterItems(pick){return STARTER.filter(c=>pick.includes(c[0])).map(([n,ic,subs])=>({id:uid_(),name:n,group:true,icon:ic,amount:0,actual:null,paid:false,kind:'none',subs:subs.map(x=>{const [sn,k]=Array.isArray(x)?x:[x,'none'];return {id:uid_(),name:sn,amount:0,actual:null,paid:false,kind:k}})}))}
+
+/* ---------- new joiner: wallet, then budget ---------- */
+const OBK=()=>'dp_ob_'+(S.uid||'');
+function obOn(){try{return localStorage.getItem(OBK())==='plan'}catch(e){return false}}
+function obSet(v){try{v?localStorage.setItem(OBK(),v):localStorage.removeItem(OBK())}catch(e){}}
+function obView(m){if(!S.ob)S.ob={step:obOn()?'plan':'wallet',kind:'salary',name:'',amt:'',pick:STARTER.map(c=>c[0]),own:[{n:'',a:''}],err:''};const o=S.ob;
+ const BK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+ const st=o.step==='wallet'||o.step==='created'?1:2;
+ const top='<div class="obtop">'+(o.step==='own'?'<button type="button" class="obback" id="obbk" aria-label="Back">'+BK+'</button>':'<img src="/logo-mark.png?v=5" alt="DuoPurse" width="40" height="40">')+'<span class="obstep">Step '+st+' of 2</span></div><div class="obbar"><i class="on"></i><i'+(st===2?' class="on"':'')+'></i></div>';
+ const err='<p class="err" id="obe" role="alert">'+esc(o.err||'')+'</p>';let h='';
+ if(o.step==='wallet'){
+  h='<h1>Create your wallet</h1><p class="obsub">Your wallet holds the money you plan with each month.</p>'+
+  '<div class="fld"><label>What comes in?</label><div class="obseg" role="radiogroup">'+[['salary','Salary','A fixed monthly pay'],['income','Income','Freelance, business or varies']].map(([v,t,sm])=>'<button type="button" class="obopt'+(o.kind===v?' on':'')+'" data-obk="'+v+'" role="radio" aria-checked="'+(o.kind===v)+'"><b>'+t+'</b><small>'+sm+'</small></button>').join('')+'</div></div>'+
+  '<div class="fld"><label for="obn">Wallet name</label><input id="obn" maxlength="40" placeholder="e.g. My wallet" value="'+esc(o.name)+'"></div>'+
+  '<div class="fld"><label for="oba">'+(o.kind==='income'?'Income':'Salary')+' this month ('+csym()+')</label><input id="oba" inputmode="decimal" placeholder="0.00" value="'+esc(o.amt)+'"></div>'+
+  '<div class="nbinfo"><p>Only you can change your wallet. Your partner can see it, but can’t edit it.</p></div>'+err+'<div class="obfoot"><button type="button" class="btn pri" id="obgo">Create wallet</button></div>'}
+ else if(o.step==='created'){const b=((S.meta||{}).budgets||[])[0]||{name:o.name,kind:o.kind};const d=Object.values(S.months).find(x=>x.budgetId===b.id)||{};
+  h='<div class="obok" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1 style="text-align:center">Wallet created</h1>'+
+  '<div class="obcard"><div class="obcn">'+esc(b.name)+'</div><div class="obcl">'+(b.kind==='income'?'Income':'Salary')+'</div><div class="obca num">'+esc(eur(d.salary||0))+'</div><div class="obcs"><span>Budgeted<b>'+esc(eur(0))+'</b></span><span>Paid<b>'+esc(eur(0))+'</b></span><span>Unallocated<b>'+esc(eur(d.salary||0))+'</b></span></div></div>'+
+  '<div class="obfoot"><button type="button" class="btn pri" id="obgo">Next: plan your budget</button></div>'}
+ else if(o.step==='plan'){
+  h='<h1>Plan your budget</h1><p class="obsub">Pick the categories you spend on. You can add items and amounts after.</p><div class="stg">'+STARTER.map(([n])=>'<button type="button" class="stc'+(o.pick.includes(n)?' on':'')+'" data-stc="'+esc(n)+'" aria-pressed="'+o.pick.includes(n)+'"><span>'+esc(n)+'</span></button>').join('')+'</div><p class="obsub" style="font-size:13px">'+o.pick.length+' selected</p>'+err+
+  '<div class="obfoot"><button type="button" class="btn pri" id="obgo">Create budget</button><button type="button" class="nbskip" id="obskip">Skip, I’ll make my own</button></div>'}
+ else{
+  h='<h1>Add your first category</h1><p class="obsub">You need at least one to start. Add more any time.</p>'+o.own.map((r,i)=>'<div class="obrow"><div class="fld"><label for="ocn'+i+'">Category name</label><input id="ocn'+i+'" data-ocn="'+i+'" maxlength="40" placeholder="e.g. Rent and bills" value="'+esc(r.n)+'"></div><div class="fld"><label for="oca'+i+'">Planned amount ('+csym()+')</label><input id="oca'+i+'" data-oca="'+i+'" inputmode="decimal" placeholder="0.00" value="'+esc(r.a)+'"></div></div>').join('')+
+  '<button type="button" class="obadd" id="obadd">+ Add another category</button>'+err+'<div class="obfoot"><button type="button" class="btn pri" id="obgo">Create budget</button></div>'}
+ document.documentElement.classList.add('obmode');if(S.obLast!==o.step){S.obLast=o.step;scrollTo(0,0)}m.innerHTML='<div class="obw">'+top+'<div class="obb">'+h+'</div></div>';
+ const go=$('#obgo');
+ document.querySelectorAll('[data-obk]').forEach(b=>b.onclick=()=>{o.name=$('#obn').value;o.amt=$('#oba').value;o.kind=b.dataset.obk;o.err='';render()});
+ document.querySelectorAll('[data-stc]').forEach(b=>b.onclick=()=>{const n=b.dataset.stc,k=o.pick.indexOf(n);if(k>=0)o.pick.splice(k,1);else o.pick.push(n);o.err='';render()});
+ const clr=()=>{o.err='';const e=$('#obe');if(e)e.textContent=''};document.querySelectorAll('[data-ocn]').forEach(x=>x.oninput=()=>{o.own[+x.dataset.ocn].n=x.value;clr()});document.querySelectorAll('[data-oca]').forEach(x=>x.oninput=()=>{o.own[+x.dataset.oca].a=x.value;clr()});['obn','oba'].forEach(id=>{const x=$('#'+id);if(x)x.addEventListener('input',clr)});
+ const add=$('#obadd');if(add)add.onclick=()=>{o.own.push({n:'',a:''});render();const l=document.querySelectorAll('[data-ocn]');l[l.length-1].focus()};
+ const bk=$('#obbk');if(bk)bk.onclick=()=>{o.step='plan';o.err='';render()};const sk=$('#obskip');if(sk)sk.onclick=()=>{o.step='own';o.err='';render()};
+ const fail=async(msg)=>{await Promise.allSettled(Object.values(q));if(S.fail){S.fail=null;o.err=msg;go.disabled=false;render();return true}return false};
+ if(o.step==='wallet')go.onclick=async()=>{o.name=$('#obn').value.trim();o.amt=$('#oba').value.trim();const n=num(o.amt);
+  if(!o.name){o.err='Give your wallet a name.';render();return}if(o.amt===''||isNaN(n)||n==null||n<0){o.err='Enter your '+(o.kind==='income'?'income':'salary')+' for this month.';render();return}
+  go.disabled=true;go.textContent='Creating…';S.fail=null;const b={id:uid_(),name:o.name,kind:o.kind};const keep=S.meta;saveMeta({budgets:[b],personalGoal:null});const mth=today();
+  S.owner=S.uid;S.bid=b.id;S.month=mth;S.bnew=false;obSet('plan');saveMonth({budgetId:b.id,month:mth,salary:n,items:[]});
+  if(await fail('Couldn’t create your wallet. Check your connection and try again.')){S.meta=keep;obSet(null);return}o.err='';o.step='created';render()};
+ if(o.step==='created')go.onclick=()=>{o.step='plan';render()};
+ const finish=async items=>{const b=(S.meta.budgets||[])[0];if(!b)return;const d=Object.values(S.months).find(x=>x.budgetId===b.id);if(!d)return;
+  go.disabled=true;go.textContent='Creating…';S.fail=null;const nd=clone(d);nd.items=items;saveMonth(nd);
+  if(await fail('Couldn’t create your budget. Check your connection and try again.'))return;obSet(null);S.ob=null;S.owner=S.uid;S.bid=b.id;S.month=nd.month;render()};
+ if(o.step==='plan')go.onclick=()=>{if(!o.pick.length){o.err='Pick at least one category, or tap “Skip, I’ll make my own”.';render();return}finish(starterItems(o.pick))};
+ if(o.step==='own')go.onclick=()=>{const rows=o.own.map(r=>({n:r.n.trim(),a:r.a.trim()})).filter(r=>r.n||r.a);
+  if(!rows.length||rows.some(r=>!r.n)){o.err=rows.length?'Give each category a name.':'Add at least one category.';render();return}
+  const bad=rows.find(r=>r.a!==''&&(isNaN(num(r.a))||num(r.a)<0));if(bad){o.err='Enter a valid amount for '+bad.n+'.';render();return}
+  finish(rows.map(r=>({id:uid_(),name:r.n,group:true,amount:r.a===''?0:num(r.a),actual:null,paid:false,kind:'none',subs:[]})))}}
 function newBudget(first){const mine=(S.meta&&S.meta.budgets)||[];const fresh=first||!mine.length;const pick=STARTER.map(c=>c[0]);
  const lastOf=id=>{const ms=Object.values(S.months).filter(d=>d.budgetId===id).map(d=>d.month).sort();return ms[ms.length-1]||null};
  const src=mine.filter(b=>lastOf(b.id));let mode='tpl';
@@ -1863,8 +1927,8 @@ function filterDlg(){const owners=repOwners();let mode=S.repMode,who=S.repWho,pv
 
 
 function editCard(){const meta=S.meta;const b=(meta.budgets||[]).find(x=>x.id===S.bid);if(!b)return;const d=S.month?curDoc():null;
-dlg('<h2 id="dt">Edit card</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Budget name</label><input id="n" maxlength="40" value="'+esc(b.name)+'"></div>'+(d?'<div class="fld"><label for="v">'+esc(MN[+S.month.split('-')[1]-1])+' salary ('+csym()+')</label><input id="v" inputmode="decimal" placeholder="0.00" value="'+(d.salary??'')+'"></div>':'')+'<div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save</button></div></form>',()=>{
-$('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name){$('#e').textContent='Give the budget a name.';return}let n=null;if(d){n=num($('#v').value);if(isNaN(n)||(n!=null&&n<0)){$('#e').textContent='Enter a valid salary.';return}}
+dlg('<h2 id="dt">Edit wallet</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Wallet name</label><input id="n" maxlength="40" value="'+esc(b.name)+'"></div>'+(d?'<div class="fld"><label for="v">'+esc(MN[+S.month.split('-')[1]-1])+' '+(b.kind==='income'?'income':'salary')+' ('+csym()+')</label><input id="v" inputmode="decimal" placeholder="0.00" value="'+(d.salary??'')+'"></div>':'')+'<div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save</button></div></form>',()=>{
+$('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name){$('#e').textContent='Give the wallet a name.';return}let n=null;if(d){n=num($('#v').value);if(isNaN(n)||(n!=null&&n<0)){$('#e').textContent='Enter a valid salary.';return}}
 if(name!==b.name){const m=clone(meta);m.budgets.find(x=>x.id===S.bid).name=name;saveMeta(m)}if(d&&n!==d.salary){const nd=clone(d);nd.salary=n;saveMonth(nd)}render();close()}})}
 function notifList(){const out=[];const lsg=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};
  const mine=(S.meta.budgets||[]);const tm=today();
@@ -1929,7 +1993,7 @@ function notifDlg(){const L=notifList();try{localStorage.setItem('nSeen',JSON.st
  dlg('<h2 id="dt">Notifications</h2>'+(L.length?'<div class="nlist">'+L.map((n,i)=>'<button type="button" class="nrow'+(n.new?' nnew':'')+'" data-ngo="'+n.go+'">'+insIcon(n.k==='due'?'top':n.k)+'<span class="rit"><b>'+esc(n.t)+'</b><small>'+esc(n.x)+'</small></span>'+(n.new?'<i class="ndot" aria-label="New"></i>':'')+'</button>').join('')+'</div>':'<p>You’re all caught up.</p>')+'<div class="acts"><button class="btn" data-x>Close</button></div>',()=>{
   document.querySelectorAll('[data-ngo]').forEach(b=>b.onclick=()=>{const v=b.dataset.ngo;close();if(v==='reports'){S.repMode='month';S.repYear=today();S.repSub=null}S.view=v;history.replaceState(null,'','#'+v);render();scrollTo(0,0)});bellBadge()})}
 function renameBudget(){const meta=S.meta;const b=(meta.budgets||[]).find(x=>x.id===S.bid);if(!b)return;
-dlg('<h2 id="dt">Rename budget</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Budget name</label><input id="n" maxlength="40" value="'+esc(b.name)+'"></div><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save name</button></div></form>',()=>{
+dlg('<h2 id="dt">Rename wallet</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="n">Wallet name</label><input id="n" maxlength="40" value="'+esc(b.name)+'"></div><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Save name</button></div></form>',()=>{
 $('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name){$('#e').textContent='Give the budget a name.';return}
 const m=clone(meta);m.budgets.find(x=>x.id===S.bid).name=name;saveMeta(m);render();close()}})}
 
@@ -2098,7 +2162,7 @@ async function hhInit(u){S.hhErr='';let r=await sb.rpc('household_status');
  S.hh=st;S.hid=st.household_id||null;return st.state==='active'||st.state==='closing'?'ok':'wait'}
 const hhOk=()=>!S.hh||S.hh.state==='active'||S.hh.state==='closing';
 let hhPoll=null;
-function hhWatch(session){clearInterval(hhPoll);hhPoll=setInterval(async()=>{if(!S.uid||hhOk()){clearInterval(hhPoll);return}const r=await sb.rpc('household_status');if(r.error)return;const st=r.data||{};if(st.state==='active'||st.state==='closing'||st.invite_for_me!==(S.hh||{}).invite_for_me||st.token!==(S.hh||{}).token){if(st.state==='active'||st.state==='closing'){clearInterval(hhPoll);startedFor=null;startFor(session)}else{S.hh=st;render()}}},12000)}
+function hhWatch(session){clearInterval(hhPoll);hhPoll=setInterval(async()=>{if(!S.uid||hhOk()){clearInterval(hhPoll);return}const r=await sb.rpc('household_status');if(r.error)return;const st=r.data||{};if(st.state==='active'||st.state==='closing'||st.invite_for_me!==(S.hh||{}).invite_for_me||st.token!==(S.hh||{}).token){if(st.state==='active'||st.state==='closing'){clearInterval(hhPoll);startedFor=null;startFor(session)}else{S.hh=st;render()}}},4000)}
 function hhView(){const h=S.hh||{};const card='<div class="card" style="max-width:440px;width:100%;margin:24px auto 0;padding:24px;display:grid;gap:16px"><div class="brand"><img class="logo" src="/logo-mark.png?v=5" alt="" width="34" height="34">DuoPurse</div>';
  const err=S.hhErr?'<div class="err">'+esc(S.hhErr)+'</div>':'';const so='<button class="btn" data-so style="border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:44px;color:var(--mut)">Sign out</button>';
  const inv=h.invite_for_me?'<div class="card" style="padding:16px;display:grid;gap:10px;background:var(--gbg);border:0"><b>You have an invite</b><span style="font-size:14px;color:var(--mut)">Your partner invited you to their household.</span><button class="btn pri" id="hjoin">Join their household</button></div>':'';
