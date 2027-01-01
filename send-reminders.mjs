@@ -61,6 +61,7 @@ const paydayMsgs = [
   c => c.hasJoint ? ({ t: 'Feed the family pot', b: `Payday! Move this month’s joint savings before the shops notice. The family pot is at ${eur(c.famPlanned)} planned.` }) : null,
 ];
 function pickPayday(c, i) {
+  if (c.income) return { t: 'Monthly check-in', b: `Time for your monthly check-in, ${c.name}. Add ${MN[M - 1]}’s income and plan your budget.` };
   const all = paydayMsgs.map(f => f(c)).filter(Boolean);
   if (c.salaryMissing || !c.hasMonth) return all[0];
   return all[(M + i) % all.length];
@@ -121,7 +122,8 @@ if (MODE === 'payday') {
     if (rem.save !== false && TD === paydayFor(TY, TM, (META[uid] || {}).payday)) {
       const isS = x => x && ['joint', 'personal', 'savings'].includes(x.kind);
       const left = all.filter(x => x.user_id === uid && x.doc_id.endsWith('_' + thisM)).some(x => (x.data.items || []).some(it => { const sb2 = it.subs || []; return sb2.length ? sb2.some(y => (isS(y) || isS(it)) && !(y.paid || it.paid)) : isS(it) && !it.paid; }));
-      if (left) msgs.push({ t: 'Savings first', b: `Payday is tomorrow. ${MN[M - 1]}’s savings aren’t ticked yet. Don’t forget to put them away.`, tag: 'duopurse-savings' });
+      const incU = (((META[uid] || {}).budgets) || []).length > 0 && ((META[uid] || {}).budgets || []).every(b => b.kind === 'income');
+      if (left) msgs.push({ t: 'Savings first', b: `${incU ? 'Your check-in is tomorrow' : 'Payday is tomorrow'}. ${MN[M - 1]}’s savings aren’t ticked yet. Don’t forget to put them away.`, tag: 'duopurse-savings' });
     }
     if (today.length) msgs.push({ t: 'Due today', b: joinNames(today) + (today.length > 1 ? ' are due today. Tick them once they’re paid.' : ' is due today. Tick it once it’s paid.'), tag: 'duopurse-due-today' });
     if (soon.length) msgs.push({ t: 'Due tomorrow', b: joinNames(soon) + (soon.length > 1 ? ' are' : ' is') + ' due tomorrow.', tag: 'duopurse-due-tomorrow' });
@@ -172,6 +174,7 @@ for (const [i, uid] of users.entries()) {
     partner: profiles.filter(p => p.id !== uid && mates(uid).includes(p.id)).map(p => (p.display_name || '').split(' ')[0]).filter(Boolean)[0] || '',
     hasMonth: cur.length > 0, hasNext: mine.some(d => d.doc_id.endsWith('_' + nextM)),
     salaryMissing: cur.length > 0 && cur.every(d => d.salary == null),
+    income: (((META[uid] || {}).budgets) || []).length > 0 && ((META[uid] || {}).budgets || []).every(b => b.kind === 'income'),
     unpaid, items, hasTithe, hasJoint, famPlanned: famPlannedOf(uid), famGoal: famOf(uid).goal != null ? +famOf(uid).goal : null, famGoalBy: famOf(uid).goal_by || null,
   };
   const msg = MODE === 'payday' ? pickPayday(c, i) : pick(c, i);
