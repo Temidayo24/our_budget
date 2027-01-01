@@ -1501,6 +1501,16 @@ html[data-sk2=b2]:not([data-skin]) .asico{background:#FCE7F3;color:#D92693}
 html[data-sk2=b2]:not([data-skin])[data-theme=dark] .asico{background:#3A1430;color:#F06AB8}
 html #asdiff{background:none!important;border:0!important;box-shadow:none!important}
 .asok{color:var(--g);font-size:14px}.asok:empty,.asent .err:empty{display:none}
+
+.obbar4{grid-template-columns:repeat(4,1fr)!important;display:grid!important;gap:6px}
+.pvsteps{margin:4px 0 0;padding-left:22px;display:grid;gap:10px;font-size:16px;line-height:1.45}.pvsteps svg{vertical-align:-3px}
+html body .pvlink{background:none!important;border:0!important;box-shadow:none!important;color:var(--brand)!important}
+html[data-sk2=b2]:not([data-skin]) body .pvlink{color:#D92693!important}
+.fld[hidden]{display:none!important}
+html body #pvskip,html body #pvno{background:none!important;border:0!important;box-shadow:none!important;color:#D92693!important}
+.pvsteps+.obsub{margin-top:14px}
+.pvnote{text-align:center;font-size:13.5px;margin:0}
+.gpick.gsolo{grid-template-columns:1fr!important}
 </style>
 <div id="dlg"></div>
 
@@ -1630,6 +1640,7 @@ if(S.needAuth){if(S.authMode==='landing'){document.documentElement.classList.add
 if(S.hh&&!hhOk()){m.innerHTML=hhView();bindHH();return}
 if(!S.loaded){m.innerHTML='';return}
 if(!S.meta||obOn()){obView(m);return}
+if(S.post){postView(m);return}
 m.innerHTML=(S.fail?'<div class="card" style="padding:12px 16px;color:var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center">'+esc(S.fail)+'<button class="btn" id="dfail">OK</button></div>':'')+(S.view==='budget'?budgetView():S.view==='expenses'?expensesView():S.view==='reports'?reportsView():S.view==='goals'?goalsView():savingsView());
 if(S.fail)$('#dfail').onclick=()=>{S.fail=null;render()};
 if(S.hh&&S.hh.state==='closing'){m.insertAdjacentHTML('afterbegin','<button type="button" class="hhstrip" id="hhstrip">'+HWARN+'Household closing on '+esc(dLong(S.hh.closing_at))+'</button>');$('#hhstrip').onclick=closingPop}
@@ -2148,10 +2159,41 @@ function curSym(c){try{return new Intl.NumberFormat(c[2],{style:'currency',curre
 function obCur(o){if(!o.cur)o.cur=curNow()[0];const c=CURS.find(x=>x[0]===o.cur)||CURS[0];
  if(obPartnerHas())return '<div class="fld"><span class="flab">Currency</span><div class="obcurro">'+esc(curSym(c))+' '+esc(c[1])+'<small>Set by your partner. You share one currency.</small></div></div>';
  return '<div class="fld"><label for="obc">Currency</label><select id="obc">'+CURS.map(x=>'<option value="'+x[0]+'"'+(x[0]===o.cur?' selected':'')+'>'+esc(curSym(x))+'  '+esc(x[1])+' ('+x[0]+')</option>').join('')+'</select>'+(isSolo()?'':'<small class="obhint">Shared with your partner.</small>')+'</div>'}
+let BIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e});
+function postDone(){S.post=null;S.postStep=false;const ob=S.postOb;S.postOb=false;render();if(ob)splashShow(()=>{if(typeof pushAuto==='function')pushAuto()});else setTimeout(()=>{if(typeof pushAuto==='function')pushAuto()},600)}
+function postView(m){const ob=S.postOb||S.postStep,isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const n=S.post==='home'?3:4;
+ const top='<div class="obtop"><img src="/logo-mark.png?v=7" alt="Budira" width="40" height="40">'+(ob?'<span class="obstep">Step '+n+' of 4</span>':'')+'</div>'+(ob?'<div class="obbar obbar4"><i class="on"></i><i class="on"></i><i class="on"></i><i'+(n===4?' class="on"':'')+'></i></div>':'');
+ const SH='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+ let h='';
+ if(S.post==='home'){
+  h='<h1>Add Budira to your Home Screen</h1><p class="obsub">Open Budira like an app, straight from your Home Screen. No app store needed.</p>'+
+  (()=>{const ua=navigator.userAgent,L=a=>'<ol class="pvsteps">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';let st;
+   if(isIOS){if(/CriOS/.test(ua))st=['Tap the Share button '+SH+' at the top right, next to the address bar.','Tap <b>Add to Home Screen</b>.','Tap <b>Add</b>.'];
+    else if(/FxiOS/.test(ua))st=['Tap the menu <b>☰</b> at the bottom.','Tap <b>Share</b>, then <b>Add to Home Screen</b>.','Tap <b>Add</b>.'];
+    else if(/EdgiOS/.test(ua))st=['Tap the menu <b>⋯</b> at the bottom.','Tap <b>Share</b>, then <b>Add to Home Screen</b>.','Tap <b>Add</b>.'];
+    else if(/GSA\//.test(ua)||/Instagram|FBAN|FBAV|Gmail/.test(ua))st=['Open <b>budira.app</b> in Safari or Chrome first.','Tap the Share button '+SH+'.','Tap <b>Add to Home Screen</b>, then <b>Add</b>.'];
+    else st=['Tap the Share button '+SH+' in the toolbar.','Scroll down and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>.'];
+    return L(st)+'<p class="obsub">Then open Budira from your Home Screen and sign in there.</p>'}
+   if(BIP)return '<button type="button" class="btn" id="pvinst">Install Budira</button>';
+   if(/SamsungBrowser/.test(ua))st=['Tap the menu <b>≡</b> at the bottom.','Tap <b>Add page to</b>, then <b>Home screen</b>.','Tap <b>Add</b>.'];
+   else if(/Firefox/.test(ua))st=['Tap the menu <b>⋮</b>.','Tap <b>Add app to Home screen</b> or <b>Install</b>.','Confirm.'];
+   else if(/Android/.test(ua))st=['Tap the menu <b>⋮</b> at the top right.','Tap <b>Add to Home screen</b> or <b>Install app</b>.','Confirm.'];
+   else st=['Open your browser’s menu.','Choose <b>Install Budira</b>, <b>Add to Home screen</b> or <b>Add to Dock</b>.','Confirm.'];
+   return L(st)})()+
+  '<div class="obfoot"><button type="button" class="btn pri" id="pvdone">I’ve added it</button><button type="button" class="btn pvlink" id="pvskip">Continue in the browser</button></div>';
+ }else{
+  h='<h1>Protect your budget</h1><p class="obsub">'+(LK.bio()?'Use Face ID or Touch ID to open Budira, with a PIN as backup.':'Set a 4-digit PIN to open Budira.')+' Only you can open your budget on this phone.</p>'+
+  '<div class="obfoot"><button type="button" class="btn pri" id="pvset">Set up</button><button type="button" class="btn pvlink" id="pvno">Skip</button><p class="obsub pvnote">You can turn it on anytime in Menu → Biometric lock.</p></div>';
+ }
+ m.innerHTML='<div class="ob">'+top+h+'</div>';document.documentElement.classList.add('obmode');
+ const $$=id=>document.getElementById(id);
+ if(S.post==='home'){const go=()=>{S.post=!LK.get()&&!LK.off()?'lock':null;if(S.post)render();else postDone()};$$('pvdone').onclick=go;$$('pvskip').onclick=go;const ib=$$('pvinst');if(ib)ib.onclick=async()=>{try{BIP.prompt();await BIP.userChoice}catch(e){}BIP=null;go()}}
+ else{$$('pvset').onclick=()=>lkOpen('setup',()=>setTimeout(postDone,300));$$('pvno').onclick=()=>{LK.off(true);S.lkSkip=true;postDone()}}}
 function obView(m){if(!S.ob)S.ob={step:obOn()?'plan':'wallet',kind:'salary',name:'',amt:'',pick:STARTER.map(c=>c[0]),own:[{n:'',a:'',ic:''}],err:''};const o=S.ob;
  const BK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
  const st=o.step==='wallet'||o.step==='created'?1:2;
- const top='<div class="obtop">'+(o.step==='own'?'<button type="button" class="obback" id="obbk" aria-label="Back">'+BK+'</button>':'<img src="/logo-mark.png?v=7" alt="Budira" width="40" height="40">')+'<span class="obstep">Step '+st+' of 2</span></div><div class="obbar"><i class="on"></i><i'+(st===2?' class="on"':'')+'></i></div>';
+ const top='<div class="obtop">'+(o.step==='own'?'<button type="button" class="obback" id="obbk" aria-label="Back">'+BK+'</button>':'<img src="/logo-mark.png?v=7" alt="Budira" width="40" height="40">')+'<span class="obstep">Step '+st+' of 4</span></div><div class="obbar obbar4"><i class="on"></i><i'+(st===2?' class="on"':'')+'></i><i></i><i></i></div>';
  const err='<p class="err" id="obe" role="alert">'+esc(o.err||'')+'</p>';let h='';
  if(o.step==='wallet'){
   h='<h1>Create your wallet</h1><p class="obsub">Your wallet holds the money you plan with each month.</p>'+
@@ -2185,7 +2227,7 @@ function obView(m){if(!S.ob)S.ob={step:obOn()?'plan':'wallet',kind:'salary',name
  if(o.step==='created')go.onclick=()=>{o.step='plan';render()};
  const finish=async items=>{const b=(S.meta.budgets||[])[0];if(!b)return;const d=Object.values(S.months).find(x=>x.budgetId===b.id);if(!d)return;
   go.disabled=true;go.textContent='Creating…';S.fail=null;const nd=clone(d);nd.items=items;saveMonth(nd);
-  if(await fail('Couldn’t create your budget. Check your connection and try again.'))return;S.view='budget';splashShow(()=>{if(S.lkPending&&!LK.get()&&!LK.off())lkSetupLater();else if(typeof pushAuto==='function')pushAuto()});obSet(null);S.ob=null;S.owner=S.uid;S.bid=b.id;S.month=nd.month;render()};
+  if(await fail('Couldn’t create your budget. Check your connection and try again.'))return;S.view='budget';S.lkPending=false;S.postOb=true;S.post=!standalone()?'home':(!LK.get()&&!LK.off()?'lock':null);if(!S.post){S.postOb=false;splashShow(()=>{if(typeof pushAuto==='function')pushAuto()})}obSet(null);S.ob=null;S.owner=S.uid;S.bid=b.id;S.month=nd.month;render()};
  if(o.step==='plan')go.onclick=()=>{if(!o.pick.length){o.err='Pick at least one category, or tap “Skip, I’ll make my own”.';render();return}finish(starterItems(o.pick))};
  if(o.step==='own')go.onclick=()=>{const rows=o.own.map(r=>({n:r.n.trim(),a:r.a.trim(),ic:r.ic})).filter(r=>r.n||r.a||r.ic);
   if(!rows.length||rows.some(r=>!r.n)){o.err=rows.length?'Give each category a name.':'Add at least one category.';render();return}const noic=rows.find(r=>!r.ic);if(noic){o.err='Pick an icon for '+noic.n+'.';render();return}
@@ -2408,7 +2450,7 @@ function goalsView(){let h='<div class="top"><div class="lh gvh"><div><h1>Goals<
  const any=goalsOf('family').length+goalsOf('personal').length;
  let gt=S.gTab||(goalsOf('personal').length||!goalsOf('family').length?'personal':'family');
  const FAM='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 15c2.8 0 5 1.6 5.6 4.5"/></svg>',PER='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6.5 7.5-6.5s6.7 2.5 7.5 6.5"/></svg>',TICK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
- if(isSolo())gt='personal';else h+='<div class="gpick" role="tablist">'+[['personal','Personal','Your goals',PER],['family','Family','Shared goals',FAM]].map(([k,l,sub,ic])=>'<button type="button" role="tab" aria-selected="'+(k===gt)+'" class="gpk '+k+(k===gt?' on':'')+'" data-gtab="'+k+'" aria-label="'+l+' goals"><span class="gpki">'+ic+'</span>'+(k===gt?'<span class="gpkc">'+TICK+'</span>':'')+'<span class="gpka"><b class="num">'+Math.max(0,100-pctUsed(k))+'% free</b></span><i class="gpkd" aria-hidden="true"></i></button>').join('')+'</div>';
+ if(isSolo())gt='personal';h+='<div class="gpick'+(isSolo()?' gsolo':'')+'" role="tablist">'+(isSolo()?[['personal','Personal','Your goals',PER]]:[['personal','Personal','Your goals',PER],['family','Family','Shared goals',FAM]]).map(([k,l,sub,ic])=>'<button type="button" role="tab" aria-selected="'+(k===gt)+'" class="gpk '+k+(k===gt?' on':'')+'" data-gtab="'+k+'" aria-label="'+l+' goals"><span class="gpki">'+ic+'</span>'+(k===gt?'<span class="gpkc">'+TICK+'</span>':'')+'<span class="gpka"><b class="num">'+Math.max(0,100-pctUsed(k))+'% free</b></span><i class="gpkd" aria-hidden="true"></i></button>').join('')+'</div>';
  const w=gt,l=gt==='family'?'Family goals':'Personal goals';const list=goalsOf(w).slice().sort((a,b)=>String(gEnd(a)||'9999').localeCompare(String(gEnd(b)||'9999')));const av=PLAN_AV(w);
  if(!list.length){h+='<div class="card empty gempty" style="display:grid;gap:12px;justify-items:center">No '+(isSolo()?'':w==='family'?'family ':'personal ')+'goals yet<button class="btn pri" data-gadd="'+w+'">+ New goal</button></div>';return h}
  const free=Math.max(0,100-pctUsed(w));
@@ -2422,9 +2464,9 @@ function goalsBlock(which,avail){const list=goalsOf(which).slice().sort((a,b)=>S
   h+='<button class="goal" data-gedit="'+which+'|'+esc(g.id)+'" aria-label="Edit goal '+esc(g.name)+'"><div class="lh"><b>'+esc(g.name)+'</b><span class="gp">'+pc+'%</span></div><div class="bar" role="img" aria-label="'+pc+'% of '+esc(g.name)+'"><i style="width:'+Math.min(100,pc)+'%"></i></div><div class="gm"><span>'+esc(eur(got))+' of '+esc(eur(g.amount))+(g.by?' · by '+esc(mLabel(g.by)):'')+'</span>'+need+'</div></button>'});
  return h+'</div>'}
 const MPICK=(lg,idp,val)=>{const y0=+today().slice(0,4),ys=[];for(let y=y0-1;y<=y0+10;y++)ys.push(y);if(val&&!ys.includes(+val.slice(0,4)))ys.unshift(+val.slice(0,4));return '<fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px"><legend style="font-size:13px;font-weight:600;padding:0;margin-bottom:6px">'+lg+'</legend><div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:8px"><div class="fld"><select id="'+idp+'m" aria-label="'+lg+' month"><option value="">Month</option>'+MN.map((n,i)=>{const v=String(i+1).padStart(2,'0');return '<option value="'+v+'"'+(val&&val.slice(5,7)===v?' selected':'')+'>'+n+'</option>'}).join('')+'</select></div><div class="fld"><select id="'+idp+'y" aria-label="'+lg+' year"><option value="">Year</option>'+ys.map(y=>'<option'+(val&&+val.slice(0,4)===y?' selected':'')+'>'+y+'</option>').join('')+'</select></div></div></fieldset>'};
-function goalDlg(which,id){const g=id?goalsOf(which).find(x=>x.id===id):null;let plan=which||(S.view==='goals'?(S.gTab||(goalsOf('personal').length||!goalsOf('family').length?'personal':'family')):S.svFront==='pers'?'personal':'family');
+function goalDlg(which,id){const g=id?goalsOf(which).find(x=>x.id===id):null;let plan=which||(S.view==='goals'?(S.gTab||(goalsOf('personal').length||!goalsOf('family').length?'personal':'family')):S.svFront==='pers'?'personal':'family');if(isSolo())plan='personal';
 dlg('<h2 id="dt">'+(g?'Edit goal':'New goal')+'</h2><form id="f" style="display:grid;gap:14px"><div class="fld"><label for="gn">Name</label><input id="gn" maxlength="40" placeholder="e.g. Emergency fund" value="'+esc(g?.name||'')+'" autocomplete="off"></div>'+
-'<div class="fld"><label>Savings</label>'+fxPills('gpl',[['family','Family savings'],['personal','Personal savings']],plan)+'</div>'+
+'<div class="fld"'+(isSolo()?' hidden':'')+'><label>Savings</label>'+fxPills('gpl',[['family','Family savings'],['personal','Personal savings']],plan)+'</div>'+
 '<div class="fld"><label for="v">Amount ('+csym()+')</label><input id="v" inputmode="decimal" value="'+(g?.amount??'')+'" placeholder="0.00"></div>'+
 MPICK('Start month','gs',g?.start?g.start.slice(0,7):today())+MPICK('Reach it by','ge',g?gEnd(g)||'':'')+'<div class="fld"><label for="gpc">Share of savings each month (%)</label><div class="gpcr"><input id="gpc" inputmode="decimal" value="'+(g?.pct??'')+'" placeholder="0">'+[10,25,50].map(p=>'<button type="button" class="chip sm" data-gq="'+p+'">'+p+'%</button>').join('')+'</div><small class="gfree" id="gfr"></small></div>'+
 '<div class="gcalc" id="gc"></div><div class="err" id="e"></div><div class="acts">'+(g?'<button type="button" class="btn" id="gdel" style="color:var(--red)" aria-label="Delete goal">'+TRASH+'</button>':'<button type="button" class="btn" data-x>Cancel</button>')+'<button class="btn pri">Save goal</button></div></form>',()=>{
@@ -2614,7 +2656,7 @@ if(startedFor===session.user.id)return;startedFor=session.user.id;S.fromLink=fal
 S.needAuth=false;S.uid=session.user.id;S.expWho=S.uid;S.repWho=S.uid;S.loaded=false;S.fatal=null;
 const CK='dpc_'+S.uid;try{localStorage.removeItem(CK)}catch(e){}
 render();
-const u=session.user;const nm=(u.user_metadata&&u.user_metadata.name)||u.email.split('@')[0];
+const u=session.user;S.uCreated=u.created_at;const nm=(u.user_metadata&&u.user_metadata.name)||u.email.split('@')[0];
 const pr=await sb.from('profiles').upsert({id:u.id,display_name:nm},{onConflict:'id',ignoreDuplicates:true});
 if(pr.error&&pr.error.code!=='42501'){startedFor=null;S.fatal='Couldn’t reach the server. Check your connection, then reopen the app. You are still signed in.';render();return}
 {let hs;try{hs=await hhInit(u)}catch(e){console.error(e);startedFor=null;S.fatal='Couldn’t reach the server. Check your connection, then reopen the app. You are still signed in.';render();return}
@@ -2816,7 +2858,7 @@ function lkOpen(mode,done){if($('#lockov'))$('#lockov').remove();const c=LK.get(
 function lkClose(ok){const d=$('#lockov');if(d){d.classList.add('lkout');setTimeout(()=>d.remove(),280)}document.documentElement.classList.remove('islocked');S.locked=false;const f=LS&&LS.done;LS=null;if(f)f(ok)}
 function lkBottom(){const m=LS.mode;return '<div class="lkbot">'+(m==='unlock'||m==='setup'?'<button type="button" class="lkso" data-so>Sign out</button>':'<button type="button" class="lkso" id="lkcan">Cancel</button>')+
  (m==='setup'&&!LS.pinStep?'<button type="button" class="lkso" id="lkskip">Not now</button>':(LS.view==='face'&&LK.get()&&LK.get().pin?'<button type="button" class="lkso" id="lkpin">Use PIN</button>':'<span></span>'))+'</div>'}
-function lkWire(){const c=$('#lkcan');if(c)c.onclick=()=>lkClose(false);const k=$('#lkskip');if(k)k.onclick=()=>{S.lkSkip=true;lkClose(false)};const p=$('#lkpin');if(p)p.onclick=()=>lkPad('Enter your PIN')}
+function lkWire(){const c=$('#lkcan');if(c)c.onclick=()=>lkClose(false);const k=$('#lkskip');if(k)k.onclick=()=>{S.lkSkip=true;LK.off(true);lkClose(false)};const p=$('#lkpin');if(p)p.onclick=()=>lkPad('Enter your PIN')}
 function lkFace(msg){LS.view='face';const setup=LS.mode==='setup';const d=$('#lockov');
  d.setAttribute('aria-label',setup?'Set up biometric lock':'Budira is locked');
  d.innerHTML='<div class="lktop">'+LOCKI+'</div><button type="button" class="lkface" id="lkgo">'+FACEG+'<b>'+(setup?'Set up biometric lock':'Biometric lock')+'</b><span>'+(setup?(LK.bio()?'Use Face ID or Touch ID, with a PIN as backup. Tap to set up.':'Set a PIN to keep your budget private. Tap to set up.'):'Looking for Face ID or Touch ID…')+'</span></button><p class="lkerr" id="lkerr" role="alert">'+(msg||'')+'</p>'+lkBottom();
@@ -2848,7 +2890,7 @@ async function lkKey(k){if(!LS||LS.busy)return;if(k==='bio'){lkFace();lkBio();re
  const left=5-c.fails;const dots=$('#lkdots');lkPad(LS.title,'Wrong PIN. '+left+' '+(left>1?'tries':'try')+' left.');const n=$('#lkdots');if(n){n.classList.add('shake')}
  }catch(e){LS.busy=false;lkPad(LS.title,'Something went wrong. Try again.')}}
 setTimeout(()=>{if(document.getElementById('splash'))splashShow()},0);
-function lkSetupLater(){if(!S.meta||(typeof obOn==='function'&&obOn())){S.lkPending=true;return}S.lkPending=false;lkOpen('setup',()=>setTimeout(()=>{if(typeof pushAuto==='function')pushAuto()},600))}
+function lkSetupLater(){if(!S.meta||(typeof obOn==='function'&&obOn())){S.lkPending=true;return}S.lkPending=false;if(LK.get()||LK.off())return;if(!S.post){S.postStep=standalone()&&Date.now()-new Date(S.uCreated||0).getTime()<864e5;S.post='lock';render()}}
 function lkCheck(){const m=document.querySelector('[data-lock]');if(m)m.hidden=!S.uid;if(!S.uid){if($('#lockov'))$('#lockov').remove();document.documentElement.classList.remove('islocked');S.lkBoot=false;return}
  if(!S.lkBoot&&S.loaded!==false){S.lkBoot=true;const c=LK.get();
   if(S.lkFresh){S.lkFresh=false;if(c){c.fails=0;LK.set(c)}if(!c&&!LK.off())lkSetupLater();return}
@@ -2867,7 +2909,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798836657';
+const BUILD='1798839015';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
