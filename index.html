@@ -1685,6 +1685,9 @@ html[data-theme=dark] .ci[style],html[data-theme=dark] .rcic[style],html[data-th
 .nmrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .nmn{display:grid;gap:2px;min-width:0}.nmn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nmn small{color:var(--mut);font-size:13px}
 .nmrow select{max-width:170px;min-height:40px;font-size:14px}
+
+.ov.sheet>.dl.nmdl{min-height:50vh}
+.nmrange{padding:12px 14px;border-radius:10px;background:var(--gbg);border:1px solid var(--line);font-size:14px;line-height:1.45}
 </style>
 <div id="dlg"></div>
 
@@ -1847,7 +1850,7 @@ const SQPEN='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke=
 const ai=S.bnew?all.length:Math.max(0,all.findIndex(b=>b.o===own()&&b.id===S.bid));
 ;const hr=new Date().getHours(),gr=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+((S.names[S.uid]||'').trim()?', '+String(S.names[S.uid]).trim().split(' ')[0]:'');const curB=S.bnew?null:all[ai];
 const mLong=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
-let h='<div class="bwrap"><div class="bgrt"><div class="bgm">'+(S.bnew||!curB?'<span class="bgmn">New budget</span>':!S.month?'<span class="bgmn">No months yet</span>':'<button class="bca" data-mn="b" data-dir="-1" aria-label="Previous month"'+(mi<=0?' disabled':'')+'>'+CL+'</button><button class="bgmn'+(S.month!==curKey(own())?' offm':'')+'" data-mp="b" aria-label="Choose month, '+esc(bLabel(S.month,own()))+(S.month!==curKey(own())?', not the current month':'')+'">'+esc(bLabel(S.month,own()))+'</button>'+(()=>{const canAdd=curB&&!S.bnew&&curB.o===S.uid&&mi>=0&&mi===ms.length-1;return '<button class="bca" data-mn="b" data-dir="1"'+(canAdd?' data-addm="1" aria-label="Add '+esc(bLabel(nextM(S.month),own()))+'"':' aria-label="Next month"'+(mi<0||mi>=ms.length-1?' disabled':''))+'>'+CR+'</button>'})())+'</div></div>';
+let h='<div class="bwrap"><div class="bgrt"><div class="bgm">'+(S.bnew||!curB?'<span class="bgmn">New budget</span>':!S.month?'<span class="bgmn">No months yet</span>':'<button class="bca" data-mn="b" data-dir="-1" aria-label="Previous month"'+(mi<=0?' disabled':'')+'>'+CL+'</button><button class="bgmn'+(S.month===curKey(own())?' offm':'')+'" data-mp="b" aria-label="Choose month, '+esc(bLabel(S.month,own()))+(S.month===curKey(own())?', current month':'')+'">'+esc(bLabel(S.month,own()))+'</button>'+(()=>{const canAdd=curB&&!S.bnew&&curB.o===S.uid&&mi>=0&&mi===ms.length-1;return '<button class="bca" data-mn="b" data-dir="1"'+(canAdd?' data-addm="1" aria-label="Add '+esc(bLabel(nextM(S.month),own()))+'"':' aria-label="Next month"'+(mi<0||mi>=ms.length-1?' disabled':''))+'>'+CR+'</button>'})())+'</div></div>';
 h+='<div class="bcar" id="bcar" data-ai="'+ai+'">'+all.map(card).join('')+'</div>';
 h+=all.length<2?'</div>':'<div class="bdots" aria-hidden="true">'+all.map((_,k)=>'<i class="'+(k===ai?'on':'')+'"></i>').join('')+'</div></div>';
 if(S.bnew)return h+'<div class="card empty bnewe"><p>You can create a new budget for anything you want to plan separately, like a trip, a project or the house.</p><button class="btn pri" id="nb2">+ Create new budget</button></div>';
@@ -2563,18 +2566,19 @@ function nmTarget(){const ck=curKey(S.uid);const nx=nextM(ck);return dayDiff(tod
 function nmNeed(){if(!S.loaded||S.ob||S.bnew||!S.meta)return null;const t=nmTarget();
  for(const b of (S.meta.budgets||[])){const ms=Object.values(S.months).filter(d=>d.budgetId===b.id).map(d=>d.month).sort();if(!ms.length||ms.includes(t))continue;const src=ms.filter(x=>x<t).pop();if(!src)continue;
   try{if(sessionStorage.getItem('nmLater|'+b.id+'|'+t))continue}catch(_){}return {b,t,src}}return null}
-function nmCheck(){if(document.querySelector('#dlg .ov')||document.getElementById('lockov')||S.view!=='budget')return;const n=nmNeed();if(n)nmStep({...n,step:1,amt:'',copy:'all',ch:{}})}
+function nmCheck(){if(location.hash==='#reminders'&&S.loaded&&!S.ob){history.replaceState(null,'',location.pathname);remDlg();return}if(document.querySelector('#dlg .ov')||document.getElementById('lockov')||S.view!=='budget')return;const n=nmNeed();if(n)nmStep({...n,step:1,amt:'',copy:'all',ch:{}})}
 function nmLeft(doc){const out=[];(doc.items||[]).forEach(it=>{const subs=it.subs||[];
  if(subs.length)subs.forEach(x=>{if(!(x.paid||it.paid)&&(+x.amount||0)>0)out.push({id:x.id,name:x.name,parent:it.name,amt:+x.amount,kind:isSav(x)?x.kind:isSav(it)?it.kind:null})});
  else if(!it.paid&&!isCat(it)&&(+it.amount||0)>0)out.push({id:it.id,name:it.name,parent:'',amt:+it.amount,kind:isSav(it)?it.kind:null})});return out}
-function nmOpts(N){const lbl=bLabel(N.t,S.uid).split(' ')[0];return [['next','Move to '+lbl]].concat(isSolo()?[['save-personal','Save it']]:[['save-personal','Save it (personal)'],['save-joint','Save it (joint)']]).concat([['left','Leave as money left']])}
-function nmDef(l){return l.kind?(l.kind==='joint'&&!isSolo()?'save-joint':'save-personal'):'next'}
+function nmOpts(N){const lbl=bLabel(N.t,S.uid).split(' ')[0];return [['keep','Keep in '+bLabel(N.src,S.uid).split(' ')[0]+' for now'],['next','Move to '+lbl]].concat(isSolo()?[['save-personal','Save it']]:[['save-personal','Save it (personal)'],['save-joint','Save it (joint)']]).concat([['left','Leave as money left']])}
+function nmDef(l){return 'keep'}
+const nmRange=t=>{const p=PD();const a=payDateP(t,p),b=payDateP(nextM(t),p);const e=new Date(b+'T12:00:00');e.setDate(e.getDate()-1);const f=x=>x.getDate()+' '+MN[x.getMonth()];return f(new Date(a+'T12:00:00'))+' to '+f(e)};
 function nmStep(N){const srcDoc=S.months[mkey(N.b.id,N.src)];if(!srcDoc)return;const left=nmLeft(srcDoc);const total=left.length?3:2;const lbl=bLabel(N.t,S.uid),srcL=bLabel(N.src,S.uid);
  const head='<h2 id="dt">Start '+esc(lbl)+'</h2><p class="sub" style="margin:-6px 0 0">'+esc(N.b.name)+' · step '+N.step+' of '+total+'</p>';
  const later='<button type="button" class="btn" id="nml">'+(N.step===1?'Later':'Back')+'</button>';
- const wire=()=>{$('#nml').onclick=()=>{if(N.step===1){try{sessionStorage.setItem('nmLater|'+N.b.id+'|'+N.t,'1')}catch(_){}close()}else{N.step--;nmStep(N)}}};
+ const wire=()=>{const dl=$('#dlg .dl');if(dl)dl.classList.add('nmdl');$('#nml').onclick=()=>{if(N.step===1){if(!N.manual)try{sessionStorage.setItem('nmLater|'+N.b.id+'|'+N.t,'1')}catch(_){}close()}else{N.step--;nmStep(N)}}};
  if(N.step===1){const sl=salLbl(N.b.kind,N.t,S.uid);
-  dlg(head+'<form id="f" style="display:grid;gap:14px"><p>Your '+esc(lbl)+' budget isn’t set up yet. It only takes a minute.</p><div class="fld"><label for="nma">'+esc(sl)+' ('+csym()+')</label><input id="nma" inputmode="decimal" placeholder="0.00" value="'+esc(N.amt)+'"><small class="obhint">Not paid yet? Leave it blank and add it later.</small></div><div class="err" id="e"></div><div class="acts">'+later+'<button class="btn pri">Next</button></div></form>',()=>{wire();
+  dlg(head+'<form id="f" style="display:grid;gap:14px"><p>'+(N.manual?'Set up your '+esc(lbl)+' budget. It only takes a minute.':'Your '+esc(lbl)+' budget isn’t set up yet. It only takes a minute.')+'</p><div class="nmrange">Your '+esc(lbl.split(' ')[0])+' budget runs <b>'+esc(nmRange(N.t))+'</b>'+(PD().mode==='day'?', from payday to the day before your next payday.':'.')+'</div><div class="fld"><label for="nma">'+esc(sl)+' ('+csym()+')</label><input id="nma" inputmode="decimal" placeholder="0.00" value="'+esc(N.amt)+'"><small class="obhint">Not paid yet? Leave it blank and add it later.</small></div><div class="err" id="e"></div><div class="acts">'+later+'<button class="btn pri">Next</button></div></form>',()=>{wire();
   $('#f').onsubmit=e=>{e.preventDefault();const v=$('#nma').value.trim(),n=num(v);if(v!==''&&(n==null||isNaN(n)||n<0)){$('#e').textContent='Enter a valid amount, or leave it blank.';return}N.amt=v;N.step=2;nmStep(N)}});return}
  if(N.step===2){const opt=(v,t,sm)=>'<button type="button" class="obopt'+(N.copy===v?' on':'')+'" data-nmc="'+v+'" role="radio" aria-checked="'+(N.copy===v)+'"><b>'+t+'</b><small>'+sm+'</small></button>';
   dlg(head+'<form id="f" style="display:grid;gap:14px"><p>What should the '+esc(lbl)+' budget start with?</p><div class="nmcopy" role="radiogroup">'+opt('all','Copy my '+esc(srcL)+' budget','All items and amounts. Ticks start fresh.')+opt('rec','Copy recurring items only','Only items set to repeat each month.')+opt('none','Start empty','Add items yourself.')+'</div><div class="acts">'+later+'<button class="btn pri">'+(total===2?'Create '+esc(lbl.split(' ')[0]):'Next')+'</button></div></form>',()=>{wire();
@@ -2596,10 +2600,10 @@ function nmDo(N,left){const key=mkey(N.b.id,N.src);const orig=S.months[key];if(!
   items=items.filter(x=>!recEnded(x,N.t));items.forEach(x=>{if(x.subs)x.subs=x.subs.filter(y=>!recEnded(y,N.t))});items.forEach(strip)}
  const o=clone(orig);const find=id=>{for(const it of o.items||[]){if(it.id===id)return it;for(const x of it.subs||[])if(x.id===id)return x}return null};
  const adds=[],moved=[];const mon=bLabel(N.src,S.uid).split(' ')[0];
- left.forEach(l=>{const c=N.ch[l.id]||nmDef(l);const x=find(l.id);if(!x)return;
+ left.forEach(l=>{const c=N.ch[l.id]||nmDef(l);const x=find(l.id);if(!x||c==='keep')return;
   if(c.startsWith('save-')){const k=c.slice(5);if(l.kind){x.paid=true;x.actual=l.amt;x.paidAt=now;if(!isSolo())x.kind=k}else{x.paid=true;x.actual=0;x.paidAt=now;adds.push({id:uid_(),name:'Saved from '+l.name,amount:l.amt,kind:k,paid:true,actual:l.amt,paidAt:now})}}
   else{x.paid=true;x.actual=0;x.paidAt=now;if(c==='next')moved.push({id:uid_(),name:l.name+' (from '+mon+')',amount:l.amt,paid:false,actual:null,...(l.kind?{kind:l.kind}:{})})}});
- o.items=[...(o.items||[]),...adds];if(left.length)saveMonth(o);
+ o.items=[...(o.items||[]),...adds];if(left.some(l=>(N.ch[l.id]||'keep')!=='keep'))saveMonth(o);
  const n=num(N.amt);saveMonth({budgetId:N.b.id,month:N.t,salary:N.amt===''?null:n,items:[...items,...moved]});
  S.owner=S.uid;S.bid=N.b.id;S.month=N.t;S.bnew=false;close();render();setTimeout(nmCheck,700)}
 function notifList(){const out=[];const lsg=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}};
@@ -2669,7 +2673,7 @@ dlg('<h2 id="dt">Rename wallet</h2><form id="f" style="display:grid;gap:14px"><d
 $('#f').onsubmit=e=>{e.preventDefault();const name=$('#n').value.trim();if(!name){$('#e').textContent='Give the budget a name.';return}
 const m=clone(meta);m.budgets.find(x=>x.id===S.bid).name=name;saveMeta(m);render();close()}})}
 
-function newMonth(){const ms=monthsOf(S.bid);const last=ms[ms.length-1];const m=last?nextM(last):curKey(S.uid);
+function newMonth(){const ms=monthsOf(S.bid);const last=ms[ms.length-1];const b0=(S.meta.budgets||[]).find(x=>x.id===S.bid);if(last&&b0&&own()===S.uid){nmStep({b:b0,t:nextM(last),src:last,step:1,amt:'',copy:'all',ch:{},manual:true});return}const m=last?nextM(last):curKey(S.uid);
 dlg('<h2 id="dt">Add '+esc(bLabel(m,S.uid))+'</h2><form id="f" style="display:grid;gap:14px"><p>'+(last?'All items from '+esc(bLabel(last,S.uid))+', paid and unpaid, will be copied with their amounts and sub-items. Ticks start unpaid and the salary is left blank.':'This starts an empty month.')+'</p><div class="acts"><button type="button" class="btn" data-x>Cancel</button><button class="btn pri">Add month</button></div></form>',()=>{
 $('#f').onsubmit=e=>{e.preventDefault();let items=[];if(last){items=clone(S.months[mkey(S.bid,last)].items||[]);const strip=x=>{x.id=uid_();x.paid=false;x.actual=null;delete x.paidAt;(x.subs||[]).forEach(strip)};items=items.filter(x=>!recEnded(x,m));items.forEach(x=>{if(x.subs)x.subs=x.subs.filter(y=>!recEnded(y,m))});items.forEach(strip)}
 S.month=m;saveMonth({budgetId:S.bid,month:m,salary:null,items});close()}})}
@@ -3189,7 +3193,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798844685';
+const BUILD='1798844687';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}

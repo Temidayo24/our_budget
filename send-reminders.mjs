@@ -1,6 +1,7 @@
 // Budira weekly reminders. Runs on GitHub Actions; also keeps Supabase active.
 import { createClient } from '@supabase/supabase-js';
 import webpush from 'web-push';
+import crypto from 'crypto';
 
 const { SUPABASE_URL, SUPABASE_SECRET_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY } = process.env;
 const APP_URL = process.env.APP_URL || 'https://www.budira.app';
@@ -173,13 +174,22 @@ if (MODE === 'payday') {
       if ((m.budgets || []).every(b => all.some(x => x.user_id === u.id && x.doc_id === 'm_' + b.id + '_' + target))) continue;
       const tag = target + ':' + when; if ((mailed[u.id] || []).includes(tag)) continue;
       const shift = dayMode && (+p.day || 25) >= 15, mon = spendName(target, shift), who = nm(u.id) || 'there';
+      const lead = when === 'pre' ? (dayMode ? 'Payday is in 2 days' : 'A new month starts in 2 days') : (dayMode ? 'It’s payday' : 'A new month has started');
       const subject = when === 'pre' ? `Get ready for ${mon}: set up your budget` : (dayMode ? `It’s payday. Set up your ${mon} budget` : `A new month: set up your ${mon} budget`);
-      const lead = when === 'pre' ? (dayMode ? `Payday is in 2 days.` : `A new month starts in 2 days.`) : (dayMode ? `It’s payday.` : `A new month has started.`);
-      const text = `Hi ${who},\n\n${lead} Your ${mon} budget isn’t set up yet. Open Budira to add your ${dayMode ? 'salary' : 'income'}, copy your budget and decide what to do with anything not ticked off.\n\nOpen Budira: ${APP_URL}/home\n\nYou can turn these emails off in Budira: Menu > Reminders.`;
-      const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#141216"><p style="font-size:20px;font-weight:700;margin:0 0 16px">Budira</p><p>Hi ${who},</p><p>${lead} Your <b>${mon}</b> budget isn’t set up yet. Open Budira to add your ${dayMode ? 'salary' : 'income'}, copy your budget and decide what to do with anything not ticked off.</p><p style="margin:24px 0"><a href="${APP_URL}/home" style="background:#D92693;color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:700;display:inline-block">Set up ${mon}</a></p><p style="font-size:13px;color:#6B6675">You can turn these emails off in Budira: Menu &gt; Reminders.</p></div>`;
+      const unsub = APP_URL + '/api/unsubscribe?u=' + u.id + '&s=' + crypto.createHmac('sha256', SUPABASE_SECRET_KEY).update('unsub.' + u.id).digest('hex').slice(0, 32);
+      const manage = APP_URL + '/home#reminders';
+      const ticks = ['Add your income or salary', 'Copy over last month’s budget', 'Decide what to do with any unticked items'];
+      const text = `Hi ${who},\n\n${lead}, and your ${mon} budget isn’t set up yet. Open Budira to get ready for the month ahead:\n\n${ticks.map(t => '✓ ' + t).join('\n')}\n\nSet up ${mon}: ${APP_URL}/home\n\nYou can turn these emails off in Budira: Menu > Reminders.\nManage notifications: ${manage}\nUnsubscribe: ${unsub}\nhello@budira.app · © Budira`;
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#ffffff"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff"><tr><td align="center"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;font-family:Arial,Helvetica,sans-serif;color:#141216"><tr><td style="padding:28px 24px 8px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle"><img src="${APP_URL}/logo-mark.png?v=7" width="44" height="44" alt="" style="display:block;border:0"></td><td style="vertical-align:middle;padding-left:12px;font-size:30px;font-weight:700;letter-spacing:-0.5px;color:#141216">Budira</td></tr></table></td></tr>`
+        + `<tr><td style="padding:20px 24px 0;font-size:16px;line-height:1.5">Hi ${who},</td></tr>`
+        + `<tr><td style="padding:14px 24px 0;font-size:16px;line-height:1.5">${lead}, and your <b>${mon}</b> budget isn’t set up yet. Open Budira to get ready for the month ahead:</td></tr>`
+        + `<tr><td style="padding:12px 24px 0"><table role="presentation" cellpadding="0" cellspacing="0">${ticks.map(t => `<tr><td style="padding:6px 10px 6px 0;color:#D92693;font-size:18px;font-weight:700;vertical-align:top">&#10003;</td><td style="padding:6px 0;font-size:16px;line-height:1.4">${t}</td></tr>`).join('')}</table></td></tr>`
+        + `<tr><td style="padding:24px 24px 0"><a href="${APP_URL}/home" style="background:#D92693;color:#ffffff;text-decoration:none;padding:13px 26px;border-radius:10px;font-weight:700;font-size:16px;display:inline-block">Set up ${mon}</a></td></tr>`
+        + `<tr><td style="padding:28px 24px 0;font-size:13px;line-height:1.5;color:#6B6675">You can turn these emails off in Budira: Menu &gt; Reminders.</td></tr>`
+        + `<tr><td style="padding:10px 24px 28px;font-size:12px;line-height:1.6;color:#6B6675"><a href="${manage}" style="color:#6B6675">Manage notifications</a> &bull; <a href="${unsub}" style="color:#6B6675">Unsubscribe</a> &bull; <a href="mailto:hello@budira.app" style="color:#6B6675">hello@budira.app</a> &bull; &copy; Budira</td></tr></table></td></tr></table></body></html>`;
       console.log(`new-month email (${when}) to user ${u.id.slice(0, 8)}: ${subject}`); e++;
       if (DRY) continue;
-      const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: FROM, to: [u.email], subject, html, text }) });
+      const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: FROM, to: [u.email], subject, html, text, headers: { 'List-Unsubscribe': '<' + unsub + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } }) });
       if (!r.ok) { console.error('email failed', r.status, (await r.text()).slice(0, 200)); continue; }
       await sb.from('user_docs').upsert({ user_id: u.id, doc_id: 'mail_nm', data: { sent: [...(mailed[u.id] || []), tag].slice(-12) }, updated_at: new Date().toISOString() });
     }
