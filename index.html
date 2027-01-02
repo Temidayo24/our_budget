@@ -1669,6 +1669,8 @@ html[data-sk2=b2]:not([data-skin])[data-theme=dark] .obcard{background:#1C1A20!i
 html[data-sk2=b2]:not([data-skin]) .obcl,html[data-sk2=b2]:not([data-skin]) .obcs>span{color:rgba(255,255,255,.72);opacity:1}
 html[data-sk2=b2]:not([data-skin]) .obcs b{color:#fff}
 html[data-sk2=b2]:not([data-skin]) .obcs{border-top-color:rgba(255,255,255,.18)}
+
+.ovout.swiped.sheet>.dl{animation:none!important}
 </style>
 <div id="dlg"></div>
 
@@ -2239,7 +2241,20 @@ const ov=$('#ov');ov.onclick=e=>{if(e.target===ov)close()};ov.onkeydown=e=>{if(e
 document.querySelectorAll('#dlg [data-x]').forEach(b=>b.onclick=close);onOpen&&onOpen();const dl=$('#dlg .dl');
  if(mode==='full'&&dl&&!dl.querySelector('.nbtop')){const bar=document.createElement('div');bar.className='fbar';bar.innerHTML='<button type="button" class="nbback" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>';dl.prepend(bar);bar.firstChild.onclick=close;
   const del=dl.querySelector('.acts #idel,.acts #gdel');if(del){del.className='fdel';del.removeAttribute('style');bar.appendChild(del)}}
+ if(mode==='sheet'&&dl)sheetSwipe($('#ov'),dl);
  dl&&dl.focus({preventScroll:true})}
+function sheetSwipe(ov,dl){let y0=0,t0=0,dy=0,can=false,on=false;
+ const scroller=t=>{for(let e=t;e&&e!==ov;e=e.parentElement){const c=getComputedStyle(e);if(/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+1)return e;if(e===dl)break}return null};
+ dl.addEventListener('touchstart',e=>{if(e.touches.length!==1){can=false;return}const t=e.target;if(t.closest('input[type=range],textarea,select,[data-noswipe]')){can=false;return}
+  const sc=scroller(t),top=dl.getBoundingClientRect().top,inHead=e.touches[0].clientY-top<72||!!t.closest('.dgrab');
+  can=inHead||!sc||sc.scrollTop<=0;on=false;dy=0;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+ dl.addEventListener('touchmove',e=>{if(!can)return;const d=e.touches[0].clientY-y0;
+  if(!on){if(d<-4){can=false;return}if(d<8)return;on=true;t0=Date.now();dl.style.transition='none';dl.style.animation='none'}
+  dy=Math.max(0,d-8);e.preventDefault();dl.style.transform='translateY('+dy+'px)'},{passive:false});
+ const end=()=>{if(!on){can=false;return}on=false;can=false;const v=dy/Math.max(1,Date.now()-t0);
+  if(dy>dl.offsetHeight*0.3||(v>0.6&&dy>40)){ov.classList.add('swiped');dl.style.transition='transform .22s ease-in';dl.style.transform='translateY(110%)';close()}
+  else{dl.style.transition='transform .22s cubic-bezier(.22,1,.36,1)';dl.style.transform='';setTimeout(()=>{dl.style.transition=''},240)}};
+ dl.addEventListener('touchend',end);dl.addEventListener('touchcancel',end)}
 function close(){const g=$('#dlg .ov');if(g){g.removeAttribute('id');g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));g.classList.add('ovout');document.body.appendChild(g);setTimeout(()=>g.remove(),320)}$('#dlg').innerHTML='';if(lastFocus&&lastFocus.focus&&!lastFocus.matches('input,textarea,select'))lastFocus.focus({preventScroll:true})}
 
 function salary(){const d=curDoc();
@@ -3077,7 +3092,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798844682';
+const BUILD='1798844683';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
