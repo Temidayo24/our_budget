@@ -2632,7 +2632,7 @@ function nmStep(N){const srcDoc=S.months[mkey(N.b.id,N.src)];if(!srcDoc)return;c
   dlg(head+'<form id="f" class="nmf"><p class="nmq">Set your starting '+(N.b.kind==='income'?'income':'salary')+'.</p><div class="nmrange"><span>Budget period</span><b>'+esc(nmRange(N.t))+'</b><small>'+(dm?'Payday to the day before your next payday.':'Follows the calendar month.')+'</small></div><div class="fld"><label for="nma">'+esc(sl)+' ('+csym()+')</label><input id="nma" inputmode="decimal" placeholder="0.00" value="'+esc(N.amt)+'"><small class="obhint">Haven’t been paid? You can add it later.</small></div><div class="err" id="e"></div><div class="acts">'+later+'<button class="btn pri">Next</button></div></form>',()=>{wire();
   $('#f').onsubmit=e=>{e.preventDefault();const v=$('#nma').value.trim(),n=num(v);if(v!==''&&(n==null||isNaN(n)||n<0)){$('#e').textContent='Enter a valid amount, or leave it blank.';return}N.amt=v;N.step=2;nmStep(N)}});return}
  if(N.step===2){const opt=(v,t,sm)=>'<button type="button" class="obopt'+(N.copy===v?' on':'')+'" data-nmc="'+v+'" role="radio" aria-checked="'+(N.copy===v)+'"><b>'+t+'</b><small>'+sm+'</small></button>';
-  dlg(head+'<form id="f" class="nmf"><p class="nmq">How would you like to start?</p><div class="nmcopy" role="radiogroup" aria-label="How would you like to start?">'+opt('all','Copy '+esc(sM)+' budget','All items and amounts. Payment ticks reset.')+opt('rec','Copy recurring items','Only items set to repeat monthly.')+opt('none','Start from scratch','Start with an empty budget.')+'</div><div class="acts">'+later+'<button class="btn pri">'+(total===2?'Create '+esc(tM):'Next')+'</button></div></form>',()=>{wire();
+  dlg(head+'<form id="f" class="nmf"><p class="nmq">How would you like to start?</p><div class="nmcopy" role="radiogroup" aria-label="How would you like to start?">'+opt('all','Copy '+esc(sM)+' budget','All items. Only recurring items keep their amounts.')+opt('rec','Copy recurring items','Only items set to repeat monthly.')+opt('none','Start from scratch','Start with an empty budget.')+'</div><div class="acts">'+later+'<button class="btn pri">'+(total===2?'Create '+esc(tM):'Next')+'</button></div></form>',()=>{wire();
   document.querySelectorAll('[data-nmc]').forEach(x=>x.onclick=()=>{N.copy=x.dataset.nmc;nmStep(N)});
   $('#f').onsubmit=e=>{e.preventDefault();if(total===2)nmDo(N,left);else{N.step=3;nmStep(N)}}});return}
  const opts=nmOpts(N);const sel=(id,v,nm)=>'<select data-nmi="'+esc(id)+'" aria-label="What happens to '+esc(nm)+'">'+opts.map(([k,t])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
@@ -2648,7 +2648,8 @@ function nmStep(N){const srcDoc=S.months[mkey(N.b.id,N.src)];if(!srcDoc)return;c
 function nmDo(N,left){const key=mkey(N.b.id,N.src);const orig=S.months[key];if(!orig)return;const now=new Date().toISOString();
  let items=[];if(N.copy!=='none'){items=clone(orig.items||[]);const strip=x=>{x.id=uid_();x.paid=false;x.actual=null;delete x.paidAt;delete x.imp;(x.subs||[]).forEach(strip)};
   if(N.copy==='rec'){items=items.filter(x=>x.recurring||(x.subs||[]).some(y=>y.recurring));items.forEach(x=>{if(x.subs&&!x.recurring)x.subs=x.subs.filter(y=>y.recurring)})}
-  items=items.filter(x=>!recEnded(x,N.t));items.forEach(x=>{if(x.subs)x.subs=x.subs.filter(y=>!recEnded(y,N.t))});items.forEach(strip)}
+  items=items.filter(x=>!recEnded(x,N.t));items.forEach(x=>{if(x.subs)x.subs=x.subs.filter(y=>!recEnded(y,N.t))});items.forEach(strip);
+  if(N.copy==='all')items.forEach(x=>{const subs=x.subs||[];if(subs.length||isCat(x)){subs.forEach(y=>{if(!y.recurring&&!x.recurring)y.amount=0})}else if(!x.recurring)x.amount=0})}
  const o=clone(orig);const find=id=>{for(const it of o.items||[]){if(it.id===id)return it;for(const x of it.subs||[])if(x.id===id)return x}return null};
  const adds=[],moved=[];const mon=bLabel(N.src,S.uid).split(' ')[0];
  left.forEach(l=>{const c=N.ch[l.id]||nmDef(l);const x=find(l.id);if(!x||c==='keep')return;
@@ -3260,7 +3261,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='fix166';
+const BUILD='fix167';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
