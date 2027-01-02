@@ -128,7 +128,7 @@ if (MODE === 'payday') {
   const curOf = uid => { const fs = fs0.data || []; if (hu0.error) return (fs.find(f => f.id === 1) || {}).currency || 'EUR'; const h = ((hu0.data || []).find(x => x.user_id === uid) || {}).household_id; return (fs.find(f => f.household_id === h) || {}).currency || 'EUR'; };
   let n = 0;
   for (const uid of [...new Set(subs0.map(s => s.user_id))]) {
-    CUR = curOf(uid);
+    CUR = ((META[uid] || {}).currency) || curOf(uid);
     const rem = (META[uid] || {}).reminders || {};
     const today = rem.due === false ? [] : dueItems(all, uid, Y, M, D), soon = rem.due === false ? [] : dueItems(all, uid, TY, TM, TD);
     const msgs = [];
@@ -222,7 +222,7 @@ const famPlannedOf = uid => { const m = mates(uid); return Math.round(contribs.f
 const users = [...new Set(subs.map(s => s.user_id))].filter(wants).filter(uid => !hus || mates(uid).length === 2);
 const sent = { ok: 0, gone: 0, failed: 0 };
 for (const [i, uid] of users.entries()) {
-  CUR = famOf(uid).currency || 'EUR';
+  CUR = ((META[uid] || {}).currency) || famOf(uid).currency || 'EUR';
   const mine = docs.filter(d => d.user_id === uid);
   const pf = periodFor((META[uid] || {}).payday);
   const cur = mine.filter(d => d.doc_id.endsWith('_' + pf.ck)).map(d => d.data);
