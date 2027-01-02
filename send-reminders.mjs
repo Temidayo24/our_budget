@@ -21,7 +21,20 @@ const daysLeft = new Date(Date.UTC(Y, M, 0)).getUTCDate() - D;
 const week = Math.floor(Date.UTC(Y, M - 1, D) / 604800000);
 // payday: each person sets their own day in Profile (default the 25th, moved to the Friday before if it falls on a weekend)
 const dimOf = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
-const paydayFor = (y, m, p) => { const day = Math.min(+(p && p.day) || 25, dimOf(y, m)); const wk = !p || p.wk !== false; if (!wk) return day; const dow = new Date(Date.UTC(y, m - 1, day)).getUTCDay(); return dow === 6 ? day - 1 : dow === 0 ? day - 2 : day; };
+const paydayFor = (y, m, p) => { if (p && p.mode && p.mode !== 'day') return 1; const day = Math.min(+(p && p.day) || 25, dimOf(y, m)); const wk = !p || p.wk !== false; if (!wk) return day; const dow = new Date(Date.UTC(y, m - 1, day)).getUTCDay(); return dow === 6 ? day - 1 : dow === 0 ? day - 2 : day; };
+// each person's budget month follows their payday: before payday you are still in last month's salary
+const prevKey = k => { let y = +k.slice(0, 4), m = +k.slice(5) - 1; if (!m) { m = 12; y--; } return key(y, m); };
+const nextKey = k => { let y = +k.slice(0, 4), m = +k.slice(5) + 1; if (m > 12) { m = 1; y++; } return key(y, m); };
+const periodFor = p => {
+  p = p || {}; const mode = p.mode || 'day';
+  if (mode !== 'day') return { ck: thisM, nk: nextM, shift: false, days: daysLeft };
+  const pd = paydayFor(Y, M, p); const ck = D < pd ? prevKey(thisM) : thisM, nk = nextKey(ck);
+  const ny = +nk.slice(0, 4), nm = +nk.slice(5); const nextPay = Date.UTC(ny, nm - 1, paydayFor(ny, nm, p));
+  const days = Math.max(0, Math.round((nextPay - Date.UTC(Y, M - 1, D)) / 86400000) - 1);
+  return { ck, nk, shift: (+p.day || 25) >= 15, days };
+};
+const spendName = (k, shift) => MN[+(shift ? nextKey(k) : k).slice(5) - 1];
+const spendLabel = (k, shift) => label(shift ? nextKey(k) : k);
 const MODE = process.env.MODE === 'payday' || (process.env.MODE !== 'weekly' && process.env.SCHEDULE && !process.env.SCHEDULE.endsWith(' 0')) ? 'payday' : 'weekly';
 // amounts use each household's chosen currency (symbol only, no conversion)
 const LOC = { EUR: 'en-IE', GBP: 'en-GB', USD: 'en-US', NGN: 'en-NG', GHS: 'en-GH', KES: 'en-KE', ZAR: 'en-ZA', CAD: 'en-CA', AUD: 'en-AU', CHF: 'de-CH', INR: 'en-IN', BRL: 'pt-BR' };
@@ -44,17 +57,17 @@ const general = [
   c => c.partner ? ({ t: 'Budget date night', b: `Grab ${c.partner}, a cup of tea and Budira. The only date night that saves you money.` }) : null,
 ];
 const contextual = [
-  c => !c.hasMonth ? ({ t: 'New month, new mercies', b: `His mercies are new every morning (Lam. 3:23), and ${label(thisM)} needs a budget. Add it in one tap.` }) : null,
-  c => c.hasMonth && c.salaryMissing ? ({ t: 'Salary, where art thou?', b: `${MN[M - 1]}’s salary isn’t entered yet. Add it so Budira can tell you what’s left.` }) : null,
-  c => c.unpaid > 0 ? ({ t: `${c.unpaid} still waiting`, b: `${c.unpaid} item${c.unpaid > 1 ? 's' : ''} in ${MN[M - 1]} ${c.unpaid > 1 ? 'aren’t' : 'isn’t'} ticked yet. Paid any? Mark them so Expenses add up.` }) : null,
-  c => daysLeft <= 7 && !c.hasNext ? ({ t: `${MN[+nextM.slice(5) - 1]} is around the corner`, b: `Only ${daysLeft} day${daysLeft === 1 ? '' : 's'} left in ${MN[M - 1]}. Set up ${MN[+nextM.slice(5) - 1]} now and start it with a plan.` }) : null,
+  c => !c.hasMonth ? ({ t: 'New month, new mercies', b: `His mercies are new every morning (Lam. 3:23), and ${c.curLabel} needs a budget. Add it in one tap.` }) : null,
+  c => c.hasMonth && c.salaryMissing ? ({ t: 'Salary, where art thou?', b: `${c.salName}’s ${c.income ? 'income' : 'salary'} isn’t entered yet. Add it so Budira can tell you what’s left.` }) : null,
+  c => c.unpaid > 0 ? ({ t: `${c.unpaid} still waiting`, b: `${c.unpaid} item${c.unpaid > 1 ? 's' : ''} in ${c.curName} ${c.unpaid > 1 ? 'aren’t' : 'isn’t'} ticked yet. Paid any? Mark them so Expenses add up.` }) : null,
+  c => c.daysLeft <= 7 && !c.hasNext ? ({ t: `${c.nextName} is around the corner`, b: `Only ${c.daysLeft} day${c.daysLeft === 1 ? '' : 's'} left in ${c.curName}. Set up ${c.nextName} now and start it with a plan.` }) : null,
   c => c.famGoal ? ({ t: 'Family pot update', b: `Family savings: ${eur(c.famPlanned)} planned toward ${eur(c.famGoal)}${c.famGoalBy ? ' by ' + label(c.famGoalBy) : ''}. Keep the pot growing together.` }) : null,
   c => !c.famGoal && c.famPlanned > 0 ? ({ t: 'Give the family pot a finish line', b: `You’ve planned ${eur(c.famPlanned)} in family savings. Set a goal so you both know where you’re heading.` }) : null,
-  c => c.hasMonth && c.unpaid === 0 && c.items > 0 ? ({ t: 'All ticked', b: `Everything in ${MN[M - 1]} is marked paid. Well done, good and faithful steward.` }) : null,
+  c => c.hasMonth && c.unpaid === 0 && c.items > 0 ? ({ t: 'All ticked', b: `Everything in ${c.curName} is marked paid. Well done, good and faithful steward.` }) : null,
 ];
 
 const paydayMsgs = [
-  c => c.salaryMissing || !c.hasMonth ? ({ t: 'Payday!', b: `It’s payday, ${c.name}. Enter ${MN[M - 1]}’s salary so Budira can show what’s left.` }) : null,
+  c => c.salaryMissing || !c.hasMonth ? ({ t: 'Payday!', b: `It’s payday, ${c.name}. Enter ${c.salName}’s ${c.income ? 'income' : 'salary'} so Budira can show what’s left.` }) : null,
   c => c.hasTithe ? ({ t: 'Firstfruits first', b: 'Honour the Lord with your wealth and with the firstfruits (Prov. 3:9). Payday’s here: tithe first, then the plan.' }) : null,
   c => ({ t: 'A good and perfect gift', b: 'Every good and perfect gift is from above (James 1:17). Today’s gift has landed. Give it a job in Budira.' }),
   c => ({ t: 'Payday, plan day', b: 'Salary’s in. Before it wanders off, tick what you’ve paid and set aside the savings.' }),
@@ -121,9 +134,9 @@ if (MODE === 'payday') {
     // savings nudge: tomorrow is this person's payday and this month's savings aren't all ticked
     if (rem.save !== false && TD === paydayFor(TY, TM, (META[uid] || {}).payday)) {
       const isS = x => x && ['joint', 'personal', 'savings'].includes(x.kind);
-      const left = all.filter(x => x.user_id === uid && x.doc_id.endsWith('_' + thisM)).some(x => (x.data.items || []).some(it => { const sb2 = it.subs || []; return sb2.length ? sb2.some(y => (isS(y) || isS(it)) && !(y.paid || it.paid)) : isS(it) && !it.paid; }));
+      const pf0 = periodFor((META[uid] || {}).payday); const left = all.filter(x => x.user_id === uid && x.doc_id.endsWith('_' + pf0.ck)).some(x => (x.data.items || []).some(it => { const sb2 = it.subs || []; return sb2.length ? sb2.some(y => (isS(y) || isS(it)) && !(y.paid || it.paid)) : isS(it) && !it.paid; }));
       const incU = (((META[uid] || {}).budgets) || []).length > 0 && ((META[uid] || {}).budgets || []).every(b => b.kind === 'income');
-      if (left) msgs.push({ t: 'Savings first', b: `${incU ? 'Your check-in is tomorrow' : 'Payday is tomorrow'}. ${MN[M - 1]}’s savings aren’t ticked yet. Don’t forget to put them away.`, tag: 'duopurse-savings' });
+      if (left) msgs.push({ t: 'Savings first', b: `${incU ? 'Your check-in is tomorrow' : 'Payday is tomorrow'}. ${spendName(pf0.ck, pf0.shift)}’s savings aren’t ticked yet. Don’t forget to put them away.`, tag: 'duopurse-savings' });
     }
     if (today.length) msgs.push({ t: 'Due today', b: joinNames(today) + (today.length > 1 ? ' are due today. Tick them once they’re paid.' : ' is due today. Tick it once it’s paid.'), tag: 'duopurse-due-today' });
     if (soon.length) msgs.push({ t: 'Due tomorrow', b: joinNames(soon) + (soon.length > 1 ? ' are' : ' is') + ' due tomorrow.', tag: 'duopurse-due-tomorrow' });
@@ -137,6 +150,41 @@ if (MODE === 'payday') {
     }
   }
   console.log(`Recurring reminders: ${n}.`);
+
+  // ---- new-month emails: 2 days before payday, and on payday, if the next budget isn't set up yet
+  const RESEND = process.env.RESEND_API_KEY, FROM = process.env.EMAIL_FROM || 'Budira <hello@budira.app>';
+  if (!RESEND && !DRY) console.log('New-month emails skipped: add the RESEND_API_KEY secret in GitHub to send them.');
+  else {
+    const mailed = {}; raw.filter(x => x.doc_id === 'mail_nm').forEach(x => { mailed[x.user_id] = (x.data && x.data.sent) || []; });
+    const pro = await sb.from('profiles').select('id,display_name'); const nm = id => (((pro.data || []).find(x => x.id === id) || {}).display_name || '').split(' ')[0];
+    let people = [];
+    for (let page = 1; page < 50; page++) { const r = await sb.auth.admin.listUsers({ page, perPage: 1000 }); if (r.error) { console.error('listUsers failed', r.error.message); break; } people = people.concat(r.data.users || []); if ((r.data.users || []).length < 1000) break; }
+    let e = 0;
+    for (const u of people) {
+      const m = META[u.id]; if (!u.email || !m || !(m.budgets || []).length) continue;
+      if ((m.reminders || {}).email === false) continue;
+      const p = m.payday || {}, dayMode = (p.mode || 'day') === 'day';
+      const pf = periodFor(p), nk = nextKey(pf.ck);
+      const daysTo = Math.round((Date.UTC(+nk.slice(0, 4), +nk.slice(5) - 1, paydayFor(+nk.slice(0, 4), +nk.slice(5), p)) - Date.UTC(Y, M - 1, D)) / 86400000);
+      let target = null, when = null;
+      if (daysTo === 2) { target = nk; when = 'pre'; }
+      else if (pf.ck === thisM && D === paydayFor(Y, M, p)) { target = thisM; when = 'day'; }
+      if (!target) continue;
+      if ((m.budgets || []).every(b => all.some(x => x.user_id === u.id && x.doc_id === 'm_' + b.id + '_' + target))) continue;
+      const tag = target + ':' + when; if ((mailed[u.id] || []).includes(tag)) continue;
+      const shift = dayMode && (+p.day || 25) >= 15, mon = spendName(target, shift), who = nm(u.id) || 'there';
+      const subject = when === 'pre' ? `Get ready for ${mon}: set up your budget` : (dayMode ? `It’s payday. Set up your ${mon} budget` : `A new month: set up your ${mon} budget`);
+      const lead = when === 'pre' ? (dayMode ? `Payday is in 2 days.` : `A new month starts in 2 days.`) : (dayMode ? `It’s payday.` : `A new month has started.`);
+      const text = `Hi ${who},\n\n${lead} Your ${mon} budget isn’t set up yet. Open Budira to add your ${dayMode ? 'salary' : 'income'}, copy your budget and decide what to do with anything not ticked off.\n\nOpen Budira: ${APP_URL}/home\n\nYou can turn these emails off in Budira: Menu > Reminders.`;
+      const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#141216"><p style="font-size:20px;font-weight:700;margin:0 0 16px">Budira</p><p>Hi ${who},</p><p>${lead} Your <b>${mon}</b> budget isn’t set up yet. Open Budira to add your ${dayMode ? 'salary' : 'income'}, copy your budget and decide what to do with anything not ticked off.</p><p style="margin:24px 0"><a href="${APP_URL}/home" style="background:#D92693;color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:700;display:inline-block">Set up ${mon}</a></p><p style="font-size:13px;color:#6B6675">You can turn these emails off in Budira: Menu &gt; Reminders.</p></div>`;
+      console.log(`new-month email (${when}) to user ${u.id.slice(0, 8)}: ${subject}`); e++;
+      if (DRY) continue;
+      const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: FROM, to: [u.email], subject, html, text }) });
+      if (!r.ok) { console.error('email failed', r.status, (await r.text()).slice(0, 200)); continue; }
+      await sb.from('user_docs').upsert({ user_id: u.id, doc_id: 'mail_nm', data: { sent: [...(mailed[u.id] || []), tag].slice(-12) }, updated_at: new Date().toISOString() });
+    }
+    console.log(`New-month emails: ${e}.`);
+  }
 }
 
 if (MODE === 'weekly') { const r0 = await sb.from('user_docs').select('user_id,data').eq('doc_id', 'meta'); if (r0.error) throw r0.error; (r0.data || []).forEach(x => { META[x.user_id] = x.data || {} }); }
@@ -157,7 +205,7 @@ const huR = await sb.from('household_users').select('user_id,household_id'); con
 const hhOf = uid => hus ? ((hus.find(x => x.user_id === uid) || {}).household_id || null) : 'one';
 const mates = uid => hus ? hus.filter(x => x.household_id === hhOf(uid)).map(x => x.user_id) : profiles.map(p => p.id);
 const famOf = uid => (hus ? famAll.find(f => f.household_id === hhOf(uid)) : famAll.find(f => f.id === 1)) || {};
-const docs = must(await sb.from('user_docs').select('user_id,doc_id,data').or(`doc_id.like.m_%_${thisM},doc_id.like.m_%_${nextM}`));
+const docs = must(await sb.from('user_docs').select('user_id,doc_id,data').or(`doc_id.like.m_%_${prevKey(thisM)},doc_id.like.m_%_${thisM},doc_id.like.m_%_${nextM}`));
 const nameOf = id => ((profiles.find(p => p.id === id) || {}).display_name || '').split(' ')[0];
 const famPlannedOf = uid => { const m = mates(uid); return Math.round(contribs.filter(r => m.includes(r.user_id)).reduce((a, r) => a + Object.values(r.months || {}).reduce((x, v) => x + (+v.planned || 0), 0), 0) * 100) / 100; };
 
@@ -166,13 +214,15 @@ const sent = { ok: 0, gone: 0, failed: 0 };
 for (const [i, uid] of users.entries()) {
   CUR = famOf(uid).currency || 'EUR';
   const mine = docs.filter(d => d.user_id === uid);
-  const cur = mine.filter(d => d.doc_id.endsWith('_' + thisM)).map(d => d.data);
+  const pf = periodFor((META[uid] || {}).payday);
+  const cur = mine.filter(d => d.doc_id.endsWith('_' + pf.ck)).map(d => d.data);
   let unpaid = 0, items = 0, hasTithe = false, hasJoint = false;
   cur.forEach(d => (d.items || []).forEach(it => { items++; if (/tithe/i.test(it.name)) hasTithe = true; if (it.kind === 'joint' || (it.subs || []).some(x => x.kind === 'joint')) hasJoint = true; const subsI = it.subs || []; const paid = subsI.length ? subsI.every(x => x.paid) : it.paid; if (!paid) unpaid++; }));
   const c = {
     name: nameOf(uid) || 'friend',
     partner: profiles.filter(p => p.id !== uid && mates(uid).includes(p.id)).map(p => (p.display_name || '').split(' ')[0]).filter(Boolean)[0] || '',
-    hasMonth: cur.length > 0, hasNext: mine.some(d => d.doc_id.endsWith('_' + nextM)),
+    hasMonth: cur.length > 0, hasNext: mine.some(d => d.doc_id.endsWith('_' + pf.nk)),
+    curName: spendName(pf.ck, pf.shift), curLabel: spendLabel(pf.ck, pf.shift), nextName: spendName(pf.nk, pf.shift), salName: MN[+pf.ck.slice(5) - 1], daysLeft: pf.days,
     salaryMissing: cur.length > 0 && cur.every(d => d.salary == null),
     income: (((META[uid] || {}).budgets) || []).length > 0 && ((META[uid] || {}).budgets || []).every(b => b.kind === 'income'),
     unpaid, items, hasTithe, hasJoint, famPlanned: famPlannedOf(uid), famGoal: famOf(uid).goal != null ? +famOf(uid).goal : null, famGoalBy: famOf(uid).goal_by || null,
