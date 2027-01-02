@@ -1711,6 +1711,20 @@ html body #dlg p.nmq{margin:0;font-size:17px;font-weight:700;color:var(--ink)!im
 html.lpanim .lp .lpp:not(.lpshow){opacity:0;translate:0 36px}
 html.lpanim .lp .lpp{transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)}
 html.lpanim .lp .lpp1.lpshow{transition-delay:.05s}html.lpanim .lp .lpp2.lpshow{transition-delay:.25s}html.lpanim .lp .lpp3.lpshow{transition-delay:.1s}
+
+/* ---- magenta, used sparingly: black buttons, grey selections ---- */
+html[data-sk2=b2]:not([data-skin])[data-theme=light]{--success-bg:#F0EFF2;--success-border:#E6E4E9;--svbg:#F0EFF2;--lime:#F0EFF2}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark]{--success-bg:#1F1C23;--success-border:#2E2A33;--svbg:#1F1C23;--lime:#1F1C23}
+html[data-sk2=b2]:not([data-skin]) .btn.pri,html[data-sk2=b2]:not([data-skin]) .lpgo,html[data-sk2=b2]:not([data-skin]) .btn.sm.pri{background:#141216!important;border-color:#141216!important;color:#fff!important;box-shadow:none!important}
+html[data-sk2=b2]:not([data-skin]) .btn.pri:hover,html[data-sk2=b2]:not([data-skin]) .lpgo:hover{background:#2A2730!important;border-color:#2A2730!important}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark] .btn.pri,html[data-sk2=b2]:not([data-skin])[data-theme=dark] .btn.sm.pri{background:#F5F4F7!important;border-color:#F5F4F7!important;color:#141216!important}
+html[data-sk2=b2]:not([data-skin]) .lpend .lpgo{background:#fff!important;border-color:#fff!important;color:#141216!important}
+html[data-sk2=b2]:not([data-skin]) .obopt.on,html[data-sk2=b2]:not([data-skin]) .nbo.on,html[data-sk2=b2]:not([data-skin]) .gpk.personal.on,html[data-sk2=b2]:not([data-skin]) .gpk.family.on{background:var(--card)!important;border-color:var(--ink)!important}
+html[data-sk2=b2]:not([data-skin]) .cselo.on{background:var(--gbg)!important;color:var(--ink)!important}html[data-sk2=b2]:not([data-skin]) .cselo.on svg{color:var(--brand)!important}
+html[data-sk2=b2]:not([data-skin]) .lpfi{background:#F0EFF2!important;color:#D92693!important}html[data-sk2=b2]:not([data-skin]) .lptag{background:#F0EFF2!important;color:#141216!important}
+html[data-sk2=b2]:not([data-skin]) .asico,html[data-sk2=b2]:not([data-skin]) .nbinfo{background:var(--gbg)!important}
+html[data-sk2=b2]:not([data-skin]) .tag.tj,html[data-sk2=b2]:not([data-skin]) .tag.tp,html[data-sk2=b2]:not([data-skin]) .tag.ts{background:var(--gbg)!important;color:var(--ink)!important;border-color:transparent!important}
+html[data-sk2=b2]:not([data-skin]) .pot.card.svb{border-color:var(--line)!important}html[data-sk2=b2]:not([data-skin]) .lpprivc{border-color:#E6E4E9!important}
 </style>
 <div id="dlg"></div>
 
@@ -2435,7 +2449,7 @@ function postView(m){const ob=S.postOb||S.postStep,isIOS=/iP(hone|ad|od)/.test(n
  const $$=id=>document.getElementById(id);
  if(S.post==='home'){const go=()=>{S.post=!LK.get()&&!LK.off()?'lock':null;if(S.post)render();else postDone()};$$('pvdone').onclick=go;$$('pvskip').onclick=go;const ib=$$('pvinst');if(ib)ib.onclick=async()=>{try{BIP.prompt();await BIP.userChoice}catch(e){}BIP=null;go()}}
  else{$$('pvset').onclick=()=>lkOpen('setup',()=>setTimeout(postDone,300));$$('pvno').onclick=()=>{LK.off(true);S.lkSkip=true;postDone()}}}
-function obView(m){if(!S.ob)S.ob={step:obOn()?'plan':'wallet',kind:'salary',name:'',amt:'',pick:STARTER.map(c=>c[0]),own:[{n:'',a:'',ic:''}],err:''};const o=S.ob;
+function obView(m){if(!S.ob)S.ob={step:obOn()?'plan':'wallet',kind:'salary',name:'',amt:'',pick:[],own:[{n:'',a:'',ic:''}],err:''};const o=S.ob;
  const BK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
  const st=o.step==='wallet'||o.step==='created'?1:2;
  const top='<div class="obtop">'+(o.step==='own'?'<button type="button" class="obback" id="obbk" aria-label="Back">'+BK+'</button>':'<img src="/logo-mark.png?v=7" alt="Budira" width="40" height="40">')+'<span class="obstep">Step '+st+' of 4</span></div><div class="obbar obbar4"><i class="on"></i><i'+(st===2?' class="on"':'')+'></i><i></i><i></i></div>';
@@ -2834,7 +2848,7 @@ function landingView(){
  '<section class="lps lpmodes"><h2>One Budira. Your kind of budgeting.</h2><p class="lpsub">Start with your own budget. Invite a partner later without losing your wallet.</p><div class="lpmg">'+
  '<div class="lpm"><span class="lptag">Individual</span><h3>Your money, your space.</h3><p class="lpmd">Plan your pay month on your own terms.</p><ul><li>Manage your wallet, categories, recurring bills and extra money in</li><li>Track Personal savings and goals in one of 12 currencies</li><li>Invite your partner anytime from the menu when you’re ready</li></ul></div>'+
  '<div class="lpm lpm2"><span class="lptag">Couple</span><h3>Two people. One shared household.</h3><p class="lpmd">Keep personal budgets view-only while sharing savings, goals and chat.</p><ul><li>Each person keeps their own payday cycle and budget (view-only for your partner)</li><li>Share Family savings and goals in one currency with live sync</li><li>Message privately in the app with unread indicators and notifications</li></ul></div></div></section>'+
- '<section class="lps lppriv"><div class="lpprivc"><h2>Your money is personal. Keep it that way.</h2><p class="lpmd">Local statement reading, scoped household access and clear exit controls.</p><ul><li><b>No bank login required.</b> Enter figures manually or import a Revolut PDF statement (EN/PT) read on your device—never saved or sent.</li><li><b>Your budgets stay private.</b> Personal budgets and savings stay separate; shared data is restricted to the two members of your household.</li><li><b>Device lock &amp; exit control.</b> Secure access with Face ID, Touch ID or PIN; if a household closes, both partners get 14 days to download data before deletion.</li></ul></div><img class="lpp lpp3" src="/lp-savings.jpg?v=2" alt="Budira savings screen"></section>'+
+ '<section class="lps lppriv"><div class="lpprivc"><h2>Your money is personal. Keep it that way.</h2><p class="lpmd">Local statement reading, scoped household access and clear exit controls.</p><ul><li><b>No bank login required.</b> Enter figures manually or import a Revolut PDF statement (EN/PT) read on your device—never saved or sent.</li><li><b>Your budgets stay private.</b> Personal budgets and savings stay separate; shared data is restricted to the two members of your household.</li><li><b>Device lock &amp; exit control.</b> Secure access with Face ID, Touch ID or PIN; if a household closes, both partners get 14 days to download data before deletion.</li></ul></div><img class="lpp lpp3" src="/lp-savings.jpg?v=3" alt="Budira savings screen"></section>'+
  '<section class="lps"><h2>Good questions. Straight answers.</h2><div class="lpfaq">'+q+'</div></section>'+
  '<section class="lpend"><h2>A better month starts with a plan.</h2><p>Set up your wallet, pick your categories and start your next pay month with less guesswork.</p><button type="button" class="lpgo" data-lp="up">Get started</button></section>'+
  '<footer class="lpft"><img src="/logo-mark.png?v=7" alt="" width="22" height="22"><span>© '+new Date().getFullYear()+' Budira</span><nav class="lpfn"><button type="button" data-lp="in">Sign in</button><a href="/privacy" class="lpfl">Privacy Policy</a><a href="/terms" class="lpfl">Terms of Service</a><a href="mailto:hello@budira.app" class="lpfl">Contact us</a></nav></footer></div>'}
@@ -3261,7 +3275,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='fix167';
+const BUILD='fix169';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
