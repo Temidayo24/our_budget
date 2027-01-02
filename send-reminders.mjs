@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import webpush from 'web-push';
 
 const { SUPABASE_URL, SUPABASE_SECRET_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY } = process.env;
-const APP_URL = process.env.APP_URL || 'https://thearibos.vercel.app';
+const APP_URL = process.env.APP_URL || 'https://www.budira.app';
 const DRY = process.env.DRY_RUN === '1';
 if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) throw new Error('Missing SUPABASE_URL or SUPABASE_SECRET_KEY secret');
 if (!DRY && (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY)) throw new Error('Missing VAPID keys secrets');
@@ -131,7 +131,7 @@ if (MODE === 'payday') {
       console.log('due reminder:', msg.b); n++;
       if (DRY) continue;
       for (const s of subs0.filter(s => s.user_id === uid)) {
-        try { await webpush.sendNotification(s.subscription, JSON.stringify({ title: msg.t, body: msg.b, url: '/', tag: msg.tag })); }
+        try { await webpush.sendNotification(s.subscription, JSON.stringify({ title: 'Budira', body: msg.b, url: '/', tag: msg.tag })); }
         catch (e) { if (e.statusCode === 404 || e.statusCode === 410) await sb.from('push_subs').delete().eq('endpoint', s.endpoint); else console.error('send failed', e.statusCode, e.body || e.message); }
       }
     }
@@ -181,7 +181,7 @@ for (const [i, uid] of users.entries()) {
   console.log(`user ${i + 1}: "${msg.t}" — ${msg.b}`);
   if (DRY) continue;
   for (const s of subs.filter(s => s.user_id === uid)) {
-    try { await webpush.sendNotification(s.subscription, JSON.stringify({ title: msg.t, body: msg.b, url: '/', tag: MODE === 'payday' ? 'duopurse-payday' : 'duopurse-weekly' })); sent.ok++; }
+    try { await webpush.sendNotification(s.subscription, JSON.stringify({ title: 'Budira', body: msg.b, url: '/', tag: MODE === 'payday' ? 'duopurse-payday' : 'duopurse-weekly' })); sent.ok++; }
     catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410) { await sb.from('push_subs').delete().eq('endpoint', s.endpoint); sent.gone++; }
       else { sent.failed++; console.error('send failed', e.statusCode, e.body || e.message); }
