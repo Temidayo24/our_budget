@@ -1658,6 +1658,17 @@ html body .bgm .bca::after{content:"";position:absolute;inset:-5px}
 
 .spltag{font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:15px;font-weight:500;color:#6B6675;margin-top:-6px;letter-spacing:0}
 html[data-theme=dark] .spltag{color:#A9A5B0}
+
+/* Budira dark: replace the old purple tokens still used on sign-up and setup screens */
+html[data-sk2=b2]:not([data-skin])[data-theme=dark]{--brand-primary:#E0459F;--brand-soft:#3A1430;--text-primary:#F5F4F7}
+/* Wallet created: tick and card match the Budira home card */
+html[data-sk2=b2]:not([data-skin]) .obok{background:#D92693!important;color:#fff!important}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark] .obok{background:#E0459F!important}
+html[data-sk2=b2]:not([data-skin]) .obcard{background:#141216!important;box-shadow:none!important;border-radius:10px!important}
+html[data-sk2=b2]:not([data-skin])[data-theme=dark] .obcard{background:#1C1A20!important;border:1px solid #2A2730}
+html[data-sk2=b2]:not([data-skin]) .obcl,html[data-sk2=b2]:not([data-skin]) .obcs>span{color:rgba(255,255,255,.72);opacity:1}
+html[data-sk2=b2]:not([data-skin]) .obcs b{color:#fff}
+html[data-sk2=b2]:not([data-skin]) .obcs{border-top-color:rgba(255,255,255,.18)}
 </style>
 <div id="dlg"></div>
 
@@ -3066,7 +3077,7 @@ function lockDlg(){const on=!!LK.get();
  $('#f').onsubmit=e=>{e.preventDefault();close()}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){const mm=$('#mmenu');if(mm)mm.hidden=true;const hb=$('#hb');if(hb)hb.setAttribute('aria-expanded','false');lockDlg()}});
 
-const BUILD='1798844681';
+const BUILD='1798844682';
 async function upCheck(){if(document.hidden)return;try{const r=await fetch('/index.html?u='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD='(\d+)'/);
  if(m&&m[1]!==BUILD){const busy=()=>document.querySelector('#dlg .ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!busy()){if(S.uid&&!S.locked)LK.seen();location.reload()}else S.upWait=true}}catch(e){}}
